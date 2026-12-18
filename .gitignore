@@ -24,3 +24,7 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Supersampled kit renders (bake/kit_bake.tscn); intermediates of the atlas.
+art/kit/raw/
+__pycache__/

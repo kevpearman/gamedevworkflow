@@ -44,6 +44,16 @@ xvfb-run -a -s "-screen 0 640x360x24" \
 xvfb-run -a -s "-screen 0 1280x720x24" \
   ./Godot_v4.7.2-stable_linux.x86_64 --rendering-driver opengl3 res://tests/plate_test.tscn
 
+# Environment kit (R11): bake pieces, pack atlases, skyline, then check
+xvfb-run -a -s "-screen 0 640x360x24" \
+  ./Godot_v4.7.2-stable_linux.x86_64 --rendering-driver opengl3 res://bake/kit_bake.tscn
+python3 bake/build_kit_atlas.py && python3 bake/build_skyline.py
+./Godot_v4.7.2-stable_linux.x86_64 --headless --import
+./Godot_v4.7.2-stable_linux.x86_64 --headless res://tests/scenery_test.tscn   # 26 checks
+# West office in blocks / smooth / pixel -> art/dbg_scenery_*.png (gitignored)
+xvfb-run -a -s "-screen 0 1280x720x24" \
+  ./Godot_v4.7.2-stable_linux.x86_64 --rendering-driver opengl3 res://tests/scenery_capture.tscn
+
 # Diagnostic frames -> art/2x_*.png (gitignored)
 xvfb-run -a -s "-screen 0 1280x720x24" \
   ./Godot_v4.7.2-stable_linux.x86_64 --rendering-driver opengl3 res://tests/compare_capture.tscn

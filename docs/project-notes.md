@@ -371,6 +371,26 @@ The environment half of D10. Author kit pieces as 3D, bake to a tile atlas with
 matching edges. Unproven, and the thing generative tools are worst at, so it is
 the one to own rather than outsource.
 
+**First test (18 Dec 2026): the west office, layered.** `bake/kit_bake.tscn`
+builds 5 kit pieces from code (concrete wall panel, wainscot, floor/slab,
+window with blinds, pillar, duct), renders colour + height side-on at 4x;
+`bake/build_kit_atlas.py` packs them into a smooth atlas, a palette-snapped
+hard-pixel atlas and a shared normal map; `bake/build_skyline.py` makes a seeded
+parallax skyline that shows through the transparent window glass.
+`scripts/scenery.gd` dresses the room from tiles, placing the window and pillar
+where the room file's blocks are, and adds CanvasModulate plus amber/cyan 2D
+lights. Tab cycles blocks / smooth / pixel in game. `tests/scenery_test.tscn`
+(26 checks, headless): palette, hard alpha, tile edges, transparent glass,
+bevels, skyline wrap, room dressing. Findings:
+- A front-on ortho camera sees only camera-facing faces, so a direct normal
+  pass is flat. Deriving normals from a height pass works.
+- Baked shadows break tile seams (one edge shadowed, the other not); the
+  edge test caught it. Key light shadows are off; depth comes from 2D lights.
+- At the 640x360 game resolution, "smooth" means antialiased full colour.
+  A truly painted look would need a higher internal resolution.
+- Palette-snapping noisy textures gives speckle; pixel style wants flatter
+  base textures.
+
 ### R12 — Asset conformance tooling
 A manifest plus a checker: every sprite has the right pivot, frame count,
 dimensions, palette; every asset has a licence record. Fails the build on
