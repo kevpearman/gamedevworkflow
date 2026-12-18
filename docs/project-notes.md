@@ -4,8 +4,8 @@
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) home-PC setup + Godot MCP — D12, so the editor is
-> reachable from the phone; (2) art bake-off — PixelLab-style direct 2D
+> **Next up, in order:** (1) Godot editor plugin, for live viewing — the
+> headless MCP loop on the home PC already works (D12); (2) art bake-off — PixelLab-style direct 2D
 > generation vs. the 3D→sprite bake, which decides how much of R10 to build;
 > (3) R10 / R2 as before.
 
@@ -209,6 +209,41 @@ so the loop was fixed before resuming any research items.
   Claude apps; the desktop app's Code tab includes it). The earlier objection
   to it no longer holds. Watch for a stray `ANTHROPIC_API_KEY` env var, which
   switches it to API billing.
+
+**Status (18 Dec 2026): working end to end.** From a cloud session, the Godot
+MCP server on jeff ran `tests/smoke.tscn` with Godot 4.7.2: 14/14. Windows
+setup, recorded because every step was a trap:
+
+- **Claude desktop is a Microsoft Store (MSIX) install.** The live MCP config
+  is `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\claude_desktop_config.json`
+  — *not* `%APPDATA%\Claude\` and not the `Packages\...\LocalCache` copy.
+  This app version has no Settings → Developer page. Logs:
+  `%LOCALAPPDATA%\Claude\logs\mcp-server-godot.log`. Edit the JSON with
+  PowerShell (`ConvertFrom-Json` → `[IO.File]::WriteAllText`) to avoid a BOM.
+  Restart means **Quit from the tray**, not closing the window.
+- **Don't launch with `npx`.** Kev's npm cache is in `C:\ProgramData\npm`,
+  which the app's process can't write (EPERM). The server is installed pinned
+  at `C:\dev\tools\godot-mcp` (`npm install godot-mcp-enhanced@0.41.2
+  --prefix ... --cache C:\dev\tools\npm-cache`) and launched as
+  `C:\Program Files\nodejs\node.exe ...\build\index.js`. No download at start.
+- **Env:** `GODOT_PATH=C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe`
+  (console build, so stdout comes back); `ALLOWED_PROJECT_PATHS=C:\dev\gamedevworkflow`;
+  memory guard lowered to `GODOT_MCP_MIN_FREE_MB=1024`,
+  `GODOT_MCP_MEM_PRESSURE_SOFT_MB=1024`, `GODOT_MCP_MEM_PRESSURE_HARD_MB=512`
+  (default 3 GB blocks every launch on a busy 16 GB Plex box);
+  `GODOT_MCP_ALLOW_UNSAFE_CONFIRM=true` (Kev's decision: the confirmation gate
+  needs MCP elicitation, which the desktop app's connection doesn't support,
+  so guarded actions were simply blocked).
+- **First run on a new machine needs a full import** before any scene runs, or
+  every `class_name` reference fails to parse:
+  `Godot_..._console.exe --headless --import --path C:\dev\gamedevworkflow`.
+- MCP tools take `project_path` explicitly; there is no default. Scenes run via
+  `validation.run_and_verify` with `scene=res://tests/...`.
+- Desktop app settings: **Run on startup** and **Keep computer awake** on.
+- The device shell (`device_bash`) is a Linux VM, not Windows — the Godot
+  editor is reached only through the MCP server.
+- Still to do: the editor plugin (`addons/godot_mcp_server`, ships with the
+  package) for live viewing in the editor.
 
 Gameplay/fun is deliberately *not* on the critical path: if the workflow is
 proven, it transfers to whatever game concept follows.
