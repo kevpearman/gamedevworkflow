@@ -1,12 +1,13 @@
 # AI-assisted game development — decisions, evidence, open work
 
-> **Resuming in a new chat?** This file carries all the reasoning. The sandbox
-> does not persist, so also upload `rpd-atrium-plated.zip` if the next session
-> needs to run or extend the code. Section 8 rebuilds the toolchain.
+> **Resuming in a new chat?** This file carries all the reasoning. The code
+> lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
+> Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) prove the 3D→sprite bake headless — R10, the
-> character pipeline; (2) build the region-graph solver — R2, which now pays
-> for combat sightlines as well as reachability.
+> **Next up, in order:** (1) home-PC setup + Godot MCP — D12, so the editor is
+> reachable from the phone; (2) art bake-off — PixelLab-style direct 2D
+> generation vs. the 3D→sprite bake, which decides how much of R10 to build;
+> (3) R10 / R2 as before.
 
 Working notes. Four prototypes built so far, all Godot 4.7.2, all verified
 headlessly. This document records what was decided and why, what has actually
@@ -185,6 +186,32 @@ cyberpunk is the most over-represented aesthetic in every generative model, so
 default output will be competent and generic. Differentiation has to come from
 art direction — restricted palette, specific tech era, consistent material
 language. That is director work, which is the point.
+
+### D12 — Phone-first, repo-backed workflow *(Dec 2026)*
+The project stalled for four months on one manual step: pushing a zip to
+GitHub. Friction in the loop is the real threat to an AI-delegated workflow,
+so the loop was fixed before resuming any research items.
+
+- **Repo with push access.** The Claude GitHub App is installed on
+  `kevpearman/gamedevworkflow`; sessions clone, commit and push directly.
+  No manual commit step.
+- **Cloud sandbox is the default.** Headless build → test → screenshot already
+  works there, and it works from a phone with the PC off. `setup.sh` makes a
+  fresh sandbox ready in ~5s.
+- **Home PC as the second tier.** Kev's always-on Windows 11 Plex box, linked
+  through the Claude desktop app, gives phone sessions a shell on that machine
+  and access to local MCP servers — chiefly a Godot MCP server, so the editor
+  is live when Kev is at the PC. Candidate: `godot-mcp-enhanced` (headless by
+  default, optional editor tier, runtime control, screenshots, input
+  simulation; claims to be tested on 4.5–4.7). Fallback for editor-heavy work:
+  `godot-ai`. Verify claims on install — both are young projects.
+- **Claude Code now runs on the subscription** (shared usage limits with the
+  Claude apps; the desktop app's Code tab includes it). The earlier objection
+  to it no longer holds. Watch for a stray `ANTHROPIC_API_KEY` env var, which
+  switches it to API billing.
+
+Gameplay/fun is deliberately *not* on the critical path: if the workflow is
+proven, it transfers to whatever game concept follows.
 
 ### D11 — Style consistency comes from the lighting rig, not the prompt
 Frame-to-frame and asset-to-asset drift is the characteristic failure of
@@ -383,7 +410,14 @@ Late-stage concern.
 
 ## 9. Rebuilding the sandbox
 
-The container filesystem does not persist between sessions.
+The container filesystem does not persist between sessions. The short version:
+
+```bash
+git clone https://github.com/kevpearman/gamedevworkflow && cd gamedevworkflow
+./setup.sh          # downloads Godot 4.7.2 if missing, installs xvfb, imports
+```
+
+What `setup.sh` does by hand:
 
 ```bash
 # The GitHub release API rate-limits unauthenticated requests — construct the
@@ -421,11 +455,11 @@ Meshy, Tripo, Scenario, or any other asset host.
 
 That constraint decides the workflow.
 
-**Primary: a GitHub repo.** Push generated assets there; the sandbox pulls them
-directly with `curl`. Versioned, diffable, no re-upload between sessions, and it
-doubles as the project's home. Public repos work without auth via
-`raw.githubusercontent.com` or the archive endpoints. **Do not paste access
-tokens into chat** — if the repo must be private, prefer the desktop route below.
+**Primary: the GitHub repo** (`kevpearman/gamedevworkflow`). Push generated
+assets there; sessions clone it. With the Claude GitHub App installed on the
+repo, sessions can also **push**, private or public — no tokens in chat. The
+app must be *installed* (Settings → Applications → Installed GitHub Apps), not
+merely authorised; new repos must be added to its repository list.
 
 **Secondary: direct chat upload.** Files land in `/mnt/user-data/uploads` and
 are readable with bash — this is how `rpd-atrium.zip` arrived, and it works
@@ -433,11 +467,10 @@ fine. Best for one-offs and small bundles. Published limits are inconsistent
 across sources; assume a few tens of MB per file and don't plan a bulk asset
 pipeline around it.
 
-**Long-term: Claude Code or Claude Cowork on the desktop.** Direct local
-filesystem access, no upload step, no whitelist. For a binary-heavy asset
-pipeline with dozens of GLBs and sheets, this is the right tool and claude.ai is
-the compromise. Local MCP servers also become reachable there, which is the
-other half of the editor-control question in section 7.
+**Second tier: the home PC via the Claude desktop app** (see D12). A folder on
+the PC added to a chat makes it reachable from any device, phone included:
+local files, a shell, and local MCP servers. This is the answer for binary
+asset volume and for editor control.
 
 **Google Drive is not a good fit here** — the sandbox cannot reach it, and Drive
 integrations are oriented to documents rather than binary game assets.
@@ -450,5 +483,5 @@ integrations are oriented to documents rather than binary game assets.
 |---|---|---|
 | `project-notes.md` (this file) | **Project files** | Reasoning and decisions; wanted in every chat |
 | `R1-FINDINGS.md` | **Project files** (optional) | Full detail behind section 5 |
-| `rpd-atrium-plated.zip` | **Upload in the chat**, or a repo | Binary; must land on disk to be run or extended |
+| Code and assets | **The repo** — `kevpearman/gamedevworkflow` | Sessions clone and push it directly; no uploads |
 | Everything else | Nothing to do | Recoverable from this file or rebuildable |
