@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "godot": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\dev\\tools\\godot-mcp\\node_modules\\godot-mcp-enhanced\\build\\index.js"],
+      "env": {
+        "ALLOWED_PROJECT_PATHS": "C:\\dev\\gamedevworkflow",
+        "GODOT_PROJECT_PATH": "C:\\dev\\gamedevworkflow",
+        "GODOT_PATH": "C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe",
+        "GODOT_MCP_MODE": "editor",
+        "GODOT_MCP_PROFILE": "full",
+        "GODOT_MCP_MIN_FREE_MB": "1024",
+        "GODOT_MCP_MEM_PRESSURE_SOFT_MB": "1024",
+        "GODOT_MCP_MEM_PRESSURE_HARD_MB": "512",
+        "GODOT_MCP_ALLOW_UNSAFE_CONFIRM": "true",
+        "NODE_ENV": "development"
+      }
+    }
+  }
+}

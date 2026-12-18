@@ -42,6 +42,18 @@ Start here in a new chat. `docs/project-notes.md` holds the full reasoning
 - `device_bash` is a **Linux VM**, not Windows; the Windows Godot is reached
   only through the MCP server.
 
+**Beta Project (Code tab) — preferred from 18 Dec:** Kev created a beta
+Project with this repo attached. One ongoing conversation; tasks run as
+threads, so chats no longer get "too long". Cloud threads clone the repo
+automatically. For PC work, ask for a thread to **work locally**: it runs on
+jeff through Remote Control as a Claude Code session and reads the repo's
+**`.mcp.json`** (committed; same Godot settings as the desktop config).
+Cloud threads ignore `.mcp.json`. Setup on jeff: desktop app → Settings →
+Claude Code → Remote Control "Continue and start new sessions", folder in
+its Folders list, Keep awake "While Remote Control is on"; Project settings →
+Environment → "Folders Claude can use without asking". **Untested on
+Windows** — verify the first local thread gets the `godot` tools.
+
 ## 4. Verified on 18 Dec
 
 - Cloud: smoke **14/14**, plate test **38/38**, push working.
