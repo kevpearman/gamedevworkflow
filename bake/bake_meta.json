@@ -1,0 +1,28 @@
+{
+  "room": "west_corridor",
+  "room_w": 1400,
+  "room_h": 400,
+  "floor_y": 300.0,
+  "tilt_deg": 34.0,
+  "sin_tilt": 0.5591929034707469,
+  "cos_tilt": 0.8290375725550416,
+  "cam_px": 700.0,
+  "cam_py": -24.627785620969036,
+  "cam_z": 260.0,
+  "ortho_size": 400.0,
+  "z_near_enc": 175.0,
+  "z_far_enc": 660.0,
+  "player_z": 0.0,
+  "tan_tilt": 0.6745085168424267,
+  "z_back": -90.0,
+  "z_front": 215.0,
+  "floor_row": 282.90375725550416,
+  "row_offset": -17.09624274449584,
+  "player_depth_at_floor": 0.40110506589296935,
+  "depth_per_room_y": 0.0011529750587026544,
+  "probe": {
+    "back_wall": 0.41102627501177585,
+    "pillar": 0.23452688543167868,
+    "courtyard": 0.8669885387210919
+  }
+}

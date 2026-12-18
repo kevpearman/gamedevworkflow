@@ -1,17 +1,17 @@
 * text=auto eol=lf
 
-# Godot text formats: keep diffable
-*.tscn     text
-*.tres     text
-*.godot    text
-*.gd       text
+# Godot text formats. Keep diffable -- this is the whole point of the project.
+*.tscn   text
+*.tres   text
+*.godot  text
+*.gd     text
 *.gdshader text
-*.import   text
-*.json     text
-*.md       text
+*.import text
+*.json   text
+*.md     text
 *.sh       text eol=lf
 
-# Binaries: never diff or merge
+# Binaries. Never diff or merge these.
 *.png binary
 *.wav binary
 *.ttf binary

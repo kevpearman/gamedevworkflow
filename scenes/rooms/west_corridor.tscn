@@ -1,0 +1,300 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/stairs.tscn" id="4_stairs"]
+[ext_resource type="Texture2D" path="res://art/corridor_colour.png" id="5_plate_c"]
+[ext_resource type="Texture2D" path="res://art/corridor_depth.png" id="6_plate_d"]
+
+[node name="WestCorridor" type="Node2D"]
+script = ExtResource("1_room")
+bounds = Rect2(0, 0, 1400, 400)
+colour_plate = ExtResource("5_plate_c")
+depth_plate = ExtResource("6_plate_d")
+
+[node name="Backdrop" type="Node2D" parent="."]
+
+[node name="BackWall" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 200)
+size = Vector2(1400, 400)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -30
+
+[node name="Wainscot" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 272)
+size = Vector2(1400, 60)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -26
+
+[node name="WainscotRail" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 243)
+size = Vector2(1400, 5)
+color = Color(0.42, 0.34, 0.24, 1.0)
+solid = false
+depth = -25
+
+[node name="CeilingBand" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 60)
+size = Vector2(1400, 20)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -26
+
+[node name="Window0" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(220, 190)
+size = Vector2(150, 150)
+color = Color(0.4, 0.5, 0.72, 1.0)
+solid = false
+depth = -28
+
+[node name="Mullion0" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(220, 190)
+size = Vector2(10, 150)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Transom0" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(220, 190)
+size = Vector2(150, 10)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Pool0" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(220, 296)
+size = Vector2(190, 8)
+color = Color(0.29, 0.31, 0.42, 1.0)
+solid = false
+depth = -2
+
+[node name="Window1" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(460, 190)
+size = Vector2(150, 150)
+color = Color(0.4, 0.5, 0.72, 1.0)
+solid = false
+depth = -28
+
+[node name="Mullion1" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(460, 190)
+size = Vector2(10, 150)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Transom1" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(460, 190)
+size = Vector2(150, 10)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Pool1" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(460, 296)
+size = Vector2(190, 8)
+color = Color(0.29, 0.31, 0.42, 1.0)
+solid = false
+depth = -2
+
+[node name="Window2" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 190)
+size = Vector2(150, 150)
+color = Color(0.4, 0.5, 0.72, 1.0)
+solid = false
+depth = -28
+
+[node name="Mullion2" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 190)
+size = Vector2(10, 150)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Transom2" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 190)
+size = Vector2(150, 10)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Pool2" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(700, 296)
+size = Vector2(190, 8)
+color = Color(0.29, 0.31, 0.42, 1.0)
+solid = false
+depth = -2
+
+[node name="Window3" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(940, 190)
+size = Vector2(150, 150)
+color = Color(0.4, 0.5, 0.72, 1.0)
+solid = false
+depth = -28
+
+[node name="Mullion3" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(940, 190)
+size = Vector2(10, 150)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Transom3" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(940, 190)
+size = Vector2(150, 10)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Pool3" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(940, 296)
+size = Vector2(190, 8)
+color = Color(0.29, 0.31, 0.42, 1.0)
+solid = false
+depth = -2
+
+[node name="Window4" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(1180, 190)
+size = Vector2(150, 150)
+color = Color(0.4, 0.5, 0.72, 1.0)
+solid = false
+depth = -28
+
+[node name="Mullion4" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(1180, 190)
+size = Vector2(10, 150)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Transom4" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(1180, 190)
+size = Vector2(150, 10)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Pool4" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(1180, 296)
+size = Vector2(190, 8)
+color = Color(0.29, 0.31, 0.42, 1.0)
+solid = false
+depth = -2
+
+[node name="Structure" type="Node2D" parent="."]
+
+[node name="Floor" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(700, 340)
+size = Vector2(1400, 80)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="WallL" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(12, 200)
+size = Vector2(24, 400)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="WallR" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(1388, 200)
+size = Vector2(24, 400)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="Ceiling" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(700, 12)
+size = Vector2(1400, 24)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Bench" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(980, 278)
+size = Vector2(70, 44)
+color = Color(0.38, 0.33, 0.36, 1.0)
+solid = false
+depth = 1
+
+[node name="Locker" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(1150, 268)
+size = Vector2(44, 64)
+color = Color(0.38, 0.33, 0.36, 1.0)
+solid = false
+depth = 1
+
+[node name="Foreground" type="Node2D" parent="."]
+
+[node name="PillarEdge0" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(173, 200)
+size = Vector2(5, 400)
+color = Color(0.16, 0.16, 0.22, 1.0)
+solid = false
+depth = 11
+
+[node name="PillarEdge1" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(513, 200)
+size = Vector2(5, 400)
+color = Color(0.16, 0.16, 0.22, 1.0)
+solid = false
+depth = 11
+
+[node name="PillarEdge2" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(853, 200)
+size = Vector2(5, 400)
+color = Color(0.16, 0.16, 0.22, 1.0)
+solid = false
+depth = 11
+
+[node name="PillarEdge3" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(1193, 200)
+size = Vector2(5, 400)
+color = Color(0.16, 0.16, 0.22, 1.0)
+solid = false
+depth = 11
+
+[node name="Pillar0" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(160, 200)
+size = Vector2(26, 400)
+color = Color(0.043, 0.047, 0.075, 1.0)
+solid = false
+depth = 10
+
+[node name="Pillar1" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(500, 200)
+size = Vector2(26, 400)
+color = Color(0.043, 0.047, 0.075, 1.0)
+solid = false
+depth = 10
+
+[node name="Pillar2" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(840, 200)
+size = Vector2(26, 400)
+color = Color(0.043, 0.047, 0.075, 1.0)
+solid = false
+depth = 10
+
+[node name="Pillar3" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(1180, 200)
+size = Vector2(26, 400)
+color = Color(0.043, 0.047, 0.075, 1.0)
+solid = false
+depth = 10
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="ToOffice" parent="Doors" instance=ExtResource("3_door")]
+position = Vector2(110, 300)
+target_room = "west_office"
+target_spawn = "from_corridor"
+label = "West Office"
+
+[node name="ToDarkRoom" parent="Doors" instance=ExtResource("3_door")]
+position = Vector2(1290, 300)
+label = "Dark room"
+locked = true
+locked_message = "Something moved in there. Not yet."
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_office" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 300)
+

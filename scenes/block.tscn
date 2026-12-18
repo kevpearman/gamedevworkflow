@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/block.gd" id="1_b"]
+
+[sub_resource type="RectangleShape2D" id="RS_b"]
+resource_local_to_scene = true
+size = Vector2(64, 16)
+
+[node name="Block" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_b")
+
+[node name="Art" type="Polygon2D" parent="."]
+color = Color(0.2, 0.21, 0.3, 1)
+polygon = PackedVector2Array(-32, -8, 32, -8, 32, 8, -32, 8)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RS_b")

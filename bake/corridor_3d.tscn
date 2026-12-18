@@ -1,0 +1,429 @@
+[gd_scene load_steps=54 format=3]
+
+[sub_resource type="StandardMaterial3D" id="m0"]
+albedo_color = Color(0.3000, 0.3100, 0.3800, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="b0"]
+size = Vector3(1400.000, 24.000, 305.000)
+
+[sub_resource type="StandardMaterial3D" id="m1"]
+albedo_color = Color(0.2700, 0.2800, 0.3500, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="b1"]
+size = Vector3(1400.000, 26.000, 34.000)
+
+[sub_resource type="StandardMaterial3D" id="m2"]
+albedo_color = Color(0.2700, 0.2800, 0.3500, 1)
+roughness = 0.90
+
+[sub_resource type="BoxMesh" id="b2"]
+size = Vector3(24.000, 276.000, 305.000)
+
+[sub_resource type="BoxMesh" id="b3"]
+size = Vector3(24.000, 276.000, 305.000)
+
+[sub_resource type="StandardMaterial3D" id="m3"]
+albedo_color = Color(0.3400, 0.3500, 0.4400, 1)
+roughness = 0.90
+
+[sub_resource type="BoxMesh" id="b4"]
+size = Vector3(1400.000, 115.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b5"]
+size = Vector3(1400.000, 35.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b6"]
+size = Vector3(145.000, 150.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b7"]
+size = Vector3(90.000, 150.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b8"]
+size = Vector3(90.000, 150.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b9"]
+size = Vector3(90.000, 150.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b10"]
+size = Vector3(90.000, 150.000, 20.000)
+
+[sub_resource type="BoxMesh" id="b11"]
+size = Vector3(145.000, 150.000, 20.000)
+
+[sub_resource type="StandardMaterial3D" id="m4"]
+albedo_color = Color(0.1700, 0.1700, 0.2200, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="b12"]
+size = Vector3(9.000, 150.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b13"]
+size = Vector3(150.000, 9.000, 28.000)
+
+[sub_resource type="StandardMaterial3D" id="m5"]
+albedo_color = Color(0.3800, 0.3800, 0.4500, 1)
+roughness = 0.80
+
+[sub_resource type="BoxMesh" id="b14"]
+size = Vector3(172.000, 10.000, 30.000)
+
+[sub_resource type="BoxMesh" id="b15"]
+size = Vector3(9.000, 150.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b16"]
+size = Vector3(150.000, 9.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b17"]
+size = Vector3(172.000, 10.000, 30.000)
+
+[sub_resource type="BoxMesh" id="b18"]
+size = Vector3(9.000, 150.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b19"]
+size = Vector3(150.000, 9.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b20"]
+size = Vector3(172.000, 10.000, 30.000)
+
+[sub_resource type="BoxMesh" id="b21"]
+size = Vector3(9.000, 150.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b22"]
+size = Vector3(150.000, 9.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b23"]
+size = Vector3(172.000, 10.000, 30.000)
+
+[sub_resource type="BoxMesh" id="b24"]
+size = Vector3(9.000, 150.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b25"]
+size = Vector3(150.000, 9.000, 28.000)
+
+[sub_resource type="BoxMesh" id="b26"]
+size = Vector3(172.000, 10.000, 30.000)
+
+[sub_resource type="StandardMaterial3D" id="m6"]
+albedo_color = Color(0.5800, 0.6800, 0.8600, 1)
+roughness = 1.00
+emission_enabled = true
+emission = Color(0.5800, 0.6800, 0.8600, 1)
+emission_energy_multiplier = 0.950
+
+[sub_resource type="BoxMesh" id="b27"]
+size = Vector3(2300.000, 180.000, 12.000)
+
+[sub_resource type="StandardMaterial3D" id="m7"]
+albedo_color = Color(0.3300, 0.3400, 0.4000, 1)
+roughness = 1.00
+emission_enabled = true
+emission = Color(0.3300, 0.3400, 0.4000, 1)
+emission_energy_multiplier = 0.300
+
+[sub_resource type="BoxMesh" id="b28"]
+size = Vector3(2300.000, 150.000, 12.000)
+
+[sub_resource type="StandardMaterial3D" id="m8"]
+albedo_color = Color(0.2700, 0.2900, 0.3100, 1)
+roughness = 1.00
+emission_enabled = true
+emission = Color(0.2700, 0.2900, 0.3100, 1)
+emission_energy_multiplier = 0.200
+
+[sub_resource type="BoxMesh" id="b29"]
+size = Vector3(2300.000, 200.000, 12.000)
+
+[sub_resource type="StandardMaterial3D" id="m9"]
+albedo_color = Color(0.1850, 0.1900, 0.2650, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="b30"]
+size = Vector3(1400.000, 60.000, 6.000)
+
+[sub_resource type="StandardMaterial3D" id="m10"]
+albedo_color = Color(0.4200, 0.3400, 0.2400, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="b31"]
+size = Vector3(1400.000, 5.000, 5.000)
+
+[sub_resource type="BoxMesh" id="b32"]
+size = Vector3(1400.000, 20.000, 6.000)
+
+[sub_resource type="StandardMaterial3D" id="m11"]
+albedo_color = Color(0.3800, 0.3300, 0.3600, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="b33"]
+size = Vector3(70.000, 44.000, 46.000)
+
+[sub_resource type="BoxMesh" id="b34"]
+size = Vector3(44.000, 64.000, 36.000)
+
+[sub_resource type="StandardMaterial3D" id="m12"]
+albedo_color = Color(0.3300, 0.3200, 0.3700, 1)
+roughness = 0.70
+
+[sub_resource type="BoxMesh" id="b35"]
+size = Vector3(26.000, 276.000, 46.000)
+
+[sub_resource type="BoxMesh" id="b36"]
+size = Vector3(26.000, 276.000, 46.000)
+
+[sub_resource type="BoxMesh" id="b37"]
+size = Vector3(26.000, 276.000, 46.000)
+
+[sub_resource type="BoxMesh" id="b38"]
+size = Vector3(26.000, 276.000, 46.000)
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.045, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.30, 0.33, 0.44, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+tonemap_exposure = 1.05
+tonemap_white = 3.0
+
+[node name="Corridor3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1.000000, 0.000000, 0.000000, 0.000000, 0.829038, -0.559193, 0.000000, 0.559193, 0.829038, 700.000, -24.628, 260.000)
+projection = 1
+size = 400.0000
+near = 1.0
+far = 900.0
+current = true
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -312.000, 62.500)
+mesh = SubResource("b0")
+surface_material_override/0 = SubResource("m0")
+
+[node name="Cornice" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -34.000, -66.000)
+mesh = SubResource("b1")
+surface_material_override/0 = SubResource("m1")
+
+[node name="WallL" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.000, -162.000, 62.500)
+mesh = SubResource("b2")
+surface_material_override/0 = SubResource("m2")
+
+[node name="WallR" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1388.000, -162.000, 62.500)
+mesh = SubResource("b3")
+surface_material_override/0 = SubResource("m2")
+
+[node name="WallTop" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -57.500, -80.000)
+mesh = SubResource("b4")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallBottom" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -282.500, -80.000)
+mesh = SubResource("b5")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallPier0" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.500, -190.000, -80.000)
+mesh = SubResource("b6")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallPier1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340.000, -190.000, -80.000)
+mesh = SubResource("b7")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallPier2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 580.000, -190.000, -80.000)
+mesh = SubResource("b8")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallPier3" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 820.000, -190.000, -80.000)
+mesh = SubResource("b9")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallPier4" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1060.000, -190.000, -80.000)
+mesh = SubResource("b10")
+surface_material_override/0 = SubResource("m3")
+
+[node name="WallPier5" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1327.500, -190.000, -80.000)
+mesh = SubResource("b11")
+surface_material_override/0 = SubResource("m3")
+
+[node name="Mullion0" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.000, -190.000, -80.000)
+mesh = SubResource("b12")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Transom0" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.000, -190.000, -80.000)
+mesh = SubResource("b13")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Sill0" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.000, -270.000, -66.000)
+mesh = SubResource("b14")
+surface_material_override/0 = SubResource("m5")
+
+[node name="Mullion1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.000, -190.000, -80.000)
+mesh = SubResource("b15")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Transom1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.000, -190.000, -80.000)
+mesh = SubResource("b16")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Sill1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 460.000, -270.000, -66.000)
+mesh = SubResource("b17")
+surface_material_override/0 = SubResource("m5")
+
+[node name="Mullion2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -190.000, -80.000)
+mesh = SubResource("b18")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Transom2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -190.000, -80.000)
+mesh = SubResource("b19")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Sill2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -270.000, -66.000)
+mesh = SubResource("b20")
+surface_material_override/0 = SubResource("m5")
+
+[node name="Mullion3" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 940.000, -190.000, -80.000)
+mesh = SubResource("b21")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Transom3" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 940.000, -190.000, -80.000)
+mesh = SubResource("b22")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Sill3" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 940.000, -270.000, -66.000)
+mesh = SubResource("b23")
+surface_material_override/0 = SubResource("m5")
+
+[node name="Mullion4" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1180.000, -190.000, -80.000)
+mesh = SubResource("b24")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Transom4" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1180.000, -190.000, -80.000)
+mesh = SubResource("b25")
+surface_material_override/0 = SubResource("m4")
+
+[node name="Sill4" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1180.000, -270.000, -66.000)
+mesh = SubResource("b26")
+surface_material_override/0 = SubResource("m5")
+
+[node name="CourtSky" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -224.276, -340.000)
+mesh = SubResource("b27")
+surface_material_override/0 = SubResource("m6")
+
+[node name="CourtWall" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -378.942, -310.000)
+mesh = SubResource("b28")
+surface_material_override/0 = SubResource("m7")
+
+[node name="CourtGround" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -537.498, -250.000)
+mesh = SubResource("b29")
+surface_material_override/0 = SubResource("m8")
+
+[node name="Wainscot" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -272.000, -64.000)
+mesh = SubResource("b30")
+surface_material_override/0 = SubResource("m9")
+
+[node name="WainscotRail" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -243.000, -60.000)
+mesh = SubResource("b31")
+surface_material_override/0 = SubResource("m10")
+
+[node name="CeilingBand" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700.000, -60.000, -64.000)
+mesh = SubResource("b32")
+surface_material_override/0 = SubResource("m9")
+
+[node name="Bench" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 980.000, -278.000, 34.000)
+mesh = SubResource("b33")
+surface_material_override/0 = SubResource("m11")
+
+[node name="Locker" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1150.000, -268.000, 26.000)
+mesh = SubResource("b34")
+surface_material_override/0 = SubResource("m11")
+
+[node name="Pillar0" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.000, -162.000, 30.000)
+mesh = SubResource("b35")
+surface_material_override/0 = SubResource("m12")
+
+[node name="Pillar1" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 500.000, -162.000, 30.000)
+mesh = SubResource("b36")
+surface_material_override/0 = SubResource("m12")
+
+[node name="Pillar2" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 840.000, -162.000, 30.000)
+mesh = SubResource("b37")
+surface_material_override/0 = SubResource("m12")
+
+[node name="Pillar3" type="MeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1180.000, -162.000, 30.000)
+mesh = SubResource("b38")
+surface_material_override/0 = SubResource("m12")
+
+[node name="Daylight" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(-0.92050, 0.00000, 0.39073, 0.20706, 0.84805, 0.48779, -0.33136, 0.52992, -0.78063, 700.000, -100.000, 200.000)
+light_color = Color(0.800, 0.880, 1.000, 1)
+light_energy = 2.600
+shadow_enabled = true
+directional_shadow_max_distance = 1200.0
+
+[node name="EdgeKey" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.84805, 0.00000, 0.52992, 0.11018, 0.97815, -0.17632, -0.51834, 0.20791, 0.82952, 700.000, -100.000, 200.000)
+light_color = Color(0.980, 0.820, 0.620, 1)
+light_energy = 0.850
+shadow_enabled = true
+directional_shadow_max_distance = 1200.0
+
+[node name="WarmL" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.000, -110.000, 70.000)
+light_color = Color(1.000, 0.720, 0.420, 1)
+light_energy = 22.000
+omni_range = 340.0
+omni_attenuation = 0.6
+
+[node name="WarmR" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1260.000, -110.000, 70.000)
+light_color = Color(1.000, 0.720, 0.420, 1)
+light_energy = 22.000
+omni_range = 340.0
+omni_attenuation = 0.6

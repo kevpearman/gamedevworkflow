@@ -1,0 +1,86 @@
+class_name Walker
+extends CharacterBody2D
+
+## No jump. No gravity. The player is locked to a floor line and moves on one
+## axis, exactly like a fixed-camera RE character. Vertical movement happens
+## only via stairs, and depth movement only via doors — both scripted.
+
+enum State { FREE, STAIRS, DOOR_IN, DOOR_OUT, LOCKED }
+
+const SPEED := 96.0
+const ACCEL := 900.0
+const FRICTION := 1200.0
+
+var state: State = State.FREE
+var facing := 1
+var _bob := 0.0
+
+@onready var _body: Node2D = $Body
+@onready var _face: Node2D = $Body/Face
+
+func _ready() -> void:
+	add_to_group("player")
+
+func _physics_process(delta: float) -> void:
+	if state != State.FREE:
+		velocity = Vector2.ZERO
+		return
+
+	var dir := Input.get_axis("move_left", "move_right")
+	if absf(dir) > 0.01:
+		velocity.x = move_toward(velocity.x, dir * SPEED, ACCEL * delta)
+		facing = int(signf(dir))
+		_body.scale.x = facing
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
+	velocity.y = 0.0
+	move_and_slide()
+
+	# Walk bob. Cheap, and it stops the character reading as a sliding decal.
+	if absf(velocity.x) > 4.0:
+		_bob += delta * 11.0
+		_body.position.y = -absf(sin(_bob)) * 1.6
+	else:
+		_bob = 0.0
+		_body.position.y = move_toward(_body.position.y, 0.0, 30.0 * delta)
+
+## Turning away from camera is the whole depth trick: hide the face, shrink,
+## drift up toward the vanishing point.
+func face_away(away: bool) -> void:
+	_face.visible = not away
+
+func enter_door(door_pos: Vector2) -> Tween:
+	state = State.DOOR_IN
+	velocity = Vector2.ZERO
+	face_away(true)
+	_body.scale.x = 1
+	var tw := create_tween().set_parallel()
+	tw.tween_property(self, ^"global_position", door_pos + Vector2(0, -18), 0.55) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(self, ^"scale", Vector2(0.42, 0.42), 0.55) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	return tw
+
+func exit_door(spawn_pos: Vector2) -> Tween:
+	state = State.DOOR_OUT
+	global_position = spawn_pos + Vector2(0, -18)
+	scale = Vector2(0.42, 0.42)
+	face_away(true)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(self, ^"global_position", spawn_pos, 0.45) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, ^"scale", Vector2.ONE, 0.45) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.chain().tween_callback(func() -> void:
+		face_away(false)
+		state = State.FREE)
+	return tw
+
+func climb(to_pos: Vector2, duration: float) -> Tween:
+	state = State.STAIRS
+	velocity = Vector2.ZERO
+	var tw := create_tween()
+	tw.tween_property(self, ^"global_position", to_pos, duration) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void: state = State.FREE)
+	return tw

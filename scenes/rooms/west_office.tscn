@@ -1,0 +1,243 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/stairs.tscn" id="4_stairs"]
+
+[node name="WestOffice" type="Node2D"]
+script = ExtResource("1_room")
+bounds = Rect2(0, 0, 900, 400)
+
+[node name="Backdrop" type="Node2D" parent="."]
+
+[node name="BackWall" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(450, 200)
+size = Vector2(900, 400)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -30
+
+[node name="Wainscot" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(450, 270)
+size = Vector2(900, 64)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -26
+
+[node name="WainscotRail" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(450, 239)
+size = Vector2(900, 5)
+color = Color(0.42, 0.34, 0.24, 1.0)
+solid = false
+depth = -25
+
+[node name="Panel0" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(150, 170)
+size = Vector2(140, 96)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -27
+
+[node name="PanelIn0" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(150, 170)
+size = Vector2(130, 86)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -26
+
+[node name="Panel1" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(350, 170)
+size = Vector2(140, 96)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -27
+
+[node name="PanelIn1" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(350, 170)
+size = Vector2(130, 86)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -26
+
+[node name="Panel2" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(830, 170)
+size = Vector2(140, 96)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -27
+
+[node name="PanelIn2" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(830, 170)
+size = Vector2(130, 86)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -26
+
+[node name="Window" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(620, 178)
+size = Vector2(150, 116)
+color = Color(0.25, 0.31, 0.48, 1.0)
+solid = false
+depth = -28
+
+[node name="Mullion" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(620, 178)
+size = Vector2(9, 116)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = -27
+
+[node name="Pool" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(620, 294)
+size = Vector2(190, 8)
+color = Color(0.29, 0.31, 0.42, 1.0)
+solid = false
+depth = -2
+
+[node name="Sconce" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(250, 130)
+size = Vector2(9, 24)
+color = Color(0.42, 0.34, 0.24, 1.0)
+solid = false
+depth = -25
+
+[node name="Glow" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(250, 118)
+size = Vector2(28, 28)
+color = Color(0.95, 0.72, 0.4, 0.3)
+solid = false
+depth = -25
+
+[node name="CeilingBand" parent="Backdrop" instance=ExtResource("2_block")]
+position = Vector2(450, 62)
+size = Vector2(900, 20)
+color = Color(0.185, 0.19, 0.265, 1.0)
+solid = false
+depth = -26
+
+[node name="Structure" type="Node2D" parent="."]
+
+[node name="Floor" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(450, 340)
+size = Vector2(900, 80)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="WallL" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(12, 200)
+size = Vector2(24, 400)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="WallR" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(888, 200)
+size = Vector2(24, 400)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="Ceiling" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(450, 26)
+size = Vector2(900, 52)
+color = Color(0.28, 0.29, 0.39, 1.0)
+
+[node name="Rug" parent="Structure" instance=ExtResource("2_block")]
+position = Vector2(430, 296)
+size = Vector2(420, 4)
+color = Color(0.35, 0.17, 0.19, 1.0)
+solid = false
+depth = -1
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Desk" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(330, 276)
+size = Vector2(118, 48)
+color = Color(0.38, 0.33, 0.36, 1.0)
+solid = false
+depth = 1
+
+[node name="DeskLamp" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(330, 246)
+size = Vector2(30, 14)
+color = Color(0.35, 0.72, 0.62, 1.0)
+solid = false
+depth = 2
+
+[node name="Papers" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(296, 250)
+size = Vector2(34, 5)
+color = Color(0.42, 0.34, 0.24, 0.6)
+solid = false
+depth = 2
+
+[node name="Cabinet" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(520, 262)
+size = Vector2(46, 76)
+color = Color(0.38, 0.33, 0.36, 1.0)
+solid = false
+depth = 1
+
+[node name="CabinetSeam" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(520, 252)
+size = Vector2(38, 4)
+color = Color(0.135, 0.14, 0.205, 1.0)
+solid = false
+depth = 2
+
+[node name="Shelf" parent="Props" instance=ExtResource("2_block")]
+position = Vector2(760, 268)
+size = Vector2(56, 64)
+color = Color(0.38, 0.33, 0.36, 1.0)
+solid = false
+depth = 1
+
+[node name="Foreground" type="Node2D" parent="."]
+
+[node name="Pillar" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(700, 200)
+size = Vector2(26, 400)
+color = Color(0.043, 0.047, 0.075, 1.0)
+solid = false
+depth = 10
+
+[node name="PillarEdge" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(713, 200)
+size = Vector2(5, 400)
+color = Color(0.16, 0.16, 0.22, 1.0)
+solid = false
+depth = 11
+
+[node name="Crate" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(430, 306)
+size = Vector2(66, 38)
+color = Color(0.065, 0.07, 0.105, 1.0)
+solid = false
+depth = 10
+
+[node name="CrateLid" parent="Foreground" instance=ExtResource("2_block")]
+position = Vector2(430, 288)
+size = Vector2(70, 6)
+color = Color(0.16, 0.16, 0.22, 1.0)
+solid = false
+depth = 11
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="ToHall" parent="Doors" instance=ExtResource("3_door")]
+position = Vector2(120, 300)
+target_room = "hall"
+target_spawn = "from_west_office"
+label = "Main Hall"
+
+[node name="ToCorridor" parent="Doors" instance=ExtResource("3_door")]
+position = Vector2(790, 300)
+target_room = "west_corridor"
+target_spawn = "from_office"
+label = "West Corridor"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_hall" type="Marker2D" parent="Spawns"]
+position = Vector2(190, 300)
+
+[node name="from_corridor" type="Marker2D" parent="Spawns"]
+position = Vector2(720, 300)
+
