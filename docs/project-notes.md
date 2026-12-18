@@ -1,6 +1,6 @@
 # AI-assisted game development — decisions, evidence, open work
 
-> **Resuming in a new chat?** This file carries all the reasoning. The code
+> **Resuming in a new chat?** Read `docs/HANDOVER.md` first. This file carries all the reasoning. The code
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
