@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# Godot text formats: keep diffable
+*.tscn     text
+*.tres     text
+*.godot    text
+*.gd       text
+*.gdshader text
+*.import   text
+*.json     text
+*.md       text
+*.sh       text eol=lf
+
+# Binaries: never diff or merge
+*.png binary
+*.wav binary
+*.ttf binary
+*.glb binary
+*.fbx binary
+*.res binary
