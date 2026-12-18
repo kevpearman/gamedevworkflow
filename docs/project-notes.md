@@ -4,8 +4,8 @@
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) Godot editor plugin, for live viewing — the
-> headless MCP loop on the home PC already works (D12); (2) art bake-off — PixelLab-style direct 2D
+> **Next up, in order:** (1) decide first-game scope (see section 7);
+> (2) art bake-off — PixelLab-style direct 2D
 > generation vs. the 3D→sprite bake, which decides how much of R10 to build;
 > (3) R10 / R2 as before.
 
@@ -242,8 +242,21 @@ setup, recorded because every step was a trap:
 - Desktop app settings: **Run on startup** and **Keep computer awake** on.
 - The device shell (`device_bash`) is a Linux VM, not Windows — the Godot
   editor is reached only through the MCP server.
-- Still to do: the editor plugin (`addons/godot_mcp_server`, ships with the
-  package) for live viewing in the editor.
+- **Editor plugin working** (`addons/godot_mcp_server`, committed, enabled in
+  `project.godot`). Server env `GODOT_MCP_MODE=editor` +
+  `GODOT_PROJECT_PATH`; falls back to headless when the editor is closed, so
+  phone sessions still work. Open the editor *before* starting Claude.
+  `ALLOW_UNSAFE_CONFIRM` also needs `NODE_ENV=development` or the server exits
+  at start (do **not** use `GODOT_MCP_ALLOW_UNSAFE=true` — it also disables
+  the GDScript sandbox). Verified: a live `scene.edit_node` on
+  `HUD/RoomTitle` appeared in the open editor, undoable with Ctrl+Z; and
+  `runtime.run_project preview=true` opened a playable window on the PC.
+- Plugin quirks: `add_node` only accepts a strict whitelist (Node2D, Sprite2D,
+  physics bodies, audio, timers…) — **not Polygon2D**, which the atrium uses;
+  Control nodes (Label etc.) need the `ui` tool, which the default `basic`
+  tool profile hides (`GODOT_MCP_PROFILE=full` to expose). Editing existing
+  nodes works. Headless `--import` with the plugin enabled logs one harmless
+  shutdown error from `sync_commands.gd`.
 
 Gameplay/fun is deliberately *not* on the critical path: if the workflow is
 proven, it transfers to whatever game concept follows.
@@ -393,6 +406,11 @@ Late-stage concern.
 
 ## 7. Open questions
 
+- **First-game scope.** *(Dec 2026, open)* The current design is ambitious and
+  Kev is tempted to keep it that way; the conventional advice is a small game
+  shipped first, but that route has historically killed his enthusiasm.
+  Deliberately deferred. One middle path to weigh: keep this project, but
+  define a small *publishable slice* of it as the first release.
 - **Art direction.** Unresolved and now blocking-ish: the sprite bake wants a
   real target. Restricted palette? Which era of cyberpunk tech? What material
   language? This is the director decision that everything else serves.
