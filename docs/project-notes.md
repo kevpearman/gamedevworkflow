@@ -358,6 +358,13 @@ assertions on frame count, pivot, dimensions and palette. Normal-map pass
 alongside albedo. The conformance tooling falls out as a side effect, and that
 is the real antidote to generative drift.
 
+**Status (18 Dec):** harness built in `bake/sprite/` against a placeholder
+humanoid made in code (17 humanoid-profile bones, idle + walk). Bakes hard-pixel
+48 px and smooth 192 px sheets, palette-snapped, with normal maps;
+`tests/sprite_bake_test` checks frame count, pivot, height, palette, alpha and
+normals (25 checks). Retargeting a real GLB is still unproven: waits for the
+Meshy courier file.
+
 Known landmine: a reported Godot 4.3–4.4 regression silently renames bones in
 multi-skeleton GLB files, breaking bone maps. May be fixed in 4.7.2; fails
 quietly if not.

@@ -1,0 +1,34 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "idle",
+      "count": 4,
+      "first": 0,
+      "id": "idle"
+    },
+    {
+      "clip": "walk",
+      "count": 8,
+      "first": 4,
+      "id": "walk"
+    }
+  ],
+  "figure_px": 46.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 12,
+  "model": "placeholder",
+  "model_height": 1.86500000953674,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    24,
+    47
+  ],
+  "pixel_cell": 48,
+  "smooth_cell": 192
+}
