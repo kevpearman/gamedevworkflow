@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3_door"]
 [ext_resource type="PackedScene" path="res://scenes/stairs.tscn" id="4_stairs"]
+[ext_resource type="Script" path="res://scripts/scenery.gd" id="5_scenery"]
 
 [node name="WestOffice" type="Node2D"]
 script = ExtResource("1_room")
@@ -218,6 +219,10 @@ size = Vector2(70, 6)
 color = Color(0.16, 0.16, 0.22, 1.0)
 solid = false
 depth = 11
+
+[node name="Scenery" type="Node2D" parent="."]
+script = ExtResource("5_scenery")
+style = "smooth"
 
 [node name="Doors" type="Node2D" parent="."]
 
