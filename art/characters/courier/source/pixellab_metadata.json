@@ -1,0 +1,36 @@
+{
+  "group_id": "d73ac886-32e5-479d-928c-c5f9d9262edb",
+  "states": [
+    {
+      "character": {
+        "id": "a6eb657f-176c-48e0-8211-090d6eed4582",
+        "name": "Idle",
+        "prompt": "street courier in profile, side view, gritty 1980s retro-future cyberpunk. Worn charcoal hooded jacket with high collar over a dull padded armour vest, dark cargo trousers, heavy scuffed boots, fingerless gloves, small satchel on the hip, heavy old pistol held low in one hand. Hood shadows the face, one small cyan glowing cyber-eye. Muted slate-blue and rust-brown clothing, warm amber light from the front, thin cyan rim light from behind. Matte, dirty, used. No purple, no chrome, no neon clothing.",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-18T21:48:05.148374+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-18T21:51:55.337038"
+}

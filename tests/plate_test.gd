@@ -192,6 +192,17 @@ func _count_player_pixels() -> int:
 				n += 1
 	return n
 
+## Horizontal offset from the feet pivot to the centre of the character's
+## visible pixels in its current frame. 0 for anything that isn't a sprite.
+func _visual_centre_offset() -> float:
+	var spr := _player.get_node_or_null(^"Body/Sprite") as AnimatedSprite2D
+	if spr == null:
+		return 0.0
+	var tex := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
+	var used := tex.get_image().get_used_rect()
+	var left := spr.offset.x + used.position.x
+	return left + used.size.x * 0.5
+
 func _park(x: float) -> void:
 	_player.global_position = Vector2(x, float(_meta["floor_y"]))
 	_player.state = Walker.State.FREE
@@ -260,7 +271,9 @@ func _process(_d: float) -> void:
 
 			_pillar_checks()
 		16:
-			_park(float(_pillars[0]["x"]))
+			# Centre the character's drawn pixels, not its feet pivot, on the
+			# pillar: a sprite's silhouette is rarely symmetric about its feet.
+			_park(float(_pillars[0]["x"]) - _visual_centre_offset())
 			_player.visible = false
 		24:
 			_ref = _grab()

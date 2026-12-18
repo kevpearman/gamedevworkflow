@@ -13,10 +13,11 @@ const FRICTION := 1200.0
 
 var state: State = State.FREE
 var facing := 1
-var _bob := 0.0
 
 @onready var _body: Node2D = $Body
 @onready var _face: Node2D = $Body/Face
+@onready var _sprite: AnimatedSprite2D = $Body/Sprite
+var _away := false
 
 func _ready() -> void:
 	add_to_group("player")
@@ -24,6 +25,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state != State.FREE:
 		velocity = Vector2.ZERO
+		if not _away and _sprite.animation == &"walk":
+			_sprite.play(&"idle")
 		return
 
 	var dir := Input.get_axis("move_left", "move_right")
@@ -36,18 +39,15 @@ func _physics_process(delta: float) -> void:
 	velocity.y = 0.0
 	move_and_slide()
 
-	# Walk bob. Cheap, and it stops the character reading as a sliding decal.
-	if absf(velocity.x) > 4.0:
-		_bob += delta * 11.0
-		_body.position.y = -absf(sin(_bob)) * 1.6
-	else:
-		_bob = 0.0
-		_body.position.y = move_toward(_body.position.y, 0.0, 30.0 * delta)
+	# The sprite carries its own walk cycle, so no procedural bob.
+	_sprite.play(&"walk" if absf(velocity.x) > 4.0 else &"idle")
 
 ## Turning away from camera is the whole depth trick: hide the face, shrink,
 ## drift up toward the vanishing point.
 func face_away(away: bool) -> void:
 	_face.visible = not away
+	_away = away
+	_sprite.play(&"away" if away else &"idle")
 
 func enter_door(door_pos: Vector2) -> Tween:
 	state = State.DOOR_IN
