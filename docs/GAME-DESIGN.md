@@ -1,0 +1,147 @@
+# Game design: first draft (19 Dec 2026)
+
+Everything here is a **draft for Kev to cut, change or approve**. Only what
+`PREMISE.md` marks as agreed is settled. Names are placeholders. Avoid
+Shadowrun IP names (corps, Red Samurai and so on) and use original ones.
+
+---
+
+## 1. Core loop
+
+```
+Van (hub) -> pick chassis + loadout -> jack in at the loading dock
+  -> climb floors: fight, hack, loot, plant relays
+  -> zone boss -> elevator shortcut unlocked
+  -> body destroyed / trace maxed / jack out
+  -> back in the van: spend paydata on upgrades -> repeat
+```
+
+- **A run** is one breach of the tower. It ends when you run out of bodies,
+  jack out voluntarily, or the trace forces the van to flee.
+- **Bodies are lives.** The van holds a small stock of chassis (2-3 at the
+  start). When a body is destroyed, the next one deploys at the most recent
+  relay. The trace keeps counting.
+- **Bodies are lost, the runner isn't.** That's the in-world reason runs repeat.
+
+## 2. The tower
+
+Four zones of about three floors each. Each zone ends in a mini-boss, and the
+final boss waits at the top. That's sized for a first game.
+
+| Zone | Floors | Feel | Mini-boss (idea) |
+|---|---|---|---|
+| 1. Sublevels | Loading dock, parking, maintenance | Concrete, sodium light, freight | Security chief in a cargo loader mech |
+| 2. Offices | Open-plan, server rooms, atrium | Amber CRTs, glass, rain on windows | Twin bodyguards |
+| 3. R&D | Labs, test ranges, clean rooms | Cyan light, prototypes, quarantine | Prototype combat android |
+| 4. Executive | Penthouse, boardroom, rooftop pad | Luxury, art, private army | Final boss |
+
+- **Floors are reshuffled every run** from hand-authored rooms (the room kit),
+  not fully procedural. Same zone, same rules, different layout. This keeps the
+  D3/D5 room-graph work useful.
+- **Exits** need a keycard (found on the floor) or a hack.
+- **Elevator shortcut:** after you beat a zone's mini-boss, later runs can
+  start at that zone (Souls-style shortcut). The cost: you skip that zone's loot.
+
+## 3. Moment-to-moment play
+
+- **Shooting is the main verb** (ranged first, per D8). Aim, shoot, dodge or
+  dash, use cover.
+- **Hacking is the second verb.** It uses a **bandwidth** meter that refills
+  over time. You hack cameras, doors, turrets, drones and terminals, but
+  hacking is loud, so it raises the trace. This is where the deckbuilder idea
+  can live later as hacking programs you pick like cards.
+- **Loot:** weapons, cyberware mods, programs, keycards, scrip (spent during
+  the run) and paydata (kept between runs).
+- **Relays:** you carry a few relay charges and plant them at relay points.
+  A relay is your respawn point for the rest of the run and an exit point
+  where you can jack out and keep your loot.
+
+### Trace (soft clock)
+- Rises over time, and faster when you set off alarms, get seen by cameras
+  or hack.
+- Thresholds: **Alert** (more patrols) -> **Lockdown** (doors seal, turrets
+  arm) -> **Hunters** (a corp kill team comes after you).
+- At max, the van has to move. The run ends, but you keep whatever you've
+  already banked.
+
+## 4. Upgrade paths
+
+**Per run (lost when the run ends)**
+- Weapons: pistol, SMG, shotgun, rifle, then exotics (rail gun, smart gun).
+  These are separate models attached to the hand bone.
+- Cyberware mods in body slots: head (sensors, smartlink aim assist),
+  torso (armour plating), arms (recoil, arm blade), legs (dash, speed).
+- Programs: Spoof (blind a camera), Possess (take over a turret or drone),
+  Overload (stun), Breaker (open a door without a keycard), Blackout (kill
+  the lights).
+
+**Permanent (bought with paydata in the van)**
+- **Chassis:** unlock new body types.
+  - Courier: fast, light armour, extra dash.
+  - Frame: slow, heavy armour, two weapon mounts.
+  - Ghost: weak, but can cloak, and hacks are quieter.
+  - Later: a drone-carrier chassis that deploys its own mini-drone.
+- **Van:**
+  - Rig: more bandwidth.
+  - Cooling: slower trace.
+  - Antenna: more relay charges, longer range.
+  - Fabricator: more spare bodies per run, or better starting gear.
+  - Decoy: resets the trace once per run.
+- **Contacts (later):** a fixer, a street doc and an arms dealer unlock hub
+  services and deliver story between runs.
+
+## 5. Enemies
+
+| Enemy | Role | Zones |
+|---|---|---|
+| Security guard | Basic pistol grunt | 1-2 |
+| Riot trooper | Shield, pushes forward, flank him | 1-3 |
+| Heavy | Minigun, slow, area denial | 2-4 |
+| Hover drone | Light flying shooter, comes in groups | 1-4 |
+| Swarm | Tiny drones, rush you, weak alone | 3-4 |
+| Spider mine | Crawls to you and explodes | 2-3 |
+| Cyber hound | Fast melee, tracks hidden bodies | 2-4 |
+| Turret / camera | Static. Cameras raise the trace, turrets shoot. Both hackable | 1-4 |
+| Lab prototype | Glitchy android, unpredictable | 3 |
+| Elite guard | The corp's private army, uses tactics and cover | 4 |
+| **Hunter team** | Trace response. Tough, relentless | any |
+
+**Final boss candidates** (Streets of Rage 3 / Final Fight energy):
+1. **The corp leader in a super-robot** (RoboCop / ED-209). Big, readable,
+   phased fight, and the most arcade-like.
+2. **The tower's AI.** It possesses the building itself (turrets, doors,
+   drones) and finally a body of its own. More Gibson.
+3. **Both:** you beat the leader's robot, then the AI takes over the wreck.
+
+## 6. Story elements
+
+- **Setting:** an unnamed megacity in a Blade Runner-style perpetual night.
+  The Spire is a corp arcology (placeholder corp name: Halcyon Dynamics).
+- **The runner:** a decker/runner, maybe with a small team, working from the van.
+- **Delivery:** light-touch, so it never stops a run.
+  - Comms chatter from the team during runs.
+  - Paydata fragments found on floors (emails, logs, voice memos).
+  - Short hub conversations in the van between runs (Hades-style).
+  - Boss encounters.
+- **The tower AI** is watching the whole time and comments now and then.
+  That lets you hint at a twist.
+- **Why climb? (open).** Seeds to pick from later:
+  1. A routine extraction job goes wrong and a teammate is trapped inside.
+  2. The AI itself hired you through a fixer, and you don't know it yet.
+  3. Revenge: the corp burned your old crew, and the leader is at the top.
+- **Later:** magic, metahumans, outdoor areas.
+
+## 7. Open questions
+
+- Camera: low top-down or side view? (The courier test was low top-down with
+  8 directions.)
+- Run length target: 20-40 minutes for a full climb?
+- Is melee in at launch, or ranged only (D8)?
+- Final boss and the motive.
+
+## 8. First Tripo shopping list (when approved)
+
+Characters (rigged, about 95 credits each): base proxy chassis, guard, riot
+trooper, heavy, cyber hound. Mechanical (about 55-95): hover drone, turret,
+camera, spider mine. Props (about 55 each): around 15 for the sublevels and
+offices, plus the van. **Rough total: 1,800-2,200 credits** of the ~5,950.

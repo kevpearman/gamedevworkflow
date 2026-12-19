@@ -1,6 +1,6 @@
 # Game premise (agreed 19 Dec 2026)
 
-This is the working premise for the first game. The details get filled in later.
+This is the working premise for the first game. The detailed draft design is in `GAME-DESIGN.md`.
 
 ## Game
 - A **roguelite shooter set in one corporate arcology tower** ("The Spire",
