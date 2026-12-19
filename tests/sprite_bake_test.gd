@@ -7,7 +7,6 @@ extends Node
 ##   ./Godot_v4.7.2-stable_linux.x86_64 --headless res://tests/sprite_bake_test.tscn
 ## Exits non-zero on failure.
 
-const CONFIG := "res://bake/sprite/bake_config.json"
 
 var _failures: Array[String] = []
 var _checks := 0
@@ -24,7 +23,13 @@ func _check(name: String, ok: bool, detail: String = "") -> void:
 		print("  FAIL ", name, "  ", detail)
 
 func _ready() -> void:
-	cfg = JSON.parse_string(FileAccess.get_file_as_string(CONFIG))
+	# Same `-- config=res://...` argument as the bake.
+	var path := "res://bake/sprite/bake_config.json"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("config="):
+			path = a.substr(7)
+	print("sprite_bake_test: config ", path)
+	cfg = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var out_dir: String = cfg["out_dir"]
 	var mtxt := FileAccess.get_file_as_string(out_dir + "sheet_meta.json")
 	_check("sheet_meta.json exists", mtxt != "")

@@ -10,7 +10,9 @@ placeholder figure, because the Meshy courier couldn't be downloaded yet.
 # 1. Bake (needs a display: xvfb in the cloud, or just run it on the PC)
 xvfb-run -a -s "-screen 0 640x360x24" \
   ./Godot_v4.7.2-stable_linux.x86_64 --rendering-driver opengl3 res://bake/sprite/sprite_bake.tscn
-# 2. Check (headless, 25 checks)
+# Another config (e.g. the Tripo courier at 1440p scale): add after the scene
+#   -- config=res://bake/sprite/courier_tripo.json
+# 2. Check (headless, 25 checks; same -- config=... argument)
 ./Godot_v4.7.2-stable_linux.x86_64 --headless res://tests/sprite_bake_test.tscn
 # 3. Review images (Pillow)
 python3 bake/sprite/build_comparison.py
@@ -29,6 +31,8 @@ The bake takes about 5 seconds for 12 frames.
 | `../../shaders/view_normal.gdshader` | Normal pass: view-space normals, Godot 2D convention |
 | `../../art/palette.hex` | The 16 colours from ART-DIRECTION.md; single source for bake and test |
 | `build_comparison.py` | `comparison.png` and `walk_compare.gif` for review |
+| `courier_tripo.json` | The Tripo courier (19 Dec) at D13's 1440p scale: 288 px smooth cells, 252 px figure, idle (first 2 s of the clip) and walk |
+| `build_courier_compare.py` | Review images for the Tripo courier against PixelLab |
 
 Output goes to `art/characters/placeholder/`: `sheet_pixel.png` (48 px cells),
 `sheet_smooth.png` (192 px cells), a matching `_normal` sheet for each, and
@@ -52,6 +56,11 @@ frames first, then walk. Never hand-edit these; re-bake.
   palette colour among the covered samples. Alpha is 0 or 1.
 - **Smooth:** box-filtered from 8x to 4x with premultiplied alpha, then every
   colour snapped to the palette. Soft alpha edges, cel-like banding.
+  `smooth_variants` (e.g. `[0.0, 0.5]`) also writes `sheet_smooth_gradeNN.png`:
+  colours pulled only NN% toward the palette, for textured models where a hard
+  16-colour snap looks blotchy. Not test-checked; review aids until Kev picks.
+- **Clip window:** an animation can set `"start"` and `"span"` (seconds) to
+  sample part of a long clip, e.g. the first 2 s of a 15 s idle.
 
 ## Swapping in the Meshy courier (or any GLB/FBX)
 
@@ -79,7 +88,8 @@ Meshy rig, which would need the retargeted rest poses to line up.
   shrunk back to pixels. Showing smooth sprites in the atrium needs
   `stretch/mode="canvas_items"` or a separate high-res layer. That's a
   project-wide choice, so it waits for the style decision.
-- Lighting is tuned only lightly; the cyan rim mostly snaps to grey on the
-  placeholder's grey materials. Tune on the real model.
+- Lighting was retuned on the Tripo courier (19 Dec): the cyan rim now sits
+  behind and away from the camera so it only catches back edges. With the
+  rim on the camera side it flooded the whole visible side cyan.
 - The normal maps are baked and checked but not yet wired to a
   `CanvasTexture` in game.

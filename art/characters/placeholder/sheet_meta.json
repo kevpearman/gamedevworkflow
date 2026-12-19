@@ -14,6 +14,7 @@
       "id": "walk"
     }
   ],
+  "config": "res://bake/sprite/bake_config.json",
   "figure_px": 46.0,
   "files": {
     "pixel": "sheet_pixel.png",

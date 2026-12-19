@@ -93,7 +93,10 @@ func to_pixel(hi: Image, s: int, coverage: float) -> Image:
 			out.set_pixel(bx, by, palette[best])
 	return out
 
-func to_smooth(hi: Image, f: int) -> Image:
+## grade: 1.0 = snap fully to the palette; 0.0 = keep the render's colours;
+## in between = pull each colour that far toward its nearest palette colour
+## (a colour grade rather than a hard snap, for textured models).
+func to_smooth(hi: Image, f: int, grade: float = 1.0) -> Image:
 	var w := hi.get_width() / f
 	var h := hi.get_height() / f
 	var out := Image.create(w, h, false, Image.FORMAT_RGBA8)
@@ -116,7 +119,12 @@ func to_smooth(hi: Image, f: int) -> Image:
 			if alpha < 0.12:
 				out.set_pixel(bx, by, Color(0, 0, 0, 0))
 				continue
-			var p := palette[nearest(Color(rgb.x, rgb.y, rgb.z))]
+			var src := Color(rgb.x, rgb.y, rgb.z)
+			var p := src
+			if grade >= 1.0:
+				p = palette[nearest(src)]   # exact: a lerp by 1.0 can round off-palette
+			elif grade > 0.0:
+				p = src.lerp(palette[nearest(src)], grade)
 			out.set_pixel(bx, by, Color(p.r, p.g, p.b, alpha))
 	return out
 

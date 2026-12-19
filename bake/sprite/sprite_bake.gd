@@ -22,7 +22,7 @@ extends Node
 ##   xvfb-run -a -s "-screen 0 640x360x24" ./Godot_v4.7.2-stable_linux.x86_64 \
 ##       --rendering-driver opengl3 res://bake/sprite/sprite_bake.tscn
 
-const CONFIG := "res://bake/sprite/bake_config.json"
+const DEFAULT_CONFIG := "res://bake/sprite/bake_config.json"
 const NORMAL_SHADER := "res://shaders/view_normal.gdshader"
 
 var cfg: Dictionary
@@ -34,8 +34,16 @@ var _cam: Camera3D
 var _root_bone := -1
 var _root_rest := Vector3.ZERO
 
+## Config path: pass `-- config=res://...` after the scene to bake another one.
+static func config_path() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("config="):
+			return a.substr(7)
+	return DEFAULT_CONFIG
+
 func _ready() -> void:
-	cfg = JSON.parse_string(FileAccess.get_file_as_string(CONFIG))
+	print("sprite_bake: config ", config_path())
+	cfg = JSON.parse_string(FileAccess.get_file_as_string(config_path()))
 	_run()
 
 func _run() -> void:
@@ -53,11 +61,15 @@ func _run() -> void:
 	for anim in cfg["animations"]:
 		var clip: String = anim["clip"]
 		assert(_ap.has_animation(clip), "model has no clip '%s'; has %s" % [clip, _ap.get_animation_list()])
-		var length := _ap.get_animation(clip).length
+		# Optional window into the clip: "start" and "span" in seconds. Frames
+		# are spaced evenly across it, so a span of one loop gives a seamless cycle.
+		var start := float(anim.get("start", 0.0))
+		var span := float(anim.get("span", _ap.get_animation(clip).length - start))
 		for i in int(anim["frames"]):
-			_pose(clip, length * i / float(anim["frames"]))
+			var t := start + span * i / float(anim["frames"])
+			_pose(clip, t)
 			colour.append(await _grab())
-			shots.append({"id": anim["id"], "clip": clip, "t": length * i / float(anim["frames"])})
+			shots.append({"id": anim["id"], "clip": clip, "t": t})
 	_swap_to_normals()
 	var normal := []
 	for s in shots:
@@ -98,9 +110,9 @@ func _setup_viewport(px: int) -> void:
 	var rim := DirectionalLight3D.new()
 	rim.name = "RimCyan"
 	rim.light_color = Color("3fc6d6")
-	rim.light_energy = 2.4
+	rim.light_energy = 1.8
 	_vp.add_child(rim)
-	rim.look_at_from_position(Vector3(-1.0, 0.45, 0.35), Vector3.ZERO)
+	rim.look_at_from_position(Vector3(-0.7, 0.3, -1.0), Vector3.ZERO)
 
 	_cam = Camera3D.new()
 	_cam.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -204,9 +216,18 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 		"smooth": Image.create(cell * sm * n, cell * sm, false, Image.FORMAT_RGBA8),
 		"smooth_normal": Image.create(cell * sm * n, cell * sm, false, Image.FORMAT_RGBA8),
 	}
+	# Review variants of the smooth sheet: palette-graded and ungraded colour.
+	# Not checked by the test; they exist to compare against the full snap.
+	var grades: Array = cfg.get("smooth_variants", [])
+	for g in grades:
+		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm, false, Image.FORMAT_RGBA8)
 	for i in n:
 		var px := post.to_pixel(colour[i], ss, float(cfg["pixel_coverage"]))
 		var smo := post.to_smooth(colour[i], ss / sm)
+		for g in grades:
+			sheets["smooth_grade%02d" % int(round(float(g) * 100))].blit_rect(
+				post.to_smooth(colour[i], ss / sm, float(g)),
+				Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, 0))
 		sheets["pixel"].blit_rect(px, Rect2i(0, 0, cell, cell), Vector2i(i * cell, 0))
 		sheets["smooth"].blit_rect(smo, Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, 0))
 		sheets["pixel_normal"].blit_rect(SpritePost.normals_down(normal[i], px),
@@ -229,6 +250,7 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 	var meta := {
 		"_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
 		"model": cfg["model"],
+		"config": config_path(),
 		"frames": n,
 		"animations": ranges,
 		"files": files,
