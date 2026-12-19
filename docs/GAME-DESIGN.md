@@ -170,10 +170,14 @@ final boss waits at the top. That's sized for a first game.
 - **Hotline Miami:** noise drawing enemies, in some form (gunshots,
   alarms, loud body quirks).
 - **Binding of Isaac:** camera and room structure.
+- **Deus Ex:** rooms with more than one solution (shoot, hack, sneak, or
+  find another way such as a vent or a side door). Adopted.
+- **Returnal:** corrupted pickups. Strong cyberware or programs that carry a
+  malfunction (it jams, leaks noise, raises the trace) until you cleanse it
+  at a terminal or clear enough rooms. Adopted.
 - Studied and rejected: **Enter the Gungeon**.
 - Still to look at: Invisible Inc. (alarm level), Dead Cells (blueprints),
-  Returnal (corrupted pickups), Deus Ex (multiple routes), Ruiner (closest
-  existing game).
+  Ruiner (closest existing game).
 
 ## 8. Open questions
 
