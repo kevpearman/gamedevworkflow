@@ -126,8 +126,8 @@ everything, generic neon kanji, mirror-shiny floors in every room.
 2. The building is a retro-fitted old civic building, for now.
 3. Sprite style: smooth 2.5D from baked 3D models, baked lighting plus
    normal maps (19 Dec, after the style test).
-5. Resolution: 1920x1080 design resolution, art baked for 1440p (19 Dec).
 4. Indoors against outdoors: wait for the story.
+5. Resolution: 1920x1080 design resolution, art baked for 1440p (19 Dec).
 
 ## Still open
 
