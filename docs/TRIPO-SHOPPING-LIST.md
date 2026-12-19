@@ -43,7 +43,7 @@ and signs and bring in cold light against the amber lamps.
 | # | Prop | Size | Where | Prompt |
 |---|---|---|---|---|
 | 1 | Roller shutter door | 3.0 x 0.3 x 3.0 m | storage north exit (sealed) | A steel roller shutter door in a heavy frame, closed, corrugated metal slats, hazard stripes on the bottom edge, a control box beside it |
-| 2 | Blank lightbox sign | 2.0 x 0.2 x 0.6 m | back walls, for room signs | A wall-mounted rectangular lightbox sign, thick metal frame, blank milky-white glowing panel with no text, rust at the screws, a power cable running out of one side |
+| 2 | Blank lightbox sign | 2.4 x 0.2 x 0.6 m (4:1) | back walls, for room signs | A wide, short wall-mounted lightbox sign shaped like a shop fascia, four times wider than it is tall, thin depth, thick metal frame, blank milky-white glowing panel with no text, rust at the screws, a power cable running out of one side, seen straight on |
 | 3 | Support pillar | 0.5 x 0.5 x 3.0 m | back walls, every few metres | A square steel support column with a riveted I-beam face, a bolted base plate, chipped yellow-and-black paint at the bottom, a cable tray clipped to one side |
 | 4 | Vending machine | 1.0 x 0.8 x 1.9 m | storage bay | An old drinks vending machine, chunky beige and brass casing, a cracked glass front with a dim cyan light inside, a coin slot and push buttons, a faded invented brand logo |
 | 5 | Electrical junction box | 0.6 x 0.3 x 0.8 m | walls by the doors | A rusty wall-mounted electrical junction box with conduit pipes, a hazard sticker, a blinking red status light, the door slightly ajar with wires showing |
@@ -54,6 +54,10 @@ and signs and bring in cold light against the amber lamps.
 | 10 | Forklift | 1.2 x 2.6 x 2.2 m | dock, parked | A small industrial forklift, boxy cab with a cage roof, chunky tyres, faded yellow paint with rust streaks, forks lowered, a cracked headlight |
 
 Notes: the lightbox is blank on purpose: the game puts the text on it.
+Tripo ignores sizes in metres, so proportions go in the words ("four times
+wider than it is tall"). Do the same in the concept image: ask for a wide
+banner shape. Signs in game run 2 to 3.6 m wide by about 0.55 m tall, so
+anything from 4:1 to 6:1 works; I can stretch it a little wider in the bake.
 The forklift is last because complex vehicles model worst; skip it if
 credits run short.
 
