@@ -92,8 +92,8 @@ elves and orks are **out for now** and may come back later (Kev).
 - **Style: smooth 2.5D, not pixel art (Kev, 19 Dec; project-notes D13).**
   3D models, generated or bought, baked to sprites with the lighting rig
   baked in and normal maps so the room's 2D lights still affect them.
-  Proposed size: 46 px tall in the 640x360 layout, baked at 4x (about
-  184 px) and drawn at full window resolution.
+  Design resolution 1920x1080; characters about 180-200 px tall there,
+  baked at 1440p scale so they stay sharp on bigger screens.
 - **Silhouette first.** Each character type must read in solid black:
   coat shape, hood, gun, posture. Test it in the bake by rendering a
   flat-black pass.
@@ -126,9 +126,9 @@ everything, generic neon kanji, mirror-shiny floors in every room.
 2. The building is a retro-fitted old civic building, for now.
 3. Sprite style: smooth 2.5D from baked 3D models, baked lighting plus
    normal maps (19 Dec, after the style test).
+5. Resolution: 1920x1080 design resolution, art baked for 1440p (19 Dec).
 4. Indoors against outdoors: wait for the story.
 
 ## Still open
 
-- Resolution: 1080p target with 4x art proposed, awaiting Kev.
 - Story, which will settle the setting and the outdoors question.

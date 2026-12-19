@@ -282,13 +282,17 @@ from a store, and are baked to sprites by the R10 harness. The lighting rig
 Godot's 2D lights (lamps, alarms, screens) light it live on top. Middle ground
 between fully baked (fixed, easy to control) and live 3D (flexible, costly).
 
-- The game stays 2D (D1 holds): rooms, collision and the room graph are unchanged.
+- The game stays 2D (D1 holds: 2D output is what Claude can verify reliably).
   Real-time 3D characters with a side-on camera stay possible later, since the
   models are the same either way.
-- **Resolution (proposed, awaiting Kev):** logical layout stays 640x360, so room
-  coordinates don't change; switch `stretch/mode` to `canvas_items` so sprites draw
-  at full window resolution; target 1920x1080; bake art at 4x logical (characters
-  ~184 px tall) so it stays sharp up to 2560x1440.
+- **Resolution (Kev, 19 Dec):** design resolution **1920x1080**, `stretch/mode =
+  canvas_items` so Godot scales up for 1440p and 4K. Art is baked at 1440p scale
+  (4/3 of the 1080p size) so it stays sharp there. Characters roughly 180-200 px
+  tall at 1080p; the exact size is a camera choice for the first real level.
+- **The prototype rooms are disposable (Kev, 19 Dec).** They tested a theory
+  (RE-style gating, depth plates); nothing new has to fit them. Leave
+  `project.godot` and the tests as they are until the first real level is
+  scaffolded, then switch resolution there.
 - Risk to watch: store-bought and generated models looking like different games.
   The palette snap and the shared lighting rig are the counter.
 
