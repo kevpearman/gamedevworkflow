@@ -12,6 +12,25 @@ colours, modular shell, layout rules). Status tags: **DECIDED**, **AGREED IDEA**
   boiler, maintenance) hang off that spine.
 - **DECIDED:** the entry and exit change per run, so no two runs play the same.
 
+### Room size and scrolling — DECIDED direction (Kev, 19 Dec), sizes PROPOSED
+
+Rooms are bigger than one screen. The camera follows the runner inside the
+room (with a little lookahead towards the aim), clamped to the room's edges;
+doors still lock Isaac-style. One screen at 1920x1080 is about **18 x 10 m**
+(105 px per metre).
+
+| Size | Screens | Real size | Used for |
+|---|---|---|---|
+| Small | 1.5 x 1.5 | ~27 x 15 m | Offices, break room, stash, lift lobbies |
+| Standard | 2 x 2 | ~36 x 20 m | Loading Bay, Scanning, Storage, servers |
+| Large | 3 x 2 | ~54 x 20 m | Sorting Hall, boiler room |
+| Corridor | 3 x 1 or 1 x 3 | ~54 x 10 m | Maintenance tunnel, fillers |
+
+What it needs: off-screen enemy markers at the screen edge, a minimap,
+pillars and walls between camera and runner fade out (same as catwalks), and
+room data/bakes that handle bigger floors. The two prototype rooms are
+one screen and will be rebuilt anyway.
+
 ### Room count — PROPOSED
 
 About **12-14 rooms on the map**, of which a player sees **8-10** (5-6 on the
@@ -94,7 +113,7 @@ Non-combat staff go about their jobs and react when they see the runner.
   charger, shrink-wrapped pallet of boxes. Reuses crates, drums, pallets,
   forklift, lamps, pillars, railing.
 
-### 2. Goods-In Scanning (security hub) — PROPOSED
+### 2. Goods-In Scanning (security hub) — DECIDED (Kev, 19 Dec)
 
 - **Corp purpose:** customs-style checkpoint. Every pallet from the dock is
   X-rayed before it goes further into the tower; flagged goods are diverted
