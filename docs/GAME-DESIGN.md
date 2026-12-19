@@ -185,7 +185,27 @@ final boss waits at the top. That's sized for a first game.
 - Is melee in at launch, or ranged only (D8)?
 - Final boss and the motive.
 
-## 9. First Tripo shopping list (when approved)
+## 9. Next design work (proposed 19 Dec)
+
+1. **Room catalogue.** Floors are built from hand-made rooms, like Isaac,
+   plus fixed set pieces (intro loading dock, zone boss floors, penthouse).
+   Draft room types: combat, security hub (cameras off for the floor),
+   server room (big hack), black-market terminal (shop), relay room, vault
+   (treasure), vent or secret room, elevator or boss room.
+2. **Movement in top-down** doesn't have to be flat. Draft ideas: vents and
+   crawlspaces under walls, catwalks and mezzanines as a second height layer
+   (shoot down from above), holes to drop to the floor below, vaulting low
+   cover, and leg mods like a grapple. This fits D4 (depth as punctuation).
+3. **Hacking minigame** for big hacks only (terminals, vaults, security
+   hubs). Quick combat hacks stay instant. Draft: an original grid where you
+   route a signal past ICE, and the programs you've looted act like cards in
+   it, which is where Kev's deckbuilder interest lives. Under 10 seconds,
+   and the trace rises while you're hacking. Inspired by Deus Ex and
+   Cyberpunk 2077's breach protocol, but not a copy of either.
+4. Then: the quirk list for bodies, enemy behaviour specs, and a
+   vertical slice plan (one floor of zone 1).
+
+## 10. First Tripo shopping list (when approved)
 
 Characters (rigged, about 95 credits each): base proxy chassis, guard, riot
 trooper, heavy, cyber hound. Mechanical (about 55-95): hover drone, turret,
