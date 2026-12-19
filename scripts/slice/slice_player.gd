@@ -34,7 +34,9 @@ const LAYER_LOW := 8          # physics layer 4: railings, low cover
 ## by eye from the bake; above it the cycle plays faster.
 @export var walk_clip_speed := 330.0
 
-var sprite: AnimatedSprite2D
+var sprite: AnimatedSprite2D      # animation clock (not drawn)
+var body: Sprite2D                 # what is drawn: the sheet, lit by 2D lights
+var _clip_first := {}
 
 var state: State = State.FREE
 var aim := Vector2.RIGHT
@@ -78,38 +80,44 @@ func _build_sprite() -> void:
 		if meta["files"].has("smooth_normal") else null
 	var c: int = meta["smooth_cell"]
 	var s := c / int(meta["pixel_cell"])
+	var dirs := int(meta.get("directions", 1))
 	var frames := SpriteFrames.new()
 	frames.remove_animation(&"default")
 	for a in meta["animations"]:
-		for d in int(meta.get("directions", 1)):
+		for d in dirs:
 			var name := StringName("%s_%d" % [a["id"], d])
 			frames.add_animation(name)
 			frames.set_animation_loop(name, true)
 			frames.set_animation_speed(name, 3.0 if a["id"] == "idle" else 5.15)
 			for j in int(a["count"]):
-				var region := Rect2((int(a["first"]) + j) * c, d * c, c, c)
 				var at := AtlasTexture.new()
 				at.atlas = tex
-				at.region = region
-				if ntex == null:
-					frames.add_frame(name, at)
-					continue
-				# Diffuse + normal, so the room's 2D lights shade him.
-				var an := AtlasTexture.new()
-				an.atlas = ntex
-				an.region = region
-				var ct := CanvasTexture.new()
-				ct.diffuse_texture = at
-				ct.normal_texture = an
-				frames.add_frame(name, ct)
+				at.region = Rect2((int(a["first"]) + j) * c, d * c, c, c)
+				frames.add_frame(name, at)
+	# The AnimatedSprite2D only keeps time (which clip, which frame); it is
+	# never drawn. A CanvasTexture can't take an AtlasTexture region (it draws
+	# the atlas from its top-left, so every frame showed the same pose), so the
+	# lit body is a Sprite2D over the whole sheet, stepped with `frame`.
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
-	sprite.centered = false
-	sprite.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * s
-	sprite.scale = Vector2.ONE * sprite_scale
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	sprite.visible = false
 	add_child(sprite)
+	body = Sprite2D.new()
+	var ct := CanvasTexture.new()
+	ct.diffuse_texture = tex
+	ct.normal_texture = ntex
+	body.texture = ct
+	body.hframes = int(meta["frames"])
+	body.vframes = dirs
+	body.centered = false
+	body.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * s
+	body.scale = Vector2.ONE * sprite_scale
+	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(body)
+	for a in meta["animations"]:
+		_clip_first[String(a["id"])] = int(a["first"])
 	sprite.play(&"idle_0")
+	_sync_body()
 
 func _animate() -> void:
 	if sprite == null:
@@ -126,6 +134,16 @@ func _animate() -> void:
 	# feet push the right way. Sideways strafing would need its own clips.
 	if moving and face.dot(velocity.normalized()) < -0.3:
 		sprite.speed_scale = -sprite.speed_scale
+
+## Points the drawn body at the sheet cell for the clock's current frame.
+func _sync_body() -> void:
+	if body == null:
+		return
+	var parts := String(sprite.animation).split("_")
+	body.frame = int(parts[1]) * body.hframes + int(_clip_first.get(parts[0], 0)) + sprite.frame
+
+func _process(_delta: float) -> void:
+	_sync_body()
 
 func can_dash() -> bool:
 	return state == State.FREE and _cooldown_left <= 0.0

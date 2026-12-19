@@ -164,10 +164,9 @@ func _ready() -> void:
 			all = all and sf.has_animation(StringName("idle_%d" % d)) and sf.has_animation(StringName("walk_%d" % d))
 		check(all, "idle and walk exist for all 8 facings")
 		check(sf.get_frame_count(&"walk_0") == 12 and sf.get_frame_count(&"idle_0") == 6, "12 walk frames, 6 idle frames")
+		check(p.body != null and p.body.texture is CanvasTexture and (p.body.texture as CanvasTexture).normal_texture != null,
+			"courier body carries a normal map for 2D lights")
 		var tex: Texture2D = sf.get_frame_texture(&"walk_6", 0)
-		check(tex is CanvasTexture and (tex as CanvasTexture).normal_texture != null, "courier frames carry a normal map for 2D lights")
-		if tex is CanvasTexture:
-			tex = (tex as CanvasTexture).diffuse_texture
 		var img := (tex as AtlasTexture).atlas.get_image().get_region(Rect2i((tex as AtlasTexture).region))
 		check(img.get_used_rect().size.y * p.sprite_scale > 170 and img.get_used_rect().size.y * p.sprite_scale < 215,
 			"courier draws ~190 px tall at 1080p (%.0f)" % (img.get_used_rect().size.y * p.sprite_scale))
@@ -184,6 +183,16 @@ func _ready() -> void:
 		Input.action_release(&"move_right")
 		await frames(int(hz * 0.3))
 		check(p.sprite.animation == &"idle_6", "standing still plays idle (%s)" % p.sprite.animation)
+		await reset(Vector2(300, 400))
+		p.aim_override = Vector2(0, 1)
+		Input.action_press(&"move_down")
+		var seen := {}
+		for i in 10:
+			await frames(int(hz * 0.05))
+			seen[p.body.frame] = true
+		Input.action_release(&"move_down")
+		check(seen.size() >= 4, "the drawn body steps through walk frames (%d distinct)" % seen.size())
+		check(p.body.frame / p.body.hframes == 6 and p.body.frame % p.body.hframes >= 6, "the drawn body shows the south walk row (cell %d)" % p.body.frame)
 		p.aim_override = Vector2.RIGHT
 
 	print("-- two rooms (Isaac-style doors)")
