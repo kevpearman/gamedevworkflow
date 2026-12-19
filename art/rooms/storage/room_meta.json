@@ -1,0 +1,153 @@
+{
+  "_doc": "Written by bake/room/room_bake.gd. Do not edit; re-bake.",
+  "bg": {
+    "file": "bg.png",
+    "normal": "bg_n.png"
+  },
+  "elev_deg": 35.0,
+  "props": [
+    {
+      "file": "prop_0.png",
+      "normal": "prop_0_n.png",
+      "offset": [
+        557,
+        294
+      ],
+      "rect": [
+        418.0,
+        331.0,
+        125.0,
+        118.0
+      ],
+      "sort_y": 449.0
+    },
+    {
+      "file": "prop_1.png",
+      "normal": "prop_1_n.png",
+      "offset": [
+        1837,
+        189
+      ],
+      "rect": [
+        1379.0,
+        323.0,
+        122.0,
+        135.0
+      ],
+      "sort_y": 458.0
+    },
+    {
+      "file": "prop_2.png",
+      "normal": "prop_2_n.png",
+      "offset": [
+        557,
+        762
+      ],
+      "rect": [
+        419.0,
+        753.0,
+        122.0,
+        135.0
+      ],
+      "sort_y": 888.0
+    },
+    {
+      "file": "prop_3.png",
+      "normal": "prop_3_n.png",
+      "offset": [
+        1573,
+        866
+      ],
+      "rect": [
+        1180.0,
+        760.0,
+        125.0,
+        118.0
+      ],
+      "sort_y": 878.0
+    },
+    {
+      "file": "prop_4.png",
+      "normal": "prop_4_n.png",
+      "offset": [
+        199,
+        46
+      ],
+      "rect": [
+        150.0,
+        232.0,
+        112.0,
+        43.0
+      ],
+      "sort_y": 275.0
+    },
+    {
+      "file": "prop_5.png",
+      "normal": "prop_5_n.png",
+      "offset": [
+        959,
+        606
+      ],
+      "rect": [
+        719.0,
+        544.0,
+        483.0,
+        72.0
+      ],
+      "sort_y": 616.0
+    },
+    {
+      "file": "prop_6.png",
+      "normal": "prop_6_n.png",
+      "offset": [
+        2001,
+        1162
+      ],
+      "rect": [
+        1500.0,
+        900.0,
+        160.0,
+        75.0
+      ],
+      "sort_y": 975.0
+    },
+    {
+      "file": "prop_7.png",
+      "normal": "prop_7_n.png",
+      "offset": [
+        2287,
+        167
+      ],
+      "rect": [
+        1716.0,
+        236.0,
+        88.0,
+        78.0
+      ],
+      "sort_y": 314.0,
+      "tag": "terminal"
+    }
+  ],
+  "render_scale": 1.33333333333333,
+  "room": "storage",
+  "shutters": [
+    {
+      "file": "shutter_west.png",
+      "normal": "shutter_west_n.png",
+      "offset": [
+        0,
+        686
+      ],
+      "side": "west"
+    },
+    {
+      "file": "shutter_north.png",
+      "normal": "shutter_north_n.png",
+      "offset": [
+        1003,
+        0
+      ],
+      "side": "north"
+    }
+  ]
+}

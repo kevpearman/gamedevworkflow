@@ -1,0 +1,30 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "",
+      "count": 1,
+      "first": 0,
+      "id": "still"
+    }
+  ],
+  "config": "res://bake/sprite/prop_terminal.json",
+  "figure_px": 20.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 1,
+  "model": "res://art/props/terminal/source/terminal.glb",
+  "model_height": 0.612524449825287,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    16,
+    31
+  ],
+  "pixel_cell": 32,
+  "smooth_cell": 128
+}

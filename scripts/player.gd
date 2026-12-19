@@ -7,7 +7,11 @@ extends CharacterBody2D
 
 enum State { FREE, STAIRS, DOOR_IN, DOOR_OUT, LOCKED }
 
-const SPEED := 96.0
+const SPEED := 60.0
+## Ground speed the baked walk cycle was animated at, in game pixels per second
+## at the sprite's in-game scale. Measured from the Tripo courier's walk: the
+## planted foot travels ~154 px/s in the 288 px bake, x0.1825 = ~28.
+const WALK_CLIP_SPEED := 28.0
 const ACCEL := 900.0
 const FRICTION := 1200.0
 
@@ -39,14 +43,18 @@ func _physics_process(delta: float) -> void:
 	velocity.y = 0.0
 	move_and_slide()
 
-	# The sprite carries its own walk cycle, so no procedural bob.
-	_sprite.play(&"walk" if absf(velocity.x) > 4.0 else &"idle")
+	# The sprite carries its own walk cycle, so no procedural bob. Its playback
+	# speed follows the actual speed so the planted foot doesn't slide.
+	var moving := absf(velocity.x) > 4.0
+	_sprite.play(&"walk" if moving else &"idle")
+	_sprite.speed_scale = absf(velocity.x) / WALK_CLIP_SPEED if moving else 1.0
 
 ## Turning away from camera is the whole depth trick: hide the face, shrink,
 ## drift up toward the vanishing point.
 func face_away(away: bool) -> void:
 	_face.visible = not away
 	_away = away
+	_sprite.speed_scale = 1.0
 	_sprite.play(&"away" if away else &"idle")
 
 func enter_door(door_pos: Vector2) -> Tween:

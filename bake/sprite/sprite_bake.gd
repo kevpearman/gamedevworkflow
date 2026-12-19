@@ -1,0 +1,325 @@
+extends Node
+
+## R10: bakes a rigged 3D character into side-view sprite sheets.
+##
+## Everything comes from bake/sprite/bake_config.json. The model is either the
+## built-in placeholder ("placeholder") or a res:// path to an imported
+## GLB/FBX/.tscn. The harness only needs the scene to contain a Skeleton3D and
+## an AnimationPlayer holding the clips named in the config, so a Meshy export
+## drops in by changing one line.
+##
+## Per animation frame it renders, through a SubViewport at `supersample` times
+## the sprite size:
+##   1. a lit colour pass (amber key, cyan rim, dark ambient: ART-DIRECTION.md)
+##   2. a view-space normal pass (for Godot's 2D lights)
+## and turns each into a hard-pixel sheet and a smooth sheet, both snapped to
+## art/palette.hex. sheet_meta.json records what the test needs to check.
+##
+## Scale is measured, not assumed: the model's rest-pose height is mapped to
+## `figure_px`, its feet to `ground_row`. Model units never matter.
+##
+## Run (needs a display; see bake/sprite/README.md):
+##   xvfb-run -a -s "-screen 0 640x360x24" ./Godot_v4.7.2-stable_linux.x86_64 \
+##       --rendering-driver opengl3 res://bake/sprite/sprite_bake.tscn
+
+const DEFAULT_CONFIG := "res://bake/sprite/bake_config.json"
+const NORMAL_SHADER := "res://shaders/view_normal.gdshader"
+
+var cfg: Dictionary
+var _vp: SubViewport
+var _model: Node3D
+var _skel: Skeleton3D
+var _ap: AnimationPlayer
+var _cam: Camera3D
+var _root_bone := -1
+var _root_rest := Vector3.ZERO
+## Facings to bake. 1 = side view (the original R10 layout, one row).
+## 8 = top-down: one row per facing, 0 = east, counter-clockwise on screen
+## (1 = north-east, 2 = north/away, ... 6 = south/towards camera).
+var _dirs := 1
+
+## Config path: pass `-- config=res://...` after the scene to bake another one.
+static func config_path() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("config="):
+			return a.substr(7)
+	return DEFAULT_CONFIG
+
+func _ready() -> void:
+	print("sprite_bake: config ", config_path())
+	cfg = JSON.parse_string(FileAccess.get_file_as_string(config_path()))
+	_dirs = int(cfg.get("directions", 1))
+	_run()
+
+func _run() -> void:
+	var cell: int = cfg["cell"]
+	var ss: int = cfg["supersample"]
+	_setup_viewport(cell * ss)
+	_load_model()
+	await _frames(3)
+	var m := _measure()
+	_place_camera(m, cell * ss)
+	await _frames(2)
+
+	var shots := []   # [{id, i}] in sheet order
+	var colour := []
+	for d in _dirs:
+		_face(d)
+		if cfg["animations"].is_empty():
+			# A static prop: one frame, no rig needed.
+			colour.append(await _grab())
+			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
+		for anim in cfg["animations"]:
+			var clip: String = anim["clip"]
+			assert(_ap.has_animation(clip), "model has no clip '%s'; has %s" % [clip, _ap.get_animation_list()])
+			# Optional window into the clip: "start" and "span" in seconds. Frames
+			# are spaced evenly across it, so a span of one loop gives a seamless cycle.
+			var start := float(anim.get("start", 0.0))
+			var span := float(anim.get("span", _ap.get_animation(clip).length - start))
+			for i in int(anim["frames"]):
+				var t := start + span * i / float(anim["frames"])
+				_pose(clip, t)
+				colour.append(await _grab())
+				shots.append({"id": anim["id"], "clip": clip, "t": t, "dir": d})
+	_swap_to_normals()
+	var normal := []
+	for s in shots:
+		_face(s["dir"])
+		_pose(s["clip"], s["t"])
+		normal.append(await _grab())
+	_write(shots, colour, normal, m)
+	get_tree().quit()
+
+# --- scene ----------------------------------------------------------------------
+
+func _setup_viewport(px: int) -> void:
+	_vp = SubViewport.new()
+	_vp.size = Vector2i(px, px)
+	_vp.own_world_3d = true
+	_vp.transparent_bg = true
+	_vp.msaa_3d = Viewport.MSAA_4X
+	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_vp)
+
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("2f3044")
+	env.ambient_light_energy = 1.0
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	var we := WorldEnvironment.new()
+	we.environment = env
+	_vp.add_child(we)
+
+	# Warm sodium key from in front and above the figure (it faces +X).
+	var key := DirectionalLight3D.new()
+	key.name = "KeyAmber"
+	key.light_color = Color("f2b866")
+	key.light_energy = 1.2
+	_vp.add_child(key)
+	key.look_at_from_position(Vector3(1.0, 1.1, 0.7), Vector3.ZERO)
+	# Cold cyan rim from behind the figure, catching its back edge on the camera side.
+	var rim := DirectionalLight3D.new()
+	rim.name = "RimCyan"
+	rim.light_color = Color("3fc6d6")
+	rim.light_energy = 1.8
+	_vp.add_child(rim)
+	rim.look_at_from_position(Vector3(-0.7, 0.3, -1.0), Vector3.ZERO)
+
+	_cam = Camera3D.new()
+	_cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	_cam.keep_aspect = Camera3D.KEEP_HEIGHT
+	_cam.current = true
+	_vp.add_child(_cam)
+
+func _load_model() -> void:
+	var src: String = cfg["model"]
+	if src == "placeholder":
+		_model = PlaceholderHumanoid.build()
+	else:
+		var ps := load(src) as PackedScene
+		assert(ps != null, "cannot load model " + src)
+		_model = ps.instantiate()
+	_vp.add_child(_model)
+	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"]))
+	var sk := _model.find_children("*", "Skeleton3D", true, false)
+	var aps := _model.find_children("*", "AnimationPlayer", true, false)
+	if sk.is_empty() or aps.is_empty():
+		assert(cfg["animations"].is_empty(), "model has no rig/clips but the config lists animations")
+		print("sprite_bake: model %s, static prop" % src)
+		return
+	_skel = sk[0]
+	_ap = aps[0]
+	# Manual: the player never advances on its own, so a seek is a frame.
+	_ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	_root_bone = _skel.find_bone(cfg.get("root_bone", ""))
+	if _root_bone >= 0:
+		_root_rest = _skel.get_bone_rest(_root_bone).origin
+	print("sprite_bake: model %s, %d bones, clips %s" % [src, _skel.get_bone_count(), _ap.get_animation_list()])
+
+## Rest-pose bounds of every mesh, in world space.
+func _measure() -> Dictionary:
+	var box := AABB()
+	var first := true
+	for mi in _model.find_children("*", "MeshInstance3D", true, false):
+		var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	assert(not first, "model has no meshes")
+	print("sprite_bake: rest bounds ", box)
+	return {"ground": box.position.y, "height": box.size.y,
+		"pivot": _model.global_position, "box": box}
+
+func _place_camera(m: Dictionary, px: int) -> void:
+	var ss: int = cfg["supersample"]
+	var elev := deg_to_rad(float(cfg["camera_elevation_deg"]))
+	_cam.rotation = Vector3(-elev, 0, 0)
+	# Measure the bounds along the camera's up axis, so a tilted camera (which
+	# sees the top of a prop too) still maps the drawn height to figure_px.
+	var box: AABB = m["box"]
+	var up := _cam.basis.y
+	var lo := INF
+	var hi := -INF
+	var low_corner := Vector3.ZERO
+	for i in 8:
+		var c := box.get_endpoint(i)
+		var v := c.dot(up)
+		if v < lo:
+			lo = v
+			low_corner = c
+		hi = maxf(hi, v)
+	var h_screen := hi - lo
+	var pivot_mode: bool = cfg.get("register", "lowest") == "pivot"
+	if pivot_mode:
+		# Top-down: scale by standing height only, so every facing (and arms
+		# out in a rest pose) gets the same scale.
+		h_screen = float(m["height"]) * cos(elev)
+	var ppm_hi: float = float(cfg["figure_px"]) * ss / h_screen
+	_cam.size = px / ppm_hi
+	var h: float = m["height"]
+	_cam.near = h * 0.05
+	_cam.far = h * 20.0
+	var pivot: Vector3 = m["pivot"]
+	var foot := Vector3(pivot.x, m["ground"], pivot.z)
+	_cam.position = foot + _cam.basis.z * h * 6.0
+	# Shift along the camera's up axis so the lowest drawn point lands on
+	# ground_row's lower edge. Orthographic, so screen offset is linear.
+	_cam.force_update_transform()
+	if pivot_mode:
+		# The feet centre (a point on the yaw axis) lands on ground_row, so
+		# the sprite pivot is the same in every facing.
+		low_corner = foot
+	var sy := _cam.unproject_position(low_corner).y
+	var target := float(int(cfg["ground_row"]) + 1) * ss
+	_cam.position += _cam.basis.y * ((target - sy) / ppm_hi)
+	_cam.force_update_transform()
+	print("sprite_bake: %.1f px/m at sprite scale, lowest point at row %.2f (want %d)" % [
+		ppm_hi / ss, _cam.unproject_position(low_corner).y / ss, int(cfg["ground_row"]) + 1])
+
+## Turn the model to facing d. Lights and camera stay put, so the light comes
+## from the same place in the world whichever way the character faces.
+func _face(d: int) -> void:
+	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"])) + TAU * d / float(_dirs)
+
+func _pose(clip: String, t: float) -> void:
+	if _ap == null or clip == "":
+		return
+	_ap.play(clip)
+	_ap.seek(t, true)
+	if cfg["lock_root_xz"] and _root_bone >= 0:
+		# Walk in place: strip root motion so the pivot never drifts.
+		var p := _skel.get_bone_pose_position(_root_bone)
+		_skel.set_bone_pose_position(_root_bone, Vector3(_root_rest.x, p.y, _root_rest.z))
+
+func _grab() -> Image:
+	await _frames(2)
+	await RenderingServer.frame_post_draw
+	var img := _vp.get_texture().get_image()
+	img.convert(Image.FORMAT_RGBA8)
+	return img
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func _swap_to_normals() -> void:
+	var mat := ShaderMaterial.new()
+	mat.shader = load(NORMAL_SHADER)
+	# Top-down bakes write normals in the 2D game's frame (see the shader).
+	mat.set_shader_parameter("topdown", _dirs > 1)
+	mat.set_shader_parameter("elev_deg", float(cfg["camera_elevation_deg"]))
+	for mi in _model.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).material_override = mat
+	# Blended normals at silhouettes are meaningless; keep the pass hard-edged.
+	_vp.msaa_3d = Viewport.MSAA_DISABLED
+
+# --- output ---------------------------------------------------------------------
+
+func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
+	var cell: int = cfg["cell"]
+	var ss: int = cfg["supersample"]
+	var sm: int = cfg["smooth_scale"]
+	var post := SpritePost.new(cfg["palette"])
+	var n := shots.size() / _dirs          # frames per facing = sheet columns
+	var rows := _dirs
+	var sheets := {
+		"pixel": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
+		"pixel_normal": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
+		"smooth": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
+		"smooth_normal": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
+	}
+	# Review variants of the smooth sheet: palette-graded and ungraded colour.
+	# Not checked by the test; they exist to compare against the full snap.
+	var grades: Array = cfg.get("smooth_variants", [])
+	for g in grades:
+		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8)
+	for k in shots.size():
+		var i := k % n
+		var row := k / n
+		var px := post.to_pixel(colour[k], ss, float(cfg["pixel_coverage"]))
+		var smo := post.to_smooth(colour[k], ss / sm)
+		for g in grades:
+			sheets["smooth_grade%02d" % int(round(float(g) * 100))].blit_rect(
+				post.to_smooth(colour[k], ss / sm, float(g)),
+				Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+		sheets["pixel"].blit_rect(px, Rect2i(0, 0, cell, cell), Vector2i(i * cell, row * cell))
+		sheets["smooth"].blit_rect(smo, Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+		sheets["pixel_normal"].blit_rect(SpritePost.normals_down(normal[k], px),
+			Rect2i(0, 0, cell, cell), Vector2i(i * cell, row * cell))
+		sheets["smooth_normal"].blit_rect(SpritePost.normals_down(normal[k], smo),
+			Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+	var out_dir: String = cfg["out_dir"]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
+	var files := {}
+	for k in sheets:
+		var fname: String = "sheet_%s.png" % k
+		var err: int = sheets[k].save_png(ProjectSettings.globalize_path(out_dir + fname))
+		files[k] = fname
+		print("sprite_bake: wrote %s %dx%d err=%d" % [fname, sheets[k].get_width(), sheets[k].get_height(), err])
+	var ranges := []
+	var at := 0
+	if cfg["animations"].is_empty():
+		ranges.append({"id": "still", "clip": "", "first": 0, "count": 1})
+	for anim in cfg["animations"]:
+		ranges.append({"id": anim["id"], "clip": anim["clip"], "first": at, "count": int(anim["frames"])})
+		at += int(anim["frames"])
+	var meta := {
+		"_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+		"model": cfg["model"],
+		"config": config_path(),
+		"frames": n,
+		"directions": _dirs,
+		"camera_elevation_deg": cfg["camera_elevation_deg"],
+		"animations": ranges,
+		"files": files,
+		"pixel_cell": cell,
+		"smooth_cell": cell * sm,
+		"pivot": [cell / 2, int(cfg["ground_row"]) + 1],
+		"figure_px": cfg["figure_px"],
+		"model_height": m["height"],
+		"palette": cfg["palette"],
+	}
+	var f := FileAccess.open(out_dir + "sheet_meta.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(meta, "  ") + "\n")
+	f.close()
+	print("sprite_bake: done, %d frames" % n)

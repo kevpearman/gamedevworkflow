@@ -21,6 +21,9 @@ Read `docs/project-notes.md` first. It carries every decision and why.
 
 # 2. Room-graph tests. Pure headless, exits non-zero on failure.
 ./Godot_v4.7.2-stable_linux.x86_64 --headless res://tests/smoke.tscn
+
+# 3. Roguelite core slice (the main scene since 19 Dec): movement tests.
+./Godot_v4.7.2-stable_linux.x86_64 --headless res://tests/slice_test.tscn
 ```
 
 Re-run the import after editing any `.tscn` -- skipping it silently runs the
@@ -66,7 +69,8 @@ bake/               build_corridor_3d.py reads a room file and emits a 3D
                     the single source for projection constants.
 art/                Baked output. Build artifacts, not originals.
 assets/             Real binaries: font (OFL), audio.
-tests/              smoke = room graph (14). plate_test = asset pipeline (38).
+tests/              smoke = room graph (14). plate_test = asset pipeline (38). slice_test = slice movement, courier, rooms, art (50).
+                    sprite_bake_test = sprite sheets (25, see bake/sprite/).
                     *_capture = diagnostic frames, not assertions.
 docs/               Decisions, findings.
 ```
