@@ -40,6 +40,149 @@ func _use_event() -> InputEventAction:
 	e.pressed = true
 	return e
 
+## Guards stop moving, shooting and blocking.
+func _freeze(r: SliceRoom) -> void:
+	for e in r.enemies:
+		e.process_mode = Node.PROCESS_MODE_DISABLED
+		e.collision_layer = 0
+		e.position = Vector2(-5000, -5000)
+
+func _fresh() -> void:
+	main.queue_free()
+	await frames(2)
+	main = load("res://scenes/slice/slice.tscn").instantiate()
+	add_child(main)
+	await frames(3)
+	p = main.player
+	p.aim_override = Vector2.RIGHT
+
+func _enemy_at(pos: Vector2) -> SliceEnemy:
+	var e := SliceEnemy.new()
+	e.position = pos
+	e._shot_in = 999.0          # quiet unless a check wants it to shoot
+	main.rooms["dock"].add_child(e)
+	await frames(2)
+	e._shot_in = 999.0
+	return e
+
+func _combat(hz: float) -> void:
+	print("-- shooting and the guard")
+	await _fresh()
+	await reset(Vector2(300, 420))      # in line with a crate, not the door
+	var before := get_tree().get_nodes_in_group("bullet").size()
+	var b: SliceBullet = p.fire()
+	await frames(1)
+	check(b != null and get_tree().get_nodes_in_group("bullet").size() == before + 1, "firing spawns a bullet")
+	check(p.fire() == null, "the gun has a fire rate (no second shot the same frame)")
+	await frames(int(hz * 1.2))
+	check(not is_instance_valid(b) or b.hit_what is StaticBody2D, "a wall stops the bullet")
+
+	await reset(Vector2(800, 860))
+	b = null
+	await frames(int(hz * p.fire_gap) + 1)
+	b = p.fire()
+	var low_hit: Object = null
+	for i in int(hz * 0.5):
+		await frames(1)
+		if is_instance_valid(b) and b.hit_what != null:
+			low_hit = b.hit_what
+			break
+	check(low_hit is StaticBody2D and low_hit.collision_layer == 8, "low cover (the railing) stops bullets too")
+
+	await reset(Vector2(300, 560))
+	var g := await _enemy_at(Vector2(700, 560))
+	check(g.hp == g.max_hp and g.alive(), "a guard spawns with %d HP" % g.max_hp)
+	await frames(int(hz * p.fire_gap) + 1)
+	p.fire()
+	await frames(int(hz * 0.4))
+	check(g.hp == g.max_hp - 1, "a player bullet takes 1 HP off the guard (hp %d)" % g.hp)
+	var fired := 0
+	for i in int(hz * 3.0):
+		await frames(1)
+		if not g.alive():
+			break
+		p.aim_override = g.global_position - p.global_position   # track it as it circles
+		if p.fire() != null:
+			fired += 1
+	check(not g.alive(), "the guard dies after %d more hits" % fired)
+	await frames(int(hz * 0.8))
+	check(not is_instance_valid(g), "the dead guard fades out and is removed")
+	p.aim_override = Vector2.RIGHT
+
+	await reset(Vector2(300, 560))
+	var shooter := await _enemy_at(Vector2(900, 900))
+	var hp0 := p.hp
+	SliceBullet.fire(shooter, Vector2(600, 560), Vector2.LEFT, 720.0, "enemy")
+	await frames(int(hz * 0.7))
+	check(p.hp == hp0 - 1, "an enemy bullet hurts the player (%d -> %d)" % [hp0, p.hp])
+	await frames(int(hz * 0.7))      # mercy time runs out
+	hp0 = p.hp
+	p.start_dash(Vector2.UP)
+	var db := SliceBullet.fire(shooter, Vector2(420, 560 - 60), Vector2.LEFT, 1400.0, "enemy")
+	await frames(int(hz * 0.3))
+	check(p.hp == hp0 and (not is_instance_valid(db) or db.hit_what != p), "dashing ignores bullets (i-frames)")
+	shooter.queue_free()
+
+	await reset(Vector2(300, 560))
+	g = await _enemy_at(Vector2(800, 560))
+	g._shot_in = 0.0
+	g.shot_speed = 500.0
+	var aimed := false
+	for i in int(hz * 2.0):
+		await frames(1)
+		if g.state == SliceEnemy.State.AIM:
+			aimed = true
+			break
+	check(aimed, "the guard telegraphs its shot (aim laser) before firing")
+	await frames(int(hz * (SliceEnemy.AIM_TIME + 0.1)))
+	check(g.shots == 1, "then fires")
+	g.queue_free()
+
+	print("-- clearing the storage bay")
+	var storage: SliceRoom = main.rooms["storage"]
+	p.max_hp = 999
+	p.hp = 999
+	await reset(Vector2(1700, SliceRoom.FLOOR_MID_Y))
+	Input.action_press(&"move_right")
+	for i in int(hz * 2.0):
+		await frames(1)
+		if main.transitions > 0:
+			break
+	Input.action_release(&"move_right")
+	await frames(int(hz * 3.0))
+	check(storage.locked and storage.enemies_left() == 3, "three guards hold the storage bay")
+	var total := 0
+	for e in storage.enemies:
+		total += e.shots
+	check(total > 0, "guards shoot at the player (%d shots in 3 s)" % total)
+	var moved := false
+	for e in storage.enemies:
+		if e.position.distance_to(storage.data.enemies[storage.enemies.find(e)].pos) > 40.0:
+			moved = true
+	check(moved, "guards move (close in, back off or circle)")
+	for e in storage.enemies.slice(0, 2):
+		e.hit(99, Vector2.RIGHT)
+	await frames(2)
+	check(storage.locked and storage.enemies_left() == 1, "doors stay locked while a guard is alive")
+	storage.enemies[2].hit(99, Vector2.RIGHT)
+	await frames(2)
+	check(storage.cleared and not storage.door_shut("west"), "killing every guard clears the room and opens the doors")
+	check(storage.door_shut("north"), "the sealed exit stays sealed")
+
+	print("-- death")
+	p.max_hp = 5
+	p.hp = 1
+	p._invuln = 0.0
+	p.hit(1, Vector2.LEFT)
+	await frames(2)
+	check(p.state == SlicePlayer.State.DEAD and main.dead, "losing the last HP destroys the body")
+	check(main._banner.text.begins_with("BODY DESTROYED"), "the death banner shows")
+	var dpos := p.global_position
+	Input.action_press(&"move_left")
+	await frames(10)
+	Input.action_release(&"move_left")
+	check(p.global_position == dpos and p.fire() == null, "a destroyed body can't move or shoot")
+
 func _ready() -> void:
 	main = load("res://scenes/slice/slice.tscn").instantiate()
 	add_child(main)
@@ -219,6 +362,8 @@ func _ready() -> void:
 	check(main.cam.position.is_equal_approx(storage.origin() + SliceRoom.SIZE / 2.0), "camera slid to the storage bay")
 	check(storage.rect().grow(-SliceRoom.WALL).has_point(p.global_position), "player lands inside the new room, clear of the wall")
 	check(storage.locked and storage.door_shut("west"), "uncleared combat room locks its doors behind you")
+	check(storage.enemies.size() == 3, "locking the storage bay brings in its 3 guards")
+	_freeze(storage)      # the door checks below don't want a gunfight
 	await hold(&"move_left", int(hz * 1.0))
 	check(main.room == storage and p.global_position.x > 1920.0 + SliceRoom.WALL, "locked door blocks the way back (x=%.0f)" % p.global_position.x)
 	p.velocity = Vector2.ZERO
@@ -248,6 +393,8 @@ func _ready() -> void:
 	Input.action_release(&"move_right")
 	await frames(int(hz * (main.SLIDE + 0.15)))
 	check(main.room == storage and not storage.locked, "a cleared room stays open on return")
+
+	await _combat(hz)
 
 	print("\n%d/%d checks passed" % [_pass, _pass + _fail])
 	get_tree().quit(1 if _fail > 0 else 0)

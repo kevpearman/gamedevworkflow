@@ -71,6 +71,11 @@ static func rooms() -> Dictionary:
 			],
 			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate", "yaw": 90.0}, {"model": "vending", "yaw": 0.0}], "low": [{"model": "counter", "yaw": 0.0}, {"model": "junk_pile", "yaw": 0.0}], "terminal": "terminal_security"},
 			"wall_props": [{"model": "junction_box", "x": 1650, "row": 140}],
+			"enemies": [
+				{"kind": "guard", "pos": Vector2(1000, 360)},
+				{"kind": "guard", "pos": Vector2(1500, 650)},
+				{"kind": "guard", "pos": Vector2(850, 880)},
+			],
 			"terminal": Vector2(1760, 314),    # door-control terminal against the back wall, wired to the junction box
 			"lights": [
 				{"pos": Vector2(290, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
