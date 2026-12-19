@@ -24,6 +24,7 @@ func _ready() -> void:
 		if l.get("fixture", "") == "wall_lamp":
 			_beam(l)
 	_glows()
+	_wall_rims()
 	for r: Rect2 in room.data.get("walls", []) + room.data.get("low", []):
 		_contact(r)
 	if room.data.has("terminal"):
@@ -302,6 +303,37 @@ func _cable(a: Vector2, b: Vector2, bow: float) -> void:
 	for p in pts:
 		hi.append(p + Vector2(0, -1.5))
 	draw_polyline(hi, Color(0.35, 0.36, 0.42, 0.35), 1.5)
+
+## A faint lit lip along the room-side edge of the side and front walls,
+## so their tops read as thick walls even outside the lamps' reach.
+func _wall_rims() -> void:
+	var W := SliceRoom.SIZE
+	var wl := SliceRoom.WALL
+	var sides := {}
+	for d in room.data.get("doors", []):
+		sides[d.side] = true
+	var runs := {
+		"west": [Vector2(wl - 2, SliceRoom.WALL_TOP - 40), Vector2(wl - 2, W.y - wl + 40)],
+		"east": [Vector2(W.x - wl + 2, SliceRoom.WALL_TOP - 40), Vector2(W.x - wl + 2, W.y - wl + 40)],
+		"south": [Vector2(wl, W.y - wl + 40), Vector2(W.x - wl, W.y - wl + 40)],
+	}
+	for side in runs:
+		var a: Vector2 = runs[side][0]
+		var b: Vector2 = runs[side][1]
+		var segs := [[a, b]]
+		if sides.has(side):
+			var g := SliceRoom.door_rect(side)
+			if side == "south":
+				segs = [[a, Vector2(g.position.x, a.y)], [Vector2(g.end.x, a.y), b]]
+			else:
+				segs = [[a, Vector2(a.x, g.position.y + 40)], [Vector2(a.x, g.end.y + 40), b]]
+		for sg in segs:
+			var ln := Line2D.new()
+			ln.points = PackedVector2Array([sg[0], sg[1]])
+			ln.width = 3.0
+			ln.default_color = Color(0.62, 0.62, 0.70, 0.32)
+			ln.material = _add_mat()
+			add_child(ln)
 
 ## Soft contact shadow under a prop's footprint.
 func _contact(r: Rect2) -> void:

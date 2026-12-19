@@ -167,7 +167,8 @@ func _ph(name: String, scale_px: float, tint := Color.WHITE, rough := 0.85) -> S
 func _build_materials() -> void:
 	_mats.floor = _ph("garage_floor", 420.0, Color("8e98b4"))
 	_mats.wall = _ph("factory_wall", 360.0, Color("8a8ca8"))
-	_mats.wall_top = _ph("concrete_wall_003", 240.0, Color("6c6e84"))
+	_mats.wall_top = _ph("concrete_wall_003", 240.0, Color("9a9cb0"))
+	_mats.cap = _ph("metal_plate", 90.0, Color("d8d4cc"), 0.35)
 	_mats.pit = _ph("rough_concrete", 260.0, Color("3a3a48"))
 	_mats.crate = _ph("container_side", 300.0, Color("8c8a86"))
 	_mats.hazard = _mat(_tex(53, Color("f2b866"), Color("a87a4a"), 256, 0.06, 0, Color.BLACK, true), 80.0)
@@ -352,6 +353,31 @@ func _box(parent: Node3D, r: Rect2, lift: float, mat: Material, z_extra := 0.0) 
 func _strip_wall(parent: Node3D, r: Rect2, lift: float, mat: Material) -> MeshInstance3D:
 	return _box(parent, Rect2(r.position + Vector2(0, lift), r.size), lift, mat)
 
+## A side or front wall, seen only from above: a concrete body, a steel
+## capping beam along the room-side edge with rivets, and a dark outer
+## half, so the top reads as a thick built wall rather than a flat band.
+func _side_wall(parent: Node3D, r: Rect2) -> void:
+	_strip_wall(parent, r, SIDE_LIFT, _mats.wall_top)
+	var vertical := r.size.x == SliceRoom.WALL
+	var W := SliceRoom.SIZE
+	var cap: Rect2
+	var outer: Rect2
+	if vertical:
+		var inner_left := r.position.x < W.x / 2.0      # west wall: room is to its right
+		cap = Rect2(r.end.x - 22 if inner_left else r.position.x, r.position.y, 22, r.size.y)
+		outer = Rect2(r.position.x if inner_left else r.end.x - 22, r.position.y, 22, r.size.y)
+	else:
+		cap = Rect2(r.position.x, r.position.y, r.size.x, 18)
+		outer = Rect2(r.position.x, r.end.y - 22, r.size.x, 22)
+	_strip_wall(parent, cap, SIDE_LIFT + 12.0, _mats.cap)
+	_strip_wall(parent, outer, SIDE_LIFT + 2.0, _mats.housing)
+	# rivets along the beam
+	var n := int((r.size.y if vertical else r.size.x) / 56.0)
+	for i in n:
+		var t := (float(i) + 0.5) / float(n)
+		var p := Vector2(cap.get_center().x, r.position.y + t * r.size.y) if vertical else Vector2(r.position.x + t * r.size.x, cap.get_center().y)
+		_strip_wall(parent, Rect2(p - Vector2(4, 3), Vector2(8, 6)), SIDE_LIFT + 16.0, _mats.metal)
+
 ## The back wall: front face bottom on screen row BACK_FACE, top off screen.
 func _back_wall(parent: Node3D, r: Rect2) -> void:
 	var depth := 80.0
@@ -415,7 +441,7 @@ func _border(parent: Node3D, room: Dictionary) -> void:
 		if r.position.y == 0.0 and r.size.y == SliceRoom.WALL_TOP:
 			_back_wall(parent, r)
 		elif r.size.x == SliceRoom.WALL or r.size.y == SliceRoom.WALL:
-			_strip_wall(parent, r, SIDE_LIFT, _mats.wall_top)
+			_side_wall(parent, r)
 		else:
 			_back_wall(parent, r)
 	probe.free()
