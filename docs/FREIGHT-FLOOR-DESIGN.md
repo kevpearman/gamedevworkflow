@@ -143,7 +143,7 @@ Non-combat staff go about their jobs and react when they see the runner.
   floor for the staff alarm). Booth walls built from shell kit glass panels.
   Reuses desk, chair, junction box, pallet jack.
 
-### 3. Sorting Hall (combat, large 3x2) — PROPOSED
+### 3. Sorting Hall (combat, large 3x2) — DECIDED (Kev, 19 Dec)
 
 - **Corp purpose:** pallets are broken down into cartons and routed by
   conveyor to each tower department.
@@ -166,4 +166,90 @@ Non-combat staff go about their jobs and react when they see the runner.
   chute/diverter, roll cage, packing station, carton pile, rotating warning
   beacon. Reuses roller conveyor, desk, chair, CRT, pillars, lamps.
 
-### 4. Storage — next
+### 4. Storage (combat, standard 2x2) — PROPOSED
+
+- **Corp purpose:** stock waiting for a lift slot upstairs, or for a
+  department to collect it. High-bay pallet racking, run by forklift.
+- **Layout:** rows of tall pallet racking run north-south, making aisles,
+  with bay codes on the end frames. A forklift aisle runs along the south
+  side. At the aisle heads, a stock-check stand: standing desk with a CRT
+  and a clipboard. North wall: the sealed roller door to the Quarantine Cage,
+  card reader beside it, and the hack terminal against the wall by the
+  junction box (as in the slice). One corner is a mesh-fenced high-value bay
+  with a padlocked gate. Side fire door with a push bar.
+- **Gameplay:** aisles are long sightlines, so it's a flanking room: duck
+  between rows, shoot through gaps in half-empty shelves. A damaged rack can
+  be shot to topple onto enemies. The "inside a crate" entry spawns here.
+  Ways through: fight the aisles, hack the sealed door, or cut through the
+  fenced bay.
+- **Staff:** stock checker with a handheld scanner, forklift driver.
+- **Story:** one rack has collapsed into the next, spilling boxes (that's
+  the cover mid-room); a stock printout is taped to the stand.
+- **Tripo (new):** pallet racking (full), pallet racking (half-empty),
+  collapsed rack with spilled boxes, stock-check stand. Reuses forklift,
+  crates, card reader, mesh fence, terminal, junction box, roller door.
+
+### Still to design
+
+Exits (freight lift, personnel lift, stairwell), then side rooms:
+Quarantine Cage, Crew Break Room, Old Locker Room (black market), Manifest
+Servers, Boiler Room, Maintenance Tunnel, Smuggler's Stash, then fillers.
+
+## Asset list for the four main rooms — PROPOSED
+
+Already in the repo: crate, crate stack, counter, drums, electrical box,
+forklift, junction box, junk pile, pillar, pipes, railing, roller door,
+lightbox sign, terminal, security terminal, vending machine, wall lamp;
+characters: Tripo courier, security guard.
+
+Costs: props 60 credits (HighDetail H3.5), rigged characters ~95.
+**Tier 1** = gameplay needs it or it defines the room. **Tier 2** = dressing;
+a grey box or reused prop is fine to start. **Kit** = simple structural
+piece I can build in code (like the walls), so it needn't cost credits.
+
+### Characters
+
+| Character | Tier | Notes |
+|---|---|---|
+| Dock worker (hi-vis overalls, hard hat) | 1 | Rigged; tint and headgear variants for pickers, drivers, stock checkers |
+| Office clerk (shirt, lanyard, cardigan) | 2 | Rigged; dock clerk, scanner operator, supervisor. Placeholder = worker in a different tint |
+| Hover drone | 2 | Static model, rotors spun in code |
+
+### Props
+
+| Prop | Room(s) | Tier |
+|---|---|---|
+| Pallet racking, full | Storage | 1 |
+| Pallet racking, half-empty | Storage | 2 |
+| Collapsed rack with spilled boxes | Storage | 2 |
+| Stock-check stand | Storage | 2 |
+| X-ray scan tunnel | Scanning | 1 |
+| Walk-through scanner arch | Scanning | 1 |
+| Turnstile | Scanning | 2 |
+| Wall CRT monitor bank | Scanning (hub) | 1 |
+| Office desk | Dock office, booth, cabin | 1 |
+| Office chair | Dock office, booth, cabin | 1 |
+| Desk CRT terminal | Dock office, booth, cabin | 1 |
+| Card reader | Storage, Scanning, exits | 1 |
+| Wall alarm panel | Every room (staff alarm) | 1 |
+| Ceiling security camera | Every room | 1 |
+| Dock bumper / leveller plate | Loading Bay | 1 |
+| Dock door control panel | Loading Bay | 2 |
+| Pallet jack | Loading Bay, Scanning | 2 |
+| Forklift charger | Loading Bay | 2 |
+| Shrink-wrapped pallet of boxes | Loading Bay, Storage | 1 |
+| Empty pallet stack | Loading Bay, Storage | 2 |
+| Conveyor chute / diverter | Sorting, Scanning | 2 |
+| Roll cage | Sorting | 1 |
+| Packing station | Sorting | 2 |
+| Carton pile | Sorting, Storage | 2 |
+| Rotating warning beacon | Sorting, everywhere | 2 |
+| Roller conveyor (straight) | Scanning, Sorting | Kit |
+| Catwalk section | Sorting | Kit |
+| Stair section | Sorting | Kit |
+| Wall ladder | Sorting | Kit |
+| Mesh fence panel and gate | Storage, Quarantine Cage | Kit |
+| Lorry trailer rear | Loading Bay | Later (vehicles model worst; dark doorway for now) |
+
+**Totals:** 25 Tripo props (13 Tier 1, 12 Tier 2) = 1,500 credits, plus
+~190 for two characters and ~60 for the drone. **Tier 1 only: ~875.**
