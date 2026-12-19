@@ -11,7 +11,7 @@
       "normal": "prop_0_n.png",
       "offset": [
         1866,
-        333
+        319
       ],
       "rect": [
         1400.0,
@@ -26,7 +26,7 @@
       "normal": "prop_1_n.png",
       "offset": [
         2000,
-        866
+        757
       ],
       "rect": [
         1500.0,
@@ -40,8 +40,8 @@
       "file": "prop_2.png",
       "normal": "prop_2_n.png",
       "offset": [
-        1293,
-        872
+        1299,
+        878
       ],
       "rect": [
         970.0,

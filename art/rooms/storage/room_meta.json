@@ -11,7 +11,7 @@
       "normal": "prop_0_n.png",
       "offset": [
         560,
-        293
+        302
       ],
       "rect": [
         420.0,
@@ -25,8 +25,8 @@
       "file": "prop_1.png",
       "normal": "prop_1_n.png",
       "offset": [
-        1840,
-        293
+        1846,
+        225
       ],
       "rect": [
         1380.0,
@@ -40,8 +40,8 @@
       "file": "prop_2.png",
       "normal": "prop_2_n.png",
       "offset": [
-        560,
-        866
+        566,
+        798
       ],
       "rect": [
         420.0,
@@ -56,7 +56,7 @@
       "normal": "prop_3_n.png",
       "offset": [
         1840,
-        866
+        875
       ],
       "rect": [
         1380.0,
@@ -71,7 +71,7 @@
       "normal": "prop_4_n.png",
       "offset": [
         1013,
-        685
+        681
       ],
       "rect": [
         760.0,
@@ -80,6 +80,22 @@
         40.0
       ],
       "sort_y": 600.0
+    },
+    {
+      "file": "prop_5.png",
+      "normal": "prop_5_n.png",
+      "offset": [
+        2220,
+        364
+      ],
+      "rect": [
+        1660.0,
+        360.0,
+        80.0,
+        60.0
+      ],
+      "sort_y": 420.0,
+      "tag": "terminal"
     }
   ],
   "render_scale": 1.33333333333333,

@@ -11,6 +11,7 @@ var _flicker: PointLight2D
 var _flicker_base := 1.0
 var _flicker_t := 0.0
 var _rng := RandomNumberGenerator.new()
+var _term_halo: Sprite2D
 
 func _init(r: SliceRoom = null) -> void:
 	room = r
@@ -65,13 +66,13 @@ func _glows() -> void:
 		_halo(sg.pos, Vector2(w * 1.5, 150), sg.color, 0.32)
 	if room.data.has("terminal"):
 		var t: Vector2 = room.data.terminal
-		_halo(t + Vector2(0, -46), Vector2(170, 120), Color("3fc6d6"), 0.4)
+		_term_halo = _halo(t + Vector2(0, -110), Vector2(150, 120), Color("3fc6d6"), 0.45)
 	for d in room.data.get("doors", []):
 		if d.get("sealed", false):
 			var g := SliceRoom.door_rect(d.side)
 			_halo(g.get_center() + Vector2(0, 20), Vector2(g.size.x * 1.4, 160), Color("e0384a"), 0.3)
 
-func _halo(p: Vector2, size: Vector2, c: Color, a: float) -> void:
+func _halo(p: Vector2, size: Vector2, c: Color, a: float) -> Sprite2D:
 	var sp := Sprite2D.new()
 	sp.texture = _soft_dot(128)
 	sp.position = p
@@ -81,6 +82,7 @@ func _halo(p: Vector2, size: Vector2, c: Color, a: float) -> void:
 	sp.z_index = 4
 	sp.z_as_relative = false
 	add_child(sp)
+	return sp
 
 ## A soft cone of light falling from a wall lamp onto the floor, with dust.
 func _beam(l: Dictionary) -> void:
@@ -182,6 +184,9 @@ func _puddle(r: Rect2) -> void:
 	add_child(sp)
 
 func _process(delta: float) -> void:
+	if _term_halo != null:
+		# The screen glow turns from hack-me cyan to done green.
+		_term_halo.modulate = Color(Color("3fc6d6") if not room.cleared else Color("4ad07a"), 0.45)
 	if _flicker == null:
 		return
 	_flicker_t -= delta

@@ -36,6 +36,19 @@ var _cam: Camera3D
 var _root: Node3D
 var _normal_mat: ShaderMaterial
 var _mats := {}
+var _model_cache := {}
+
+## Tripo props (art/props/<name>/source/<name>.glb). Rooms pick them per
+## rect through "skins" (SliceFloor); "tile" repeats the model along a long
+## thin rect (railing runs, counter rows) instead of stretching it.
+const MODELS := {
+	"crate": {"tile": false},
+	"crate_stack": {"tile": false},
+	"railing": {"tile": true, "max_h": 70.0},
+	"counter": {"tile": true, "max_h": 72.0},
+	"terminal_security": {"tile": false},
+	"wall_lamp": {"tile": false},
+}
 
 func _ready() -> void:
 	_normal_mat = ShaderMaterial.new()
@@ -169,6 +182,101 @@ func _build_materials() -> void:
 
 # --- geometry ----------------------------------------------------------------
 
+## A fresh instance of a Tripo prop and its local bounds (cached per model).
+func _load_model(name: String) -> Array:
+	if not _model_cache.has(name):
+		var doc := GLTFDocument.new()
+		var st := GLTFState.new()
+		var path := ProjectSettings.globalize_path("res://art/props/%s/source/%s.glb" % [name, name])
+		if doc.append_from_file(path, st) != OK:
+			push_error("room_bake: can't load model " + path)
+			return []
+		var scene: Node3D = doc.generate_scene(st)
+		var box := AABB()
+		var first := true
+		for mi in scene.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = (mi as MeshInstance3D).get_aabb()
+			b = (mi as MeshInstance3D).transform * b
+			box = b if first else box.merge(b)
+			first = false
+		_model_cache[name] = [scene, box]
+	var e: Array = _model_cache[name]
+	return [(e[0] as Node3D).duplicate(), e[1]]
+
+## Places model `name` on the floor so it fills screen rect r (its footprint).
+## Picks the yaw (0 or 90) that fits best; tiles along the long side if the
+## model is a tiling one. Returns the holder node (one prop sprite).
+func _model(parent: Node3D, r: Rect2, name: String, opts: Dictionary = {}) -> Node3D:
+	var holder := Node3D.new()
+	parent.add_child(holder)
+	var spec: Dictionary = MODELS.get(name, {})
+	var rx := r.size.x
+	var rz := r.size.y / s
+	var probe := _load_model(name)
+	if probe.is_empty():
+		return holder
+	var box: AABB = probe[1]
+	(probe[0] as Node).free()
+	var best_yaw := 0.0
+	var best := -1.0
+	for yaw in [0.0, 90.0]:
+		var mx := box.size.x if yaw == 0.0 else box.size.z
+		var mz := box.size.z if yaw == 0.0 else box.size.x
+		var k: float
+		if spec.get("tile", false):
+			var cross_r := minf(rx, rz)
+			var cross_m := mz if rx >= rz else mx
+			k = cross_r / cross_m
+		else:
+			k = minf(rx / mx, rz / mz)
+		if opts.has("yaw"):
+			if float(opts.yaw) == yaw:
+				best = k
+				best_yaw = yaw
+		elif k > best:
+			best = k
+			best_yaw = yaw
+	var k := best
+	if spec.has("max_h"):
+		k = minf(k, float(spec.max_h) / box.size.y)
+	if opts.has("height"):
+		k = float(opts.height) / box.size.y
+	var centers: Array[Vector3] = []
+	var cx := r.get_center().x
+	var cz := r.get_center().y / s
+	if spec.get("tile", false):
+		var along_x := rx >= rz
+		var m_long := (box.size.x if best_yaw == 0.0 else box.size.z) if along_x else (box.size.z if best_yaw == 0.0 else box.size.x)
+		var long_r := rx if along_x else rz
+		var n := maxi(1, roundi(long_r / (m_long * k)))
+		k = minf(k, long_r / (n * m_long))
+		for i in n:
+			var t := (float(i) + 0.5) / float(n) - 0.5
+			centers.append(Vector3(cx + t * long_r, 0, cz) if along_x else Vector3(cx, 0, cz + t * long_r))
+	else:
+		if opts.get("anchor_back", false):
+			var depth := (box.size.z if best_yaw == 0.0 else box.size.x) * k
+			cz = r.position.y / s + depth / 2.0
+		centers.append(Vector3(cx, float(opts.get("lift", 0.0)), cz))
+	for ctr in centers:
+		var inst: Node3D = _load_model(name)[0]
+		inst.scale = Vector3.ONE * k
+		inst.rotation_degrees.y = best_yaw
+		var off := inst.basis * (box.get_center() * k)
+		inst.position = Vector3(ctr.x - off.x, ctr.y - box.position.y * k, ctr.z - off.z)
+		holder.add_child(inst)
+	return holder
+
+static func _cast(n: Node, mode: int) -> void:
+	if n is GeometryInstance3D:
+		(n as GeometryInstance3D).cast_shadow = mode
+	for g in n.find_children("*", "GeometryInstance3D", true, false):
+		(g as GeometryInstance3D).cast_shadow = mode
+
+static func _skin(room: Dictionary, kind: String, i: int) -> Variant:
+	var list: Array = room.get("skins", {}).get(kind, [])
+	return list[i] if i < list.size() else null
+
 ## A box whose floor footprint is the screen rect r, rising `lift` screen px.
 func _box(parent: Node3D, r: Rect2, lift: float, mat: Material, z_extra := 0.0) -> MeshInstance3D:
 	var h := lift / c
@@ -262,13 +370,9 @@ func _lamps(parent: Node3D, room: Dictionary) -> void:
 		var p := Vector2(l.pos.x, l.get("fixture_y", l.pos.y))
 		var y := (BACK_FACE - p.y) / c          # height on the wall face for screen row p.y
 		var face_z := BACK_FACE / s
-		# wall bracket and a dark housing, with the lit tube on its underside
-		_slab(parent, Vector3(p.x, y + 26, face_z + 6), Vector3(18, 40, 12), _mats.metal)
-		_slab(parent, Vector3(p.x, y + 6, face_z + 22), Vector3(120, 16, 34), _mats.housing)
-		_slab(parent, Vector3(p.x, y - 4, face_z + 24), Vector3(104, 6, 24), _mats.lamp)
-		# little guard bars in front of the tube
-		for bx in [-36.0, 0.0, 36.0]:
-			_slab(parent, Vector3(p.x + bx, y - 6, face_z + 38), Vector3(4, 10, 4), _mats.housing)
+		# Tripo wall lamp, back plate flat on the wall face, centred on the row.
+		_model(parent, Rect2(p.x - 40, BACK_FACE, 80, 10), "wall_lamp",
+			{"height": 96.0, "yaw": 0.0, "anchor_back": true, "lift": y - 48.0})
 
 ## Wall dressing: base trim, pipe runs and conduits on the back wall, door
 ## frames, and lit signs. Keeps the walls from reading as flat texture.
@@ -421,10 +525,20 @@ func _bake_room(rid: String, room: Dictionary) -> void:
 	_lamps(bg, room)
 	_dress(bg, room)
 	var props := []
-	for r: Rect2 in room.get("walls", []):
-		props.append({"rect": r, "node": _box(_root, r, CRATE_LIFT, _mats.crate)})
-	for r: Rect2 in room.get("low", []):
-		props.append({"rect": r, "node": _box(_root, r, LOW_LIFT, _mats.hazard)})
+	var walls: Array = room.get("walls", [])
+	for i in walls.size():
+		var r: Rect2 = walls[i]
+		var sk: Variant = _skin(room, "walls", i)
+		props.append({"rect": r, "node": _model(_root, r, sk) if sk != null else _box(_root, r, CRATE_LIFT, _mats.crate)})
+	var lows: Array = room.get("low", [])
+	for i in lows.size():
+		var r: Rect2 = lows[i]
+		var sk: Variant = _skin(room, "low", i)
+		props.append({"rect": r, "node": _model(_root, r, sk) if sk != null else _box(_root, r, LOW_LIFT, _mats.hazard)})
+	if room.has("terminal") and room.get("skins", {}).has("terminal"):
+		var tp: Vector2 = room.terminal
+		var tr := Rect2(tp.x - 40, tp.y - 60, 80, 60)
+		props.append({"rect": tr, "tag": "terminal", "node": _model(_root, tr, room.skins.terminal, {"height": 150.0, "yaw": 0.0})})
 	var shutters := []
 	var probe := SliceRoom.new("probe", room)
 	for d in room.get("doors", []):
@@ -451,7 +565,7 @@ func _bake_room(rid: String, room: Dictionary) -> void:
 		"props": [], "shutters": []}
 	# Background: props cast shadows but aren't drawn; shutters hidden (open).
 	for p in props:
-		p.node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		_cast(p.node, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
 	for sh in shutters:
 		sh.node.visible = false
 	_vp.transparent_bg = false
@@ -467,11 +581,13 @@ func _bake_room(rid: String, room: Dictionary) -> void:
 	for i in props.size():
 		var p: Dictionary = props[i]
 		p.node.visible = true
-		p.node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_cast(p.node, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 		var e := _save_cropped(await _pair(out_dir), out_dir, "prop_%d" % i)
 		var r: Rect2 = p.rect
 		e.sort_y = r.end.y
 		e.rect = [r.position.x, r.position.y, r.size.x, r.size.y]
+		if p.has("tag"):
+			e.tag = p.tag
 		meta.props.append(e)
 		p.node.visible = false
 	for sh in shutters:

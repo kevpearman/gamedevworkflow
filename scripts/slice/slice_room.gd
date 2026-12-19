@@ -40,6 +40,7 @@ var _shutters := {}        # side -> StaticBody2D
 ## props, shutter sprites. Without it the room draws placeholder shapes.
 var art := false
 var _shutter_sprites := {} # side -> Sprite2D
+var terminal_sprite: Sprite2D      # baked Tripo terminal, if the room has one
 var _lights: Array[PointLight2D] = []
 var _alarm: Array[PointLight2D] = []
 var _t := 0.0
@@ -159,7 +160,9 @@ func _build_art() -> void:
 	var bg := _sprite(dir, {"file": meta.bg.file, "normal": meta.bg.normal, "offset": [0, 0]}, k, 0.0)
 	bg.z_index = -10
 	for e in meta.props:
-		_sprite(dir, e, k, e.sort_y)
+		var sp := _sprite(dir, e, k, e.sort_y)
+		if e.get("tag", "") == "terminal":
+			terminal_sprite = sp
 	for e in meta.shutters:
 		var sp := _sprite(dir, e, k, 0.0)
 		sp.z_index = -9
@@ -266,7 +269,8 @@ func _enter_tree() -> void:
 
 func _draw() -> void:
 	if art:
-		_draw_terminal()
+		if terminal_sprite == null:
+			_draw_terminal()
 		return
 	draw_rect(Rect2(Vector2.ZERO, SIZE), Color("1c1e26"))
 	for x in range(0, int(SIZE.x), 120):
