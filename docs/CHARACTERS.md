@@ -13,7 +13,7 @@ and **the Shell** (the remote body you play in the tower).
 - Look: wire-frame glasses, two chrome datajack ports at the temple, a worn
   knit cardigan over a work shirt, a homebuilt cyberdeck covered in tape and
   cables, tired, sharp eyes.
-- Gender: TBD (Kev).
+- Gender: man, for now (Kev, 19 Dec).
 - **Uses:**
   - **Codec portraits:** comms during runs, in Metal Gear Solid / Final
     Fantasy dialogue style. 2D, made with image generation, no Tripo
@@ -21,7 +21,7 @@ and **the Shell** (the remote body you play in the tower).
   - **Full 3D model:** seated at the rig in the van hub. Tripo, later.
 
 ### Portrait prompt (draft)
-> Head-and-shoulders portrait of a [man/woman] in their fifties, a former
+> Head-and-shoulders portrait of a man in his fifties, a former
 > corporate systems engineer turned decker. Wire-frame glasses, two small
 > chrome datajack ports at the temple with a thin cable plugged in, a worn
 > grey knit cardigan over a collared work shirt, tired intelligent eyes,
