@@ -70,6 +70,7 @@ bake/               build_corridor_3d.py reads a room file and emits a 3D
 art/                Baked output. Build artifacts, not originals.
 assets/             Real binaries: font (OFL), audio.
 tests/              smoke = room graph (14). plate_test = asset pipeline (38). slice_test = slice movement (21).
+                    sprite_bake_test = sprite sheets (25, see bake/sprite/).
                     *_capture = diagnostic frames, not assertions.
 docs/               Decisions, findings.
 ```

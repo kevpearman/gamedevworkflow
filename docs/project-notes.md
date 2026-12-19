@@ -276,6 +276,28 @@ mature answer for **2D** consistency and is the right tool for concept art, key
 frames and art-direction artefacts — the director's own outputs. It is not the
 mechanism for in-game asset consistency under D10.
 
+### D13 — 2.5D look: smooth sprites baked from 3D, lit live through normal maps *(Kev, 19 Dec 2026)*
+Settles the smooth-against-hard-pixel style test: **smooth, not pixel art.**
+Characters (and later props) come from 3D models, generated (Meshy) or bought
+from a store, and are baked to sprites by the R10 harness. The lighting rig
+(amber key, cyan rim, D11) is baked into the sprite; the bake's normal maps let
+Godot's 2D lights (lamps, alarms, screens) light it live on top. Middle ground
+between fully baked (fixed, easy to control) and live 3D (flexible, costly).
+
+- The game stays 2D (D1 holds: 2D output is what Claude can verify reliably).
+  Real-time 3D characters with a side-on camera stay possible later, since the
+  models are the same either way.
+- **Resolution (Kev, 19 Dec):** design resolution **1920x1080**, `stretch/mode =
+  canvas_items` so Godot scales up for 1440p and 4K. Art is baked at 1440p scale
+  (4/3 of the 1080p size) so it stays sharp there. Characters roughly 180-200 px
+  tall at 1080p; the exact size is a camera choice for the first real level.
+- **The prototype rooms are disposable (Kev, 19 Dec).** They tested a theory
+  (RE-style gating, depth plates); nothing new has to fit them. Leave
+  `project.godot` and the tests as they are until the first real level is
+  scaffolded, then switch resolution there.
+- Risk to watch: store-bought and generated models looking like different games.
+  The palette snap and the shared lighting rig are the counter.
+
 ---
 
 ### D14 — First game: a roguelite shooter in one building *(19 Dec 2026)*
@@ -291,8 +313,8 @@ GOG); mobile and ad-funded models are out.
 - **First milestone, the core slice:** movement with one or two obstacles,
   one enemy, two rooms joined by a transition, and one locked door plus key.
   Then the roguelite layer: room pool, shuffle, pickups, reset on death.
-- **Camera (pending Kev):** the slice is built top-down / 3/4 view, the genre
-  norm and the view of both dream RPGs. Side view stays possible.
+- **Camera (DECIDED, Kev 19 Dec): top-down / 3/4 view,** the genre
+  norm and the view of both dream RPGs. Characters bake at 8 facings.
 - Story and theme are being decided separately, before Tripo models are
   generated.
 
@@ -384,6 +406,13 @@ Prove: placeholder rigged humanoid → retargeted animation → sprite sheet, wi
 assertions on frame count, pivot, dimensions and palette. Normal-map pass
 alongside albedo. The conformance tooling falls out as a side effect, and that
 is the real antidote to generative drift.
+
+**Status (18 Dec):** harness built in `bake/sprite/` against a placeholder
+humanoid made in code (17 humanoid-profile bones, idle + walk). Bakes hard-pixel
+48 px and smooth 192 px sheets, palette-snapped, with normal maps;
+`tests/sprite_bake_test` checks frame count, pivot, height, palette, alpha and
+normals (25 checks). Retargeting a real GLB is still unproven: waits for the
+Meshy courier file.
 
 Known landmine: a reported Godot 4.3–4.4 regression silently renames bones in
 multi-skeleton GLB files, breaking bone maps. May be fixed in 4.7.2; fails

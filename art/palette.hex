@@ -1,0 +1,24 @@
+# The 16-colour palette from docs/ART-DIRECTION.md. Single source for the
+# sprite bake (snapping) and tests/sprite_bake_test (checking).
+# Darks
+0B0C14
+161826
+23243A
+2F3044
+# Concrete, lit
+474A61
+6E7088
+A9A8B8
+# Rust, brass, old wood
+3A2A22
+6B573D
+A87A4A
+# Sodium amber
+F2B866
+FFE9C2
+# Cyan neon
+1E5A6B
+3FC6D6
+D8FBFF
+# Alarm red
+E0384A

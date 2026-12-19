@@ -1,0 +1,17 @@
+{
+  "_doc": "Tripo terminal prop (19 Dec 2026). Static: no animations, one frame. Scale matches the courier: 35 px/m in pixel-cell units (63 px / 1.8 m), so a ~0.55 m terminal-on-plate is ~19 px, x4 = ~77 px in the smooth sheet. Run sprite_bake.tscn with: -- config=res://bake/sprite/prop_terminal.json",
+  "model": "res://art/props/terminal/source/terminal.glb",
+  "facing_yaw_deg": 0.0,
+  "camera_elevation_deg": 12.0,
+  "lock_root_xz": false,
+  "cell": 32,
+  "figure_px": 20,
+  "ground_row": 30,
+  "supersample": 8,
+  "smooth_scale": 4,
+  "pixel_coverage": 0.45,
+  "smooth_variants": [0.5],
+  "animations": [],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/props/terminal/"
+}

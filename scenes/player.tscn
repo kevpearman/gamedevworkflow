@@ -1,84 +1,10 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_p"]
-[ext_resource type="Texture2D" path="res://art/characters/courier/courier_sheet.png" id="2_sheet"]
+[ext_resource type="SpriteFrames" path="res://art/characters/courier_tripo/sprite_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RS_p"]
 size = Vector2(12, 26)
-
-[sub_resource type="AtlasTexture" id="AT_0"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_1"]
-atlas = ExtResource("2_sheet")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_2"]
-atlas = ExtResource("2_sheet")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_3"]
-atlas = ExtResource("2_sheet")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_4"]
-atlas = ExtResource("2_sheet")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_5"]
-atlas = ExtResource("2_sheet")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_6"]
-atlas = ExtResource("2_sheet")
-region = Rect2(288, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AT_7"]
-atlas = ExtResource("2_sheet")
-region = Rect2(336, 0, 48, 48)
-
-[sub_resource type="SpriteFrames" id="SF_courier"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AT_7")
-}],
-"loop": true,
-"name": &"away",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AT_0")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AT_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_6")
-}],
-"loop": true,
-"name": &"walk",
-"speed": 5.0
-}]
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -88,11 +14,12 @@ script = ExtResource("1_p")
 [node name="Body" type="Node2D" parent="."]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Body"]
-texture_filter = 1
-sprite_frames = SubResource("SF_courier")
+texture_filter = 4
+scale = Vector2(0.1825, 0.1825)
+sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 centered = false
-offset = Vector2(-25, -47)
+offset = Vector2(-144, -284)
 
 [node name="Face" type="Node2D" parent="Body"]
 
