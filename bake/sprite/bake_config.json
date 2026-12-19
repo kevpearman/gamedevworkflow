@@ -1,0 +1,20 @@
+{
+  "_doc": "Sprite bake settings. Read by bake/sprite/sprite_bake.gd and tests/sprite_bake_test.gd. See bake/sprite/README.md.",
+  "model": "placeholder",
+  "facing_yaw_deg": 90.0,
+  "camera_elevation_deg": 0.0,
+  "root_bone": "Hips",
+  "lock_root_xz": true,
+  "cell": 48,
+  "figure_px": 46,
+  "ground_row": 46,
+  "supersample": 8,
+  "smooth_scale": 4,
+  "pixel_coverage": 0.45,
+  "animations": [
+    {"id": "idle", "clip": "idle", "frames": 4},
+    {"id": "walk", "clip": "walk", "frames": 8}
+  ],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/characters/placeholder/"
+}

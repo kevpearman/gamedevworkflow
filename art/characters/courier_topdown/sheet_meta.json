@@ -1,0 +1,38 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "idle",
+      "count": 6,
+      "first": 0,
+      "id": "idle"
+    },
+    {
+      "clip": "walk",
+      "count": 12,
+      "first": 6,
+      "id": "walk"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "config": "res://bake/sprite/courier_tripo_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 18,
+  "model": "res://art/characters/courier_tripo/source/courier.glb",
+  "model_height": 0.979980528354645,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    40,
+    73
+  ],
+  "pixel_cell": 80,
+  "smooth_cell": 320
+}

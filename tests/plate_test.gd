@@ -201,7 +201,8 @@ func _visual_centre_offset() -> float:
 	var tex := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
 	var used := tex.get_image().get_used_rect()
 	var left := spr.offset.x + used.position.x
-	return left + used.size.x * 0.5
+	# Offset and frame are in the sprite's own pixels; the sprite may be scaled.
+	return (left + used.size.x * 0.5) * spr.scale.x
 
 func _park(x: float) -> void:
 	_player.global_position = Vector2(x, float(_meta["floor_y"]))

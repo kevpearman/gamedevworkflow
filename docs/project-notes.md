@@ -4,7 +4,8 @@
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) decide first-game scope (see section 7);
+> **Next up, in order:** (1) the core slice from D14: movement and two rooms
+> done; next one enemy and shooting, so "clear the room" can unlock doors;
 > (2) art bake-off — PixelLab-style direct 2D
 > generation vs. the 3D→sprite bake, which decides how much of R10 to build;
 > (3) R10 / R2 as before.
@@ -275,7 +276,84 @@ mature answer for **2D** consistency and is the right tool for concept art, key
 frames and art-direction artefacts — the director's own outputs. It is not the
 mechanism for in-game asset consistency under D10.
 
+### D13 — 2.5D look: smooth sprites baked from 3D, lit live through normal maps *(Kev, 19 Dec 2026)*
+Settles the smooth-against-hard-pixel style test: **smooth, not pixel art.**
+Characters (and later props) come from 3D models, generated (Meshy) or bought
+from a store, and are baked to sprites by the R10 harness. The lighting rig
+(amber key, cyan rim, D11) is baked into the sprite; the bake's normal maps let
+Godot's 2D lights (lamps, alarms, screens) light it live on top. Middle ground
+between fully baked (fixed, easy to control) and live 3D (flexible, costly).
+
+- The game stays 2D (D1 holds: 2D output is what Claude can verify reliably).
+  Real-time 3D characters with a side-on camera stay possible later, since the
+  models are the same either way.
+- **Resolution (Kev, 19 Dec):** design resolution **1920x1080**, `stretch/mode =
+  canvas_items` so Godot scales up for 1440p and 4K. Art is baked at 1440p scale
+  (4/3 of the 1080p size) so it stays sharp there. Characters roughly 180-200 px
+  tall at 1080p; the exact size is a camera choice for the first real level.
+- **The prototype rooms are disposable (Kev, 19 Dec).** They tested a theory
+  (RE-style gating, depth plates); nothing new has to fit them. Leave
+  `project.godot` and the tests as they are until the first real level is
+  scaffolded, then switch resolution there.
+- Risk to watch: store-bought and generated models looking like different games.
+  The palette snap and the shared lighting rig are the counter.
+
 ---
+
+### D14 — First game: a roguelite shooter in one building *(19 Dec 2026)*
+Kev's call, settling the first-game scope question. PC only (Steam, itch,
+GOG); mobile and ad-funded models are out.
+
+- **Dream games, parked:** the Resident Evil / Souls-style building (section 1),
+  a Shadowrun-style RPG or immersive sim, and long-term a large JRPG or
+  old-school (top-down) Zelda-like.
+- **First release:** a roguelite shooter set in one cyberpunk building. It
+  forces combat, enemies and the room kit to exist (R8 was untouched), and all
+  of that carries into the dream games. Noir detective was rejected.
+- **First milestone, the core slice:** movement with one or two obstacles,
+  one enemy, two rooms joined by a transition, and one locked door plus key.
+  Then the roguelite layer: room pool, shuffle, pickups, reset on death.
+- **Camera (DECIDED, Kev 19 Dec): top-down / 3/4 view,** the genre
+  norm and the view of both dream RPGs. Characters bake at 8 facings.
+  Kev: "Binding of Isaac style for now", so screen-sized rooms whose doors
+  lock until the room is cleared; step 3 builds that.
+- Story and theme are being decided separately, before Tripo models are
+  generated.
+
+**Step 1 (movement) is in `scenes/slice/`:** eight-way walk, mouse or stick
+aim, a dash (~306 px, 0.45 s cooldown) that crosses pits and vaults low
+railings (physics layer 4). Walking into a pit drops you back to the last safe
+spot. The player is the Tripo courier baked at 8 facings from a 35 degree
+camera (`bake/sprite/courier_tripo_topdown.json`), drawn at 0.75 (~190 px);
+it faces where it walks (no sliding), faces the aim when standing or
+when `face_aim()` is called (for shooting), and backpedals with a reversed
+walk cycle. Strafing would need its own clips.
+**Step 2 (two rooms) is in too:** `scripts/slice/slice_floor.gd` holds the
+floor plan (rooms by id at grid cells, doors by wall side). Rooms sit side by
+side in one world; walking through a door gap slides the camera to the next
+room (0.35 s, player held). An uncleared combat room shuts its doors behind
+you until it's cleared or its terminal is hacked (E); a "sealed" door (the
+exit, keycard later) stays shut. Loading dock (entry) → storage bay (combat).
+**Step 3 (look):** `bake/room/room_bake.tscn` builds each room in 3D from
+its SliceFloor data and renders it from the courier's camera (ortho, 35
+degrees, 1440p). Floor point (x, y) = world (x, y / sin), height lifts by
+cos, so collision rects are the 3D footprints. Output in `art/rooms/<id>/`:
+background (floor, walls, pits, prop shadows), one sprite per prop (y-sorted
+against the player by footprint bottom), shutter sprites; then
+`bake/room/add_detail_normals.py` adds surface detail to the normal maps.
+Top-down normals are written in the game's 2D frame (shader `topdown`), so a
+floor faces the viewer. In game: CanvasModulate dark ambient + PointLight2D
+per room (`lights` in SliceFloor: sodium wall lamps, cyan screens, red sealed
+exit, pulsing red alarm while locked); courier frames are CanvasTextures with
+his normal sheet. Materials are procedural placeholders until Tripo props.
+**Atmosphere (layer 4)** is `scripts/slice/slice_atmosphere.gd`, all made in
+code from each room's `atmos` data: additive light cones and dust under wall
+lamps, steam from floor grates, puddles with a specular CanvasTexture, seeded
+grime, painted markings (squashed by sin 35 for the 3/4 view), one flickering
+lamp per room, and a vignette + grain screen layer.
+`tests/slice_test.tscn` (50 checks) and `tests/slice_capture.tscn` (frames).
+The project now runs at 1920x1080 with `canvas_items` stretch and linear
+filtering; the atrium tests still pass.
 
 ## 4. What has actually been demonstrated
 
@@ -358,6 +436,13 @@ assertions on frame count, pivot, dimensions and palette. Normal-map pass
 alongside albedo. The conformance tooling falls out as a side effect, and that
 is the real antidote to generative drift.
 
+**Status (18 Dec):** harness built in `bake/sprite/` against a placeholder
+humanoid made in code (17 humanoid-profile bones, idle + walk). Bakes hard-pixel
+48 px and smooth 192 px sheets, palette-snapped, with normal maps;
+`tests/sprite_bake_test` checks frame count, pivot, height, palette, alpha and
+normals (25 checks). Retargeting a real GLB is still unproven: waits for the
+Meshy courier file.
+
 Known landmine: a reported Godot 4.3–4.4 regression silently renames bones in
 multi-skeleton GLB files, breaking bone maps. May be fixed in 4.7.2; fails
 quietly if not.
@@ -406,7 +491,7 @@ Late-stage concern.
 
 ## 7. Open questions
 
-- **First-game scope.** *(Dec 2026, open)* The current design is ambitious and
+- **First-game scope.** *(RESOLVED 19 Dec, see D14)* The current design is ambitious and
   Kev is tempted to keep it that way; the conventional advice is a small game
   shipped first, but that route has historically killed his enthusiasm.
   Deliberately deferred. One middle path to weigh: keep this project, but

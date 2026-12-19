@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="3_door"]
 [ext_resource type="PackedScene" path="res://scenes/stairs.tscn" id="4_stairs"]
+[ext_resource type="Texture2D" path="res://art/props/terminal/sheet_smooth_grade50.png" id="5_terminal"]
 
 [node name="Hall" type="Node2D"]
 script = ExtResource("1_room")
@@ -465,6 +466,15 @@ size = Vector2(170, 36)
 color = Color(0.38, 0.33, 0.36, 1.0)
 solid = false
 depth = 1
+
+[node name="TerminalProp" type="Sprite2D" parent="Props"]
+z_index = 2
+texture_filter = 4
+position = Vector2(1160, 434)
+scale = Vector2(0.1825, 0.1825)
+texture = ExtResource("5_terminal")
+centered = false
+offset = Vector2(-64, -124)
 
 [node name="Debris" parent="Props" instance=ExtResource("2_block")]
 position = Vector2(1640, 432)
