@@ -1,6 +1,6 @@
 # Handover — AI-assisted game dev (as of 18 Dec 2026)
 
-Start here in a new chat. `docs/project-notes.md` holds the full reasoning
+Start here in a new chat. Game premise: `docs/PREMISE.md`. `docs/project-notes.md` holds the full reasoning
 (D1–D12, R-items); this file is the short version plus how to get going.
 
 ---
