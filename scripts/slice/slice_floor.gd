@@ -22,6 +22,7 @@ static func rooms() -> Dictionary:
 				Rect2(958, 704, 63, 312),       # railing closing the lower walkway: vault it
 			],
 			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}], "low": [{"model": "railing", "yaw": 90.0}]},
+			"wall_props": [{"model": "electrical_box", "x": 1700, "row": 140}],
 			"pits": [
 				Rect2(880, 230, 220, 470),      # collapsed floor: dash across
 			],
@@ -59,21 +60,24 @@ static func rooms() -> Dictionary:
 				Rect2(1379, 323, 122, 135),
 				Rect2(419, 753, 122, 135),
 				Rect2(1378, 761, 125, 118),
+				Rect2(150, 232, 112, 43),       # vending machine against the back wall
 			],
 			"low": [
 				Rect2(719, 544, 483, 72),       # low counter mid-room: vault or go round
 			],
-			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate", "yaw": 90.0}], "low": [{"model": "counter", "yaw": 0.0}], "terminal": "terminal_security"},
+			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate", "yaw": 90.0}, {"model": "vending", "yaw": 0.0}], "low": [{"model": "counter", "yaw": 0.0}], "terminal": "terminal_security"},
+			"wall_props": [{"model": "junction_box", "x": 1650, "row": 140}],
 			"terminal": Vector2(1700, 420),    # hack point: unlocks the doors
 			"lights": [
 				{"pos": Vector2(480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
 				{"pos": Vector2(1440, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
 				{"pos": Vector2(1700, 380), "color": Color("3fc6d6"), "radius": 380, "energy": 1.3},   # terminal screen
+				{"pos": Vector2(206, 300), "color": Color("4fd8e8"), "radius": 460, "energy": 1.1, "height": 60.0},   # vending machine glow
 				{"pos": Vector2(960, 260), "color": Color("e0384a"), "radius": 420, "energy": 1.0},    # sealed exit
 				{"pos": Vector2(120, 625), "color": Color("e0384a"), "radius": 520, "energy": 1.6, "when": "locked", "pulse": true},
 			],
 			"signs": [
-				{"text": "STORAGE B", "pos": Vector2(670, 80), "color": Color("f2b866"), "width": 260, "size": 44},
+				{"text": "STORAGE B", "pos": Vector2(640, 80), "color": Color("f2b866"), "width": 250, "size": 40},
 				{"text": "AUTHORISED ONLY", "pos": Vector2(1270, 80), "color": Color("e0384a"), "width": 300, "size": 30},
 			],
 			"atmos": {

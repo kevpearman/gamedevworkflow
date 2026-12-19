@@ -49,6 +49,12 @@ const MODELS := {
 	"counter": {"h_m": 1.0, "tile": true},
 	"terminal_security": {"h_m": 1.5},
 	"wall_lamp": {"h_m": 0.75},
+	"vending": {"h_m": 1.9},
+	"pillar": {"h_m": 2.6},
+	"sign": {"h_m": 0.9},
+	"electrical_box": {"h_m": 0.8},
+	"junction_box": {"h_m": 0.7},
+	"roller_door": {"h_m": 3.0},
 }
 
 func _ready() -> void:
@@ -265,20 +271,50 @@ func _model(parent: Node3D, r: Rect2, name: String, opts: Dictionary = {}) -> No
 	else:
 		var fx := (box.size.x if best_yaw == 0.0 else box.size.z) * k
 		var fz := (box.size.z if best_yaw == 0.0 else box.size.x) * k * s
-		if not opts.has("height") and (absf(fx - r.size.x) > 12 or absf(fz - r.size.y) > 12):
+		if not opts.has("height") and not opts.get("anchor_back", false) and (absf(fx - r.size.x) > 12 or absf(fz - r.size.y) > 12):
 			print("room_bake: note: %s footprint %.0fx%.0f vs rect %.0fx%.0f" % [name, fx, fz, r.size.x, r.size.y])
 		if opts.get("anchor_back", false):
-			var depth := (box.size.z if best_yaw == 0.0 else box.size.x) * k
+			var depth := (box.size.z if best_yaw == 0.0 else box.size.x) * k * float(opts.get("squash", Vector3.ONE).z)
 			cz = r.position.y / s + depth / 2.0
 		centers.append(Vector3(cx, float(opts.get("lift", 0.0)), cz))
+	var sq: Vector3 = opts.get("squash", Vector3.ONE)
 	for ctr in centers:
 		var inst: Node3D = _load_model(name)[0]
-		inst.scale = Vector3.ONE * k
+		if opts.has("stretch_w"):
+			_stretch_middle(inst, box, float(opts.stretch_w) / (k * sq.x))
+		inst.scale = Vector3.ONE * k * sq
 		inst.rotation_degrees.y = best_yaw
 		var off := inst.basis * (box.get_center() * k)
 		inst.position = Vector3(ctr.x - off.x, ctr.y - box.position.y * k, ctr.z - off.z)
 		holder.add_child(inst)
 	return holder
+
+## Widens a model to `width` (model units) by stretching only its middle
+## band along X, so frame corners, bolts and tape keep their shape.
+func _stretch_middle(inst: Node3D, box: AABB, width: float) -> void:
+	var cx := box.get_center().x
+	var half := box.size.x / 2.0
+	var keep := minf(half * 0.32, box.size.y * 0.3)    # corner band kept rigid
+	var inner := half - keep
+	var new_inner := maxf(width / 2.0 - keep, inner)
+	var f := new_inner / inner
+	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+		var src: Mesh = (mi as MeshInstance3D).mesh
+		var out := ArrayMesh.new()
+		for si in src.get_surface_count():
+			var arrays := src.surface_get_arrays(si)
+			var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for i in v.size():
+				var x := v[i].x - cx
+				if absf(x) <= inner:
+					x *= f
+				else:
+					x = signf(x) * (new_inner + absf(x) - inner)
+				v[i].x = x + cx
+			arrays[Mesh.ARRAY_VERTEX] = v
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			out.surface_set_material(si, src.surface_get_material(si))
+		(mi as MeshInstance3D).mesh = out
 
 func _skinned(r: Rect2, sk: Variant) -> Node3D:
 	if sk is Dictionary:
@@ -419,15 +455,23 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 			if l.get("fixture", "") == "wall_lamp" and absf(px - l.pos.x) < 90:
 				ok = false
 		for sg in room.get("signs", []):
-			if absf(px - sg.pos.x) < float(sg.get("width", 360)) / 2.0 + 40.0:
+			if absf(px - sg.pos.x) < float(sg.get("width", 360)) / 2.0 + 60.0:
+				ok = false
+		for wp in room.get("wall_props", []):
+			if absf(px - float(wp.x)) < 110:
 				ok = false
 		if ok:
 			pillars.append(px)
 	var wall_h := (BACK_FACE + 120.0) / c
 	for px in pillars:
-		_slab(parent, Vector3(px, wall_h / 2.0, face_z + 18), Vector3(52, wall_h, 36), _mats.pillar)
-		_slab(parent, Vector3(px, 30.0, face_z + 20), Vector3(56, 60, 40), _mats.hazard)
-		_slab(parent, Vector3(px, 4.0, face_z + 24), Vector3(76, 8, 52), _mats.housing)
+		_model(parent, Rect2(px - 50, BACK_FACE, 100, 10), "pillar",
+			{"yaw": 0.0, "anchor_back": true, "squash": Vector3(0.62, 1.0, 0.5)})
+	# wall-mounted props (junction boxes ...) at their x, centred on a row
+	for wp in room.get("wall_props", []):
+		var wy := (BACK_FACE - float(wp.get("row", 150))) / c
+		var hh := float(MODELS[wp.model].h_m) * PX_PER_M
+		_model(parent, Rect2(float(wp.x) - 40, BACK_FACE, 80, 10), wp.model,
+			{"yaw": 0.0, "anchor_back": true, "lift": wy - hh / 2.0, "squash": Vector3(1, 1, 0.6)})
 	# vertical conduits, skipping doors, lamps and pillars
 	var x := 240.0
 	while x < 1800.0:
@@ -442,7 +486,10 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 			if absf(x - sg.pos.x) < float(sg.get("width", 360)) / 2.0 + 20.0:
 				clear = false
 		for px in pillars:
-			if absf(x - px) < 70:
+			if absf(x - px) < 80:
+				clear = false
+		for wp in room.get("wall_props", []):
+			if absf(x - float(wp.x)) < 70:
 				clear = false
 		if clear:
 			_pipe(parent, Vector3(x, BACK_FACE / c / 2.0, face_z + 10), BACK_FACE / c, 6.0, Vector3.ZERO)
@@ -462,21 +509,19 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 		var y := (BACK_FACE - p.y) / c
 		var w := float(sg.get("width", 360))
 		var hgt := 70.0 / c
-		# lightbox: dark housing, inner panel, a neon tube border in the sign colour
-		_slab(parent, Vector3(p.x, y, face_z + 8), Vector3(w + 26, hgt + 26, 16), _mats.housing)
-		_slab(parent, Vector3(p.x, y, face_z + 10), Vector3(w, hgt, 16), _glow_mat(sg.color, 0.35, Color("0b0c14")))
-		var tube := _glow_mat(sg.color, 2.2, sg.color)
-		for e in [[0.0, hgt / 2.0 - 3, w, 5.0], [0.0, -hgt / 2.0 + 3, w, 5.0], [w / 2.0 - 3, 0.0, 5.0, hgt], [-w / 2.0 + 3, 0.0, 5.0, hgt]]:
-			_slab(parent, Vector3(p.x + e[0], y + e[1], face_z + 20), Vector3(e[2], e[3], 4), tube)
+		# Tripo lightbox, stretched in the middle to the sign's width.
+		var kk := float(MODELS.sign.h_m) * PX_PER_M
+		_model(parent, Rect2(p.x - w / 2.0, BACK_FACE, w, 10), "sign",
+			{"yaw": 0.0, "anchor_back": true, "lift": y - kk / 2.0, "squash": Vector3(1, 1, 0.45), "stretch_w": w + 50.0})
 		var lab := Label3D.new()
 		lab.text = sg.text
 		lab.font_size = int(sg.get("size", 56))
 		lab.pixel_size = 1.0
 		lab.outline_size = 0
-		lab.modulate = sg.color
+		lab.modulate = (sg.color as Color).darkened(0.35)
 		lab.shaded = false
 		lab.double_sided = false
-		lab.position = Vector3(p.x, y, face_z + 20)
+		lab.position = Vector3(p.x, y - 4, face_z + 0.33 * float(MODELS.sign.h_m) * PX_PER_M / 0.52 * 0.45 + 3)
 		parent.add_child(lab)
 
 func _runs(a: float, b: float, gaps: Array) -> Array:
@@ -591,8 +636,12 @@ func _bake_room(rid: String, room: Dictionary) -> void:
 	for d in room.get("doors", []):
 		var g := SliceRoom.door_rect(d.side)
 		var mat: Material = _mats.sealed if d.get("sealed", false) else _mats.shutter
-		var node: MeshInstance3D
-		if d.side == "north":
+		var node: Node3D
+		if d.side == "north" and d.get("sealed", false):
+			# Tripo roller door; its frame and control box sit around the gap.
+			node = _model(_root, Rect2(g.position.x - 30, BACK_FACE - 50 * s, g.size.x + 60, 10), "roller_door",
+				{"yaw": 0.0, "anchor_back": true, "height": float(MODELS.roller_door.h_m) * PX_PER_M, "squash": Vector3(1.15, 1, 0.5)})
+		elif d.side == "north":
 			node = MeshInstance3D.new()
 			var h := (BACK_FACE + 120.0) / c
 			var bm := BoxMesh.new()
