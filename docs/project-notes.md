@@ -4,7 +4,8 @@
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) decide first-game scope (see section 7);
+> **Next up, in order:** (1) the core slice from D14: movement done, then
+> combat, then two rooms with a key;
 > (2) art bake-off — PixelLab-style direct 2D
 > generation vs. the 3D→sprite bake, which decides how much of R10 to build;
 > (3) R10 / R2 as before.
@@ -277,6 +278,32 @@ mechanism for in-game asset consistency under D10.
 
 ---
 
+### D14 — First game: a roguelite shooter in one building *(19 Dec 2026)*
+Kev's call, settling the first-game scope question. PC only (Steam, itch,
+GOG); mobile and ad-funded models are out.
+
+- **Dream games, parked:** the Resident Evil / Souls-style building (section 1),
+  a Shadowrun-style RPG or immersive sim, and long-term a large JRPG or
+  old-school (top-down) Zelda-like.
+- **First release:** a roguelite shooter set in one cyberpunk building. It
+  forces combat, enemies and the room kit to exist (R8 was untouched), and all
+  of that carries into the dream games. Noir detective was rejected.
+- **First milestone, the core slice:** movement with one or two obstacles,
+  one enemy, two rooms joined by a transition, and one locked door plus key.
+  Then the roguelite layer: room pool, shuffle, pickups, reset on death.
+- **Camera (pending Kev):** the slice is built top-down / 3/4 view, the genre
+  norm and the view of both dream RPGs. Side view stays possible.
+- Story and theme are being decided separately, before Tripo models are
+  generated.
+
+**Step 1 (movement) is in `scenes/slice/`:** eight-way walk, mouse or stick
+aim, a dash (~306 px, 0.45 s cooldown) that crosses pits and vaults low
+railings (physics layer 4). Walking into a pit drops you back to the last safe
+spot. Placeholder art is drawn in code at the 1080p target (~190 px tall).
+`tests/slice_test.tscn` (21 checks) and `tests/slice_capture.tscn` (frames).
+The project now runs at 1920x1080 with `canvas_items` stretch and linear
+filtering; the atrium tests still pass.
+
 ## 4. What has actually been demonstrated
 
 - An agent can build, run, test and screenshot a Godot project end-to-end from
@@ -406,7 +433,7 @@ Late-stage concern.
 
 ## 7. Open questions
 
-- **First-game scope.** *(Dec 2026, open)* The current design is ambitious and
+- **First-game scope.** *(RESOLVED 19 Dec, see D14)* The current design is ambitious and
   Kev is tempted to keep it that way; the conventional advice is a small game
   shipped first, but that route has historically killed his enthusiasm.
   Deliberately deferred. One middle path to weigh: keep this project, but

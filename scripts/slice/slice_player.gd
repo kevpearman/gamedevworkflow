@@ -1,0 +1,191 @@
+class_name SlicePlayer
+extends CharacterBody2D
+
+## Top-down (3/4 view) player for the roguelite slice.
+## Eight-way movement with acceleration, aim follows the mouse or right stick,
+## and a dash that crosses pits and low barriers. Units are 1080p pixels; the
+## character is drawn ~190 px tall to match the baked-sprite target.
+##
+## Placeholder visuals are drawn in code. A baked sprite replaces _draw later.
+
+signal fell
+signal dashed
+
+enum State { FREE, DASH, FALL }
+
+const LAYER_WORLD := 1
+const LAYER_LOW := 8          # physics layer 4: railings, low cover
+
+@export var speed := 560.0
+@export var accel := 4200.0
+@export var friction := 5200.0
+@export var dash_speed := 1700.0
+@export var dash_time := 0.18          # 1700 * 0.18 = 306 px
+@export var dash_cooldown := 0.45
+@export var fall_time := 0.4
+@export var pit_grace := 14.0          # feet must be this far inside a pit to fall
+
+var state: State = State.FREE
+var aim := Vector2.RIGHT
+## Tests (and later AI-driven demos) set this to bypass mouse/stick aim.
+var aim_override := Vector2.ZERO
+var last_safe := Vector2.ZERO
+var falls := 0
+
+var _dash_dir := Vector2.ZERO
+var _dash_left := 0.0
+var _cooldown_left := 0.0
+var _trail: Array[Vector2] = []
+
+func _ready() -> void:
+	add_to_group("player")
+	collision_layer = 2
+	collision_mask = LAYER_WORLD | LAYER_LOW
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	var shape := CollisionShape2D.new()
+	var cap := CapsuleShape2D.new()       # feet footprint, not the whole body
+	cap.radius = 22.0
+	cap.height = 64.0
+	shape.shape = cap
+	shape.rotation = PI / 2.0
+	add_child(shape)
+	last_safe = global_position
+
+func can_dash() -> bool:
+	return state == State.FREE and _cooldown_left <= 0.0
+
+func move_input() -> Vector2:
+	return Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+
+func _physics_process(delta: float) -> void:
+	_cooldown_left = maxf(0.0, _cooldown_left - delta)
+	_update_aim()
+	match state:
+		State.FREE:
+			_free(delta)
+		State.DASH:
+			_dash(delta)
+		State.FALL:
+			velocity = Vector2.ZERO
+	if _trail.size() > 0 and state != State.DASH:
+		_trail.pop_front()
+	queue_redraw()
+
+func _free(delta: float) -> void:
+	var dir := move_input()
+	if dir.length() > 0.01:
+		velocity = velocity.move_toward(dir.limit_length(1.0) * speed, accel * delta)
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	move_and_slide()
+	if Input.is_action_just_pressed(&"dash") and _cooldown_left <= 0.0:
+		start_dash(dir if dir.length() > 0.2 else aim)
+		return
+	if _over_pit(pit_grace):
+		_start_fall()
+	elif not _over_pit(-40.0):
+		last_safe = global_position
+
+func start_dash(dir: Vector2) -> void:
+	if not can_dash():
+		return
+	state = State.DASH
+	_dash_dir = dir.normalized() if dir.length() > 0.0 else Vector2.RIGHT
+	_dash_left = dash_time
+	collision_mask = LAYER_WORLD          # skim over railings and low cover
+	_trail.clear()
+	dashed.emit()
+
+func _dash(delta: float) -> void:
+	var step := minf(delta, _dash_left)
+	velocity = _dash_dir * dash_speed
+	move_and_collide(velocity * step)
+	_trail.append(global_position)
+	_dash_left -= step
+	if _dash_left <= 0.0:
+		state = State.FREE
+		_cooldown_left = dash_cooldown
+		velocity = _dash_dir * speed      # carry momentum out of the dash
+		collision_mask = LAYER_WORLD | LAYER_LOW
+		_resolve_low_overlap()
+		if _over_pit(pit_grace):
+			_start_fall()
+
+## Ending a dash on top of a railing would trap the player inside it.
+## Push forward along the dash until clear (bounded, so it can't run away).
+func _resolve_low_overlap() -> void:
+	for i in 24:
+		if not test_move(global_transform, Vector2.ZERO):
+			return
+		global_position += _dash_dir * 6.0
+
+func _over_pit(margin: float) -> bool:
+	for pit in get_tree().get_nodes_in_group("pit"):
+		var r: Rect2 = pit.rect.grow(-margin)
+		if r.has_area() and r.has_point(global_position):
+			return true
+	return false
+
+func _start_fall() -> void:
+	state = State.FALL
+	velocity = Vector2.ZERO
+	falls += 1
+	fell.emit()
+	var tw := create_tween()
+	tw.tween_property(self, ^"scale", Vector2(0.1, 0.1), fall_time) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func() -> void:
+		global_position = last_safe
+		scale = Vector2.ONE
+		state = State.FREE)
+
+func _update_aim() -> void:
+	if aim_override != Vector2.ZERO:
+		aim = aim_override.normalized()
+		return
+	var stick := Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down") \
+		if InputMap.has_action(&"aim_left") else Vector2.ZERO
+	var pad := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+	if pad.length() > SliceInput.STICK_DEADZONE:
+		aim = pad.normalized()
+	elif stick.length() > 0.0:
+		aim = stick.normalized()
+	elif is_inside_tree() and get_viewport() != null:
+		var to_mouse := get_global_mouse_position() - global_position - Vector2(0, -95)
+		if to_mouse.length() > 8.0:
+			aim = to_mouse.normalized()
+
+## Eight-way facing index (0 = east, counter-clockwise in screen terms), the
+## same split the sprite bake will render.
+func facing8() -> int:
+	return int(round(fposmod(-aim.angle(), TAU) / (TAU / 8.0))) % 8
+
+# --- placeholder drawing ----------------------------------------------------
+
+const C_SHADOW := Color(0, 0, 0, 0.45)
+const C_COAT := Color("3a3f4b")
+const C_TRIM := Color("e8a33d")     # sodium amber
+const C_VISOR := Color("3fd8e0")    # cyan accent
+const C_SKIN := Color("b98a6a")
+
+func _draw() -> void:
+	for i in _trail.size():
+		var a := float(i + 1) / float(_trail.size() + 1) * 0.35
+		draw_circle(_trail[i] - global_position + Vector2(0, -95), 34.0, Color(C_VISOR, a))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
+	draw_circle(Vector2.ZERO, 40.0, C_SHADOW)
+	draw_set_transform(Vector2.ZERO)
+	var up := aim.y < -0.3                     # facing away from camera
+	var gun_side := 1.0 if aim.x >= 0.0 else -1.0
+	# legs, body, head: ~190 px from feet to crown
+	draw_rect(Rect2(-22, -70, 18, 70), C_COAT.darkened(0.3))
+	draw_rect(Rect2(4, -70, 18, 70), C_COAT.darkened(0.3))
+	draw_rect(Rect2(-32, -145, 64, 85), C_COAT)
+	draw_rect(Rect2(-32, -82, 64, 8), C_TRIM)
+	draw_circle(Vector2(0, -165), 26.0, C_SKIN if not up else C_COAT.darkened(0.2))
+	if not up:
+		draw_rect(Rect2(-18 + gun_side * 4, -172, 36, 9), C_VISOR)
+	var hand := Vector2(gun_side * 26, -118)
+	draw_line(hand, hand + aim * 58.0, C_TRIM, 8.0)
+	if state == State.DASH:
+		draw_arc(Vector2(0, -95), 70.0, 0, TAU, 32, Color(C_VISOR, 0.6), 3.0)
