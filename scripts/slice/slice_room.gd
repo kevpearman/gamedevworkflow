@@ -164,6 +164,18 @@ func _build_art() -> void:
 		var sp := _sprite(dir, e, k, 0.0)
 		sp.z_index = -9
 		_shutter_sprites[e.side] = sp
+	_build_occluders()
+
+## Shadow casters for the lamps: each full-height prop's floor footprint,
+## inset a little so the prop's own lit face isn't swallowed by its shadow.
+func _build_occluders() -> void:
+	for r: Rect2 in data.get("walls", []):
+		var o := LightOccluder2D.new()
+		var poly := OccluderPolygon2D.new()
+		var q := r.grow_individual(-10, -r.size.y * 0.45, -10, -6)
+		poly.polygon = PackedVector2Array([q.position, Vector2(q.end.x, q.position.y), q.end, Vector2(q.position.x, q.end.y)])
+		o.occluder = poly
+		add_child(o)
 
 func _build_lights() -> void:
 	var tex := GradientTexture2D.new()
@@ -185,6 +197,12 @@ func _build_lights() -> void:
 		pl.energy = l.get("energy", 1.0)
 		pl.texture_scale = float(l.get("radius", 400)) / 128.0
 		pl.height = l.get("height", 160.0)
+		if l.get("fixture", "") == "wall_lamp":
+			# Lamps cast soft shadows off the crates (occluders below).
+			pl.shadow_enabled = true
+			pl.shadow_filter = Light2D.SHADOW_FILTER_PCF13
+			pl.shadow_filter_smooth = 6.0
+			pl.shadow_color = Color(0, 0, 0, 0.55)
 		add_child(pl)
 		_lights.append(pl)
 		if l.get("when", "") == "locked":

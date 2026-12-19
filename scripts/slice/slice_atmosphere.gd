@@ -22,6 +22,7 @@ func _ready() -> void:
 	for l in room.data.get("lights", []):
 		if l.get("fixture", "") == "wall_lamp":
 			_beam(l)
+	_glows()
 	for p in atmos.get("steam", []):
 		_steam(p)
 	for r in atmos.get("puddles", []):
@@ -49,6 +50,37 @@ func _soft_dot(size: int) -> GradientTexture2D:
 	g.set_color(1, Color(1, 1, 1, 0))
 	t.gradient = g
 	return t
+
+## Fake bloom: soft additive halos on everything that emits light (lamp
+## tubes, signs, the terminal screen, the sealed door), so they read as lit
+## sources instead of flat bright shapes. Cheap stand-in for a glow pass.
+func _glows() -> void:
+	for l in room.data.get("lights", []):
+		if l.get("fixture", "") == "wall_lamp":
+			var y := float(l.get("fixture_y", 120)) + 8.0
+			_halo(Vector2(l.pos.x, y), Vector2(260, 90), l.color, 0.55)
+			_halo(Vector2(l.pos.x, y), Vector2(110, 34), l.color.lightened(0.5), 0.6)
+	for sg in room.data.get("signs", []):
+		var w := float(sg.get("width", 360))
+		_halo(sg.pos, Vector2(w * 1.5, 150), sg.color, 0.32)
+	if room.data.has("terminal"):
+		var t: Vector2 = room.data.terminal
+		_halo(t + Vector2(0, -46), Vector2(170, 120), Color("3fc6d6"), 0.4)
+	for d in room.data.get("doors", []):
+		if d.get("sealed", false):
+			var g := SliceRoom.door_rect(d.side)
+			_halo(g.get_center() + Vector2(0, 20), Vector2(g.size.x * 1.4, 160), Color("e0384a"), 0.3)
+
+func _halo(p: Vector2, size: Vector2, c: Color, a: float) -> void:
+	var sp := Sprite2D.new()
+	sp.texture = _soft_dot(128)
+	sp.position = p
+	sp.scale = size / 128.0
+	sp.modulate = Color(c, a)
+	sp.material = _add_mat()
+	sp.z_index = 4
+	sp.z_as_relative = false
+	add_child(sp)
 
 ## A soft cone of light falling from a wall lamp onto the floor, with dust.
 func _beam(l: Dictionary) -> void:

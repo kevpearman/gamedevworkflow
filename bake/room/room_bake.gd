@@ -123,21 +123,49 @@ func _mat(tex: Texture2D, scale_px: float, emissive := Color.BLACK) -> StandardM
 		m.emission_energy_multiplier = 2.0
 	return m
 
+## A Poly Haven texture set (art/textures/polyhaven/<name>/), tiled every
+## `scale_px` world units, optionally tinted. Loaded straight from the files so
+## the bake doesn't depend on Godot's import step.
+func _ph(name: String, scale_px: float, tint := Color.WHITE, rough := 0.85) -> StandardMaterial3D:
+	var dir := ProjectSettings.globalize_path("res://art/textures/polyhaven/%s/" % name)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(Image.load_from_file(dir + "%s_diff_1k.jpg" % name))
+	m.albedo_color = tint
+	m.normal_enabled = true
+	m.normal_texture = ImageTexture.create_from_image(Image.load_from_file(dir + "%s_nor_gl_1k.jpg" % name))
+	m.normal_scale = 1.2
+	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true
+	m.uv1_scale = Vector3.ONE / scale_px
+	m.roughness = rough
+	return m
+
 func _build_materials() -> void:
-	_mats.floor = _mat(_tex(11, Color("5a5c70"), Color("2f3044"), 256, 0.07, 2, Color("1a1b28")), 240.0)
-	_mats.wall = _mat(_tex(23, Color("474a61"), Color("23243a"), 256, 0.015, 4, Color("161826")), 240.0)
-	_mats.wall_top = _mat(_tex(29, Color("2f3044"), Color("161826"), 256, 0.04), 120.0)
-	_mats.pit = _mat(_tex(31, Color("23243a"), Color("0b0c14"), 256, 0.05), 120.0)
-	_mats.crate = _mat(_tex(41, Color("6b573d"), Color("3a2a22"), 256, 0.05, 6, Color("2a1e18")), 120.0)
+	_mats.floor = _ph("garage_floor", 420.0, Color("8e98b4"))
+	_mats.wall = _ph("factory_wall", 360.0, Color("8a8ca8"))
+	_mats.wall_top = _ph("concrete_wall_003", 240.0, Color("6c6e84"))
+	_mats.pit = _ph("rough_concrete", 260.0, Color("3a3a48"))
+	_mats.crate = _ph("container_side", 300.0, Color("8c8a86"))
 	_mats.hazard = _mat(_tex(53, Color("f2b866"), Color("a87a4a"), 256, 0.06, 0, Color.BLACK, true), 80.0)
-	_mats.shutter = _mat(_tex(61, Color("a87a4a"), Color("3a2a22"), 256, 0.05, 16, Color("23243a")), 120.0)
-	_mats.sealed = _mat(_tex(67, Color("e0384a"), Color("3a1018"), 256, 0.05, 16, Color("161826")), 120.0)
+	_mats.shutter = _ph("worn_shutter", 260.0, Color("d0b090"))
+	_mats.sealed = _ph("painted_metal_shutter", 260.0, Color("e07070"))
+	_mats.metal = _ph("metal_plate", 200.0, Color("9a96a8"), 0.5)
+	_mats.pipe = _ph("metal_plate", 120.0, Color("a07858"), 0.45)
 	var lamp := StandardMaterial3D.new()
 	lamp.albedo_color = Color("ffd08a")
 	lamp.emission_enabled = true
 	lamp.emission = Color("f2b866")
 	lamp.emission_energy_multiplier = 3.0
 	_mats.lamp = lamp
+	var housing := StandardMaterial3D.new()
+	housing.albedo_color = Color("24242e")
+	housing.metallic = 0.6
+	housing.roughness = 0.4
+	_mats.housing = housing
+	var panel := StandardMaterial3D.new()
+	panel.albedo_color = Color("0b0c14")
+	panel.roughness = 0.3
+	_mats.panel = panel
 
 # --- geometry ----------------------------------------------------------------
 
@@ -233,13 +261,109 @@ func _lamps(parent: Node3D, room: Dictionary) -> void:
 			continue
 		var p := Vector2(l.pos.x, l.get("fixture_y", l.pos.y))
 		var y := (BACK_FACE - p.y) / c          # height on the wall face for screen row p.y
-		var mi := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(90, 18, 24)
-		mi.mesh = bm
-		mi.material_override = _mats.lamp
-		mi.position = Vector3(p.x, y, BACK_FACE / s + 12)
-		parent.add_child(mi)
+		var face_z := BACK_FACE / s
+		# wall bracket and a dark housing, with the lit tube on its underside
+		_slab(parent, Vector3(p.x, y + 26, face_z + 6), Vector3(18, 40, 12), _mats.metal)
+		_slab(parent, Vector3(p.x, y + 6, face_z + 22), Vector3(120, 16, 34), _mats.housing)
+		_slab(parent, Vector3(p.x, y - 4, face_z + 24), Vector3(104, 6, 24), _mats.lamp)
+		# little guard bars in front of the tube
+		for bx in [-36.0, 0.0, 36.0]:
+			_slab(parent, Vector3(p.x + bx, y - 6, face_z + 38), Vector3(4, 10, 4), _mats.housing)
+
+## Wall dressing: base trim, pipe runs and conduits on the back wall, door
+## frames, and lit signs. Keeps the walls from reading as flat texture.
+func _dress(parent: Node3D, room: Dictionary) -> void:
+	var face_z := BACK_FACE / s
+	var gaps := []                       # x ranges to keep clear (north doors)
+	for d in room.get("doors", []):
+		if d.side == "north":
+			var g := SliceRoom.door_rect("north")
+			gaps.append(Vector2(g.position.x - 30, g.end.x + 30))
+	var runs := _runs(0.0, 1920.0, gaps)
+	for r in runs:
+		# base trim: a metal kick plate along the foot of the wall
+		_slab(parent, Vector3((r.x + r.y) / 2.0, 14.0 / c, face_z + 8), Vector3(r.y - r.x, 28.0 / c, 16), _mats.metal)
+		# two pipe runs high on the wall
+		for row in [18.0, 34.0]:
+			_pipe(parent, Vector3((r.x + r.y) / 2.0, (BACK_FACE - row) / c, face_z + 14), r.y - r.x, 8.0 if row < 25 else 5.0, Vector3(0, 0, PI / 2))
+	# vertical conduits, skipping doors and lamps
+	var x := 240.0
+	while x < 1800.0:
+		var clear := true
+		for g in gaps:
+			if x > g.x - 40 and x < g.y + 40:
+				clear = false
+		for l in room.get("lights", []):
+			if l.get("fixture", "") == "wall_lamp" and absf(x - l.pos.x) < 110:
+				clear = false
+		for sg in room.get("signs", []):
+			if absf(x - sg.pos.x) < float(sg.get("width", 360)) / 2.0 + 20.0:
+				clear = false
+		if clear:
+			_pipe(parent, Vector3(x, BACK_FACE / c / 2.0, face_z + 10), BACK_FACE / c, 6.0, Vector3.ZERO)
+		x += 330.0
+	# door frames
+	for d in room.get("doors", []):
+		var g := SliceRoom.door_rect(d.side)
+		if d.side == "north":
+			for px in [g.position.x - 18, g.end.x + 18]:
+				_slab(parent, Vector3(px, BACK_FACE / c / 2.0 + 40, face_z + 6), Vector3(36, BACK_FACE / c + 80, 24), _mats.metal)
+		elif d.side == "east" or d.side == "west":
+			for py in [g.position.y - 12, g.end.y + 12]:
+				_strip_wall(parent, Rect2(g.position.x - 6, py - 12, g.size.x + 12, 24), SIDE_LIFT + 26.0, _mats.metal)
+	# lit signs on the back wall
+	for sg in room.get("signs", []):
+		var p: Vector2 = sg.pos
+		var y := (BACK_FACE - p.y) / c
+		var w := float(sg.get("width", 360))
+		_slab(parent, Vector3(p.x, y, face_z + 6), Vector3(w, 70.0 / c, 10), _mats.panel)
+		var lab := Label3D.new()
+		lab.text = sg.text
+		lab.font_size = int(sg.get("size", 56))
+		lab.pixel_size = 1.0
+		lab.outline_size = 0
+		lab.modulate = sg.color
+		lab.shaded = false
+		lab.double_sided = false
+		lab.position = Vector3(p.x, y, face_z + 12)
+		parent.add_child(lab)
+
+func _runs(a: float, b: float, gaps: Array) -> Array:
+	var out := [Vector2(a, b)]
+	for g in gaps:
+		var next := []
+		for r in out:
+			if g.y <= r.x or g.x >= r.y:
+				next.append(r)
+				continue
+			if g.x > r.x:
+				next.append(Vector2(r.x, g.x))
+			if g.y < r.y:
+				next.append(Vector2(g.y, r.y))
+		out = next
+	return out
+
+func _slab(parent: Node3D, pos: Vector3, size: Vector3, mat: Material) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = pos
+	parent.add_child(mi)
+
+func _pipe(parent: Node3D, pos: Vector3, length: float, radius: float, rot: Vector3) -> void:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius
+	cm.bottom_radius = radius
+	cm.height = length
+	cm.radial_segments = 16
+	mi.mesh = cm
+	mi.material_override = _mats.pipe
+	mi.position = pos
+	mi.rotation = rot
+	parent.add_child(mi)
 
 # --- passes ------------------------------------------------------------------
 
@@ -295,6 +419,7 @@ func _bake_room(rid: String, room: Dictionary) -> void:
 	_floor(bg, room.get("pits", []))
 	_border(bg, room)
 	_lamps(bg, room)
+	_dress(bg, room)
 	var props := []
 	for r: Rect2 in room.get("walls", []):
 		props.append({"rect": r, "node": _box(_root, r, CRATE_LIFT, _mats.crate)})
