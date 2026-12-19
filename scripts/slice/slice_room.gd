@@ -99,6 +99,8 @@ func _ready() -> void:
 		_shutters[d.side] = sh
 	_build_art()
 	_build_lights()
+	if art:
+		add_child(SliceAtmosphere.new(self))
 	if data.has("terminal"):
 		var t := Node2D.new()
 		t.position = data.terminal

@@ -346,7 +346,12 @@ floor faces the viewer. In game: CanvasModulate dark ambient + PointLight2D
 per room (`lights` in SliceFloor: sodium wall lamps, cyan screens, red sealed
 exit, pulsing red alarm while locked); courier frames are CanvasTextures with
 his normal sheet. Materials are procedural placeholders until Tripo props.
-`tests/slice_test.tscn` (48 checks) and `tests/slice_capture.tscn` (frames).
+**Atmosphere (layer 4)** is `scripts/slice/slice_atmosphere.gd`, all made in
+code from each room's `atmos` data: additive light cones and dust under wall
+lamps, steam from floor grates, puddles with a specular CanvasTexture, seeded
+grime, painted markings (squashed by sin 35 for the 3/4 view), one flickering
+lamp per room, and a vignette + grain screen layer.
+`tests/slice_test.tscn` (50 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

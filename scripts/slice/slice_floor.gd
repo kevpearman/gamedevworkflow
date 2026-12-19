@@ -30,6 +30,17 @@ static func rooms() -> Dictionary:
 				{"pos": Vector2(1800, 625), "color": Color("3fc6d6"), "radius": 420, "energy": 1.2},   # bay sign by the door
 				{"pos": Vector2(990, 700), "color": Color("3fc6d6"), "radius": 300, "energy": 0.6},    # glow from the shaft
 			],
+			"atmos": {
+				"steam": [Vector2(300, 900)],
+				"puddles": [Rect2(560, 760, 260, 120), Rect2(1240, 560, 180, 90)],
+				"flicker": 1,
+				"markings": [
+					{"kind": "stripes", "rect": Rect2(1700, 470, 140, 40)},
+					{"kind": "stripes", "rect": Rect2(1700, 780, 140, 40)},
+					{"kind": "text", "pos": Vector2(330, 680), "text": "BAY 03", "size": 170},
+					{"kind": "line", "from": Vector2(1160, 625), "to": Vector2(1690, 625)},
+				],
+			},
 		},
 		"storage": {
 			"title": "Storage bay",
@@ -56,5 +67,16 @@ static func rooms() -> Dictionary:
 				{"pos": Vector2(960, 260), "color": Color("e0384a"), "radius": 420, "energy": 1.0},    # sealed exit
 				{"pos": Vector2(120, 625), "color": Color("e0384a"), "radius": 520, "energy": 1.6, "when": "locked", "pulse": true},
 			],
+			"atmos": {
+				"steam": [Vector2(1600, 940)],
+				"puddles": [Rect2(700, 820, 300, 130)],
+				"flicker": 0,
+				"markings": [
+					{"kind": "stripes", "rect": Rect2(840, 240, 240, 40)},
+					{"kind": "text", "pos": Vector2(700, 780), "text": "STORAGE B", "size": 120},
+					{"kind": "line", "from": Vector2(100, 520), "to": Vector2(380, 520)},
+					{"kind": "line", "from": Vector2(100, 730), "to": Vector2(380, 730)},
+				],
+			},
 		},
 	}

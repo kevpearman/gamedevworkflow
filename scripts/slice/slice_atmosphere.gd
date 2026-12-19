@@ -1,0 +1,200 @@
+class_name SliceAtmosphere
+extends Node2D
+
+## Layer 4: atmosphere for one room, all generated in code (no assets).
+## Light beams + dust under wall lamps, steam vents, puddles that catch the
+## 2D lights (specular), grime and painted floor markings, lamp flicker.
+## Reads the room's "lights" and "atmos" data (SliceFloor).
+
+var room: SliceRoom
+var _flicker: PointLight2D
+var _flicker_base := 1.0
+var _flicker_t := 0.0
+var _rng := RandomNumberGenerator.new()
+
+func _init(r: SliceRoom = null) -> void:
+	room = r
+
+func _ready() -> void:
+	z_index = -8                  # over the baked floor, under props and player
+	_rng.seed = hash(room.id)
+	var atmos: Dictionary = room.data.get("atmos", {})
+	for l in room.data.get("lights", []):
+		if l.get("fixture", "") == "wall_lamp":
+			_beam(l)
+	for p in atmos.get("steam", []):
+		_steam(p)
+	for r in atmos.get("puddles", []):
+		_puddle(r)
+	var fi: int = atmos.get("flicker", -1)
+	if fi >= 0 and fi < room._lights.size():
+		_flicker = room._lights[fi]
+		_flicker_base = _flicker.energy
+
+func _add_mat() -> CanvasItemMaterial:
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	return m
+
+func _soft_dot(size: int) -> GradientTexture2D:
+	var t := GradientTexture2D.new()
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = size
+	t.height = size
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	t.gradient = g
+	return t
+
+## A soft cone of light falling from a wall lamp onto the floor, with dust.
+func _beam(l: Dictionary) -> void:
+	var x: float = l.pos.x
+	var top := float(l.get("fixture_y", 120)) + 14.0
+	var beam := Polygon2D.new()
+	beam.polygon = PackedVector2Array([
+		Vector2(x - 40, top), Vector2(x + 40, top),
+		Vector2(x + 300, 760), Vector2(x - 300, 760)])
+	var c: Color = l.color
+	beam.vertex_colors = PackedColorArray([
+		Color(c, 0.16), Color(c, 0.16), Color(c, 0.0), Color(c, 0.0)])
+	beam.material = _add_mat()
+	beam.z_index = 5               # light hangs in the air, over the player
+	beam.z_as_relative = false
+	add_child(beam)
+	var dust := CPUParticles2D.new()
+	dust.position = Vector2(x, 440)
+	dust.amount = 40
+	dust.lifetime = 7.0
+	dust.preprocess = 7.0
+	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	dust.emission_rect_extents = Vector2(170, 280)
+	dust.direction = Vector2(0.3, 1)
+	dust.spread = 60.0
+	dust.gravity = Vector2(0, 4)
+	dust.initial_velocity_min = 3.0
+	dust.initial_velocity_max = 12.0
+	dust.scale_amount_min = 1.5
+	dust.scale_amount_max = 3.5
+	dust.texture = _soft_dot(8)
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(c, 0.0))
+	ramp.add_point(0.3, Color(c.lightened(0.4), 0.55))
+	ramp.set_color(1, Color(c, 0.0))
+	dust.color_ramp = ramp
+	dust.material = _add_mat()
+	dust.z_index = 6
+	dust.z_as_relative = false
+	add_child(dust)
+
+func _steam(p: Vector2) -> void:
+	var s := CPUParticles2D.new()
+	s.position = p
+	s.amount = 10
+	s.lifetime = 3.2
+	s.preprocess = 3.2
+	s.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	s.emission_rect_extents = Vector2(30, 8)
+	s.direction = Vector2(0.15, -1)
+	s.spread = 14.0
+	s.gravity = Vector2(6, -12)
+	s.initial_velocity_min = 40.0
+	s.initial_velocity_max = 75.0
+	s.scale_amount_min = 3.0
+	s.scale_amount_max = 5.0
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 0.4))
+	curve.add_point(Vector2(1, 2.2))
+	s.scale_amount_curve = curve
+	s.texture = _soft_dot(32)
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.42, 0.44, 0.52, 0.0))
+	ramp.add_point(0.15, Color(0.42, 0.44, 0.52, 0.07))
+	ramp.set_color(1, Color(0.42, 0.44, 0.52, 0.0))
+	s.color_ramp = ramp
+	# Unshaded: lamps would otherwise blow the overlapping puffs out to white.
+	var sm := CanvasItemMaterial.new()
+	sm.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	s.material = sm
+	s.z_index = 6
+	s.z_as_relative = false
+	add_child(s)
+
+## A shallow puddle: dark, flat, and shiny, so lamps glint in it.
+func _puddle(r: Rect2) -> void:
+	var w := int(r.size.x)
+	var h := int(r.size.y)
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var spec := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var n := FastNoiseLite.new()
+	n.seed = _rng.randi()
+	n.frequency = 0.02
+	for y in h:
+		for x in w:
+			var d := Vector2((x - w / 2.0) / (w / 2.0), (y - h / 2.0) / (h / 2.0)).length()
+			var edge := 0.75 + n.get_noise_2d(x, y) * 0.35
+			var a := clampf((edge - d) * 6.0, 0.0, 1.0)
+			img.set_pixel(x, y, Color(0.05, 0.06, 0.1, a * 0.75))
+			spec.set_pixel(x, y, Color(1, 1, 1, a))
+	var ct := CanvasTexture.new()
+	ct.diffuse_texture = ImageTexture.create_from_image(img)
+	ct.specular_texture = ImageTexture.create_from_image(spec)
+	ct.specular_color = Color(1, 1, 1)
+	ct.specular_shininess = 0.85
+	var sp := Sprite2D.new()
+	sp.texture = ct
+	sp.position = r.get_center()
+	add_child(sp)
+
+func _process(delta: float) -> void:
+	if _flicker == null:
+		return
+	_flicker_t -= delta
+	if _flicker_t <= 0.0:
+		# Mostly steady, with a burst of stutters every few seconds.
+		var stutter := _rng.randf() < 0.35
+		_flicker.energy = _flicker_base * (_rng.randf_range(0.15, 0.6) if stutter else 1.0)
+		_flicker_t = _rng.randf_range(0.04, 0.12) if stutter else _rng.randf_range(0.6, 3.5)
+
+func _draw() -> void:
+	var atmos: Dictionary = room.data.get("atmos", {})
+	# Grime and oil: soft dark blotches, seeded per room so they never move.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(room.id + "grime")
+	for i in int(atmos.get("grime", 26)):
+		var p := Vector2(rng.randf_range(100, 1820), rng.randf_range(260, 1000))
+		var rad := rng.randf_range(20, 90)
+		for k in 5:
+			var off := Vector2(rng.randf_range(-rad, rad), rng.randf_range(-rad, rad) * 0.57)
+			_ellipse(p + off, rad * rng.randf_range(0.4, 0.9), Color(0.02, 0.02, 0.03, rng.randf_range(0.05, 0.12)))
+	# Painted floor markings (squashed for the 3/4 view).
+	for m in atmos.get("markings", []):
+		match m.kind:
+			"stripes":
+				var r: Rect2 = m.rect
+				var x := r.position.x
+				while x < r.end.x:
+					draw_colored_polygon(PackedVector2Array([
+						Vector2(x, r.end.y), Vector2(x + 20, r.end.y),
+						Vector2(x + 40, r.position.y), Vector2(x + 20, r.position.y)]),
+						Color("f2b866", 0.28))
+					x += 48.0
+			"text":
+				var font := ThemeDB.fallback_font
+				draw_set_transform(m.pos, 0.0, Vector2(1.0, 0.57))
+				draw_string(font, Vector2.ZERO, m.text, HORIZONTAL_ALIGNMENT_CENTER, -1, int(m.get("size", 150)), Color(m.get("color", Color("a9a8b8")), 0.22))
+				draw_set_transform(Vector2.ZERO)
+			"line":
+				draw_line(m["from"], m["to"], Color(m.get("color", Color("f2b866")), 0.3), 10.0)
+	for p in atmos.get("steam", []):
+		draw_rect(Rect2(p - Vector2(40, 14), Vector2(80, 28)), Color(0.05, 0.05, 0.07, 0.9))
+		for i in 5:
+			draw_line(p + Vector2(-34 + i * 17, -10), p + Vector2(-34 + i * 17, 10), Color(0.3, 0.3, 0.36, 0.9), 3.0)
+
+func _ellipse(c: Vector2, r: float, col: Color) -> void:
+	draw_set_transform(c, 0.0, Vector2(1.0, 0.57))
+	draw_circle(Vector2.ZERO, r, col)
+	draw_set_transform(Vector2.ZERO)

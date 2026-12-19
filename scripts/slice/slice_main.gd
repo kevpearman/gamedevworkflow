@@ -40,10 +40,38 @@ func _ready() -> void:
 	cam.position = room.origin() + SliceRoom.SIZE / 2.0
 	add_child(cam)
 	cam.make_current()
+	_add_vignette()
 	var layer := CanvasLayer.new()
+	layer.layer = 2
 	add_child(layer)
 	_hud = _label(layer, Vector2(80, 1026), 24)
 	_prompt = _label(layer, Vector2(80, 975), 30)
+
+## Darkened corners and faint grain over the whole screen, under the HUD.
+func _add_vignette() -> void:
+	var vl := CanvasLayer.new()
+	vl.layer = 1
+	add_child(vl)
+	var rect := ColorRect.new()
+	rect.size = SliceRoom.SIZE
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = """
+shader_type canvas_item;
+uniform float strength = 0.55;
+uniform float grain = 0.035;
+void fragment() {
+	vec2 d = UV - vec2(0.5);
+	d.x *= 1.6;
+	float v = smoothstep(0.35, 0.95, length(d));
+	float n = fract(sin(dot(UV * 1000.0 + TIME, vec2(12.9898, 78.233))) * 43758.5453);
+	COLOR = vec4(vec3(n), 0.0) * 0.0 + vec4(0.0, 0.0, 0.02, v * strength + (n - 0.5) * grain);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	rect.material = m
+	vl.add_child(rect)
 
 func _label(layer: CanvasLayer, pos: Vector2, size: int) -> Label:
 	var l := Label.new()
