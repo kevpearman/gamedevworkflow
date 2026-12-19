@@ -9,6 +9,8 @@ extends Node2D
 
 const SLIDE := 0.35
 const HACK_RANGE := 110.0
+## Ambient light: the room is dark; lamps, screens and alarms do the lighting.
+const AMBIENT := Color(0.30, 0.31, 0.40)
 
 var rooms := {}            # id -> SliceRoom
 var room: SliceRoom        # the room the camera shows
@@ -21,6 +23,10 @@ var _prompt: Label
 
 func _ready() -> void:
 	SliceInput.ensure()
+	y_sort_enabled = true      # player sorts against baked props by feet
+	var dark := CanvasModulate.new()
+	dark.color = AMBIENT
+	add_child(dark)
 	var plan := SliceFloor.rooms()
 	for rid in plan:
 		var r := SliceRoom.new(rid, plan[rid])
@@ -37,7 +43,7 @@ func _ready() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_hud = _label(layer, Vector2(80, 1026), 24)
-	_prompt = _label(layer, Vector2(80, 180), 30)
+	_prompt = _label(layer, Vector2(80, 975), 30)
 
 func _label(layer: CanvasLayer, pos: Vector2, size: int) -> Label:
 	var l := Label.new()

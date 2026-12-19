@@ -74,6 +74,8 @@ func _build_sprite() -> void:
 		return
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
 	var tex: Texture2D = load(sprite_dir + sprite_sheet)
+	var ntex: Texture2D = load(sprite_dir + meta["files"]["smooth_normal"]) \
+		if meta["files"].has("smooth_normal") else null
 	var c: int = meta["smooth_cell"]
 	var s := c / int(meta["pixel_cell"])
 	var frames := SpriteFrames.new()
@@ -85,10 +87,21 @@ func _build_sprite() -> void:
 			frames.set_animation_loop(name, true)
 			frames.set_animation_speed(name, 3.0 if a["id"] == "idle" else 5.15)
 			for j in int(a["count"]):
+				var region := Rect2((int(a["first"]) + j) * c, d * c, c, c)
 				var at := AtlasTexture.new()
 				at.atlas = tex
-				at.region = Rect2((int(a["first"]) + j) * c, d * c, c, c)
-				frames.add_frame(name, at)
+				at.region = region
+				if ntex == null:
+					frames.add_frame(name, at)
+					continue
+				# Diffuse + normal, so the room's 2D lights shade him.
+				var an := AtlasTexture.new()
+				an.atlas = ntex
+				an.region = region
+				var ct := CanvasTexture.new()
+				ct.diffuse_texture = at
+				ct.normal_texture = an
+				frames.add_frame(name, ct)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
 	sprite.centered = false

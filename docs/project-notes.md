@@ -334,7 +334,19 @@ side in one world; walking through a door gap slides the camera to the next
 room (0.35 s, player held). An uncleared combat room shuts its doors behind
 you until it's cleared or its terminal is hacked (E); a "sealed" door (the
 exit, keycard later) stays shut. Loading dock (entry) → storage bay (combat).
-`tests/slice_test.tscn` (44 checks) and `tests/slice_capture.tscn` (frames).
+**Step 3 (look):** `bake/room/room_bake.tscn` builds each room in 3D from
+its SliceFloor data and renders it from the courier's camera (ortho, 35
+degrees, 1440p). Floor point (x, y) = world (x, y / sin), height lifts by
+cos, so collision rects are the 3D footprints. Output in `art/rooms/<id>/`:
+background (floor, walls, pits, prop shadows), one sprite per prop (y-sorted
+against the player by footprint bottom), shutter sprites; then
+`bake/room/add_detail_normals.py` adds surface detail to the normal maps.
+Top-down normals are written in the game's 2D frame (shader `topdown`), so a
+floor faces the viewer. In game: CanvasModulate dark ambient + PointLight2D
+per room (`lights` in SliceFloor: sodium wall lamps, cyan screens, red sealed
+exit, pulsing red alarm while locked); courier frames are CanvasTextures with
+his normal sheet. Materials are procedural placeholders until Tripo props.
+`tests/slice_test.tscn` (48 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

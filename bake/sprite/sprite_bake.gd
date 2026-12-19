@@ -245,6 +245,9 @@ func _frames(n: int) -> void:
 func _swap_to_normals() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load(NORMAL_SHADER)
+	# Top-down bakes write normals in the 2D game's frame (see the shader).
+	mat.set_shader_parameter("topdown", _dirs > 1)
+	mat.set_shader_parameter("elev_deg", float(cfg["camera_elevation_deg"]))
 	for mi in _model.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).material_override = mat
 	# Blended normals at silhouettes are meaningless; keep the pass hard-edged.

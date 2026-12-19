@@ -1,0 +1,107 @@
+{
+  "_doc": "Written by bake/room/room_bake.gd. Do not edit; re-bake.",
+  "bg": {
+    "file": "bg.png",
+    "normal": "bg_n.png"
+  },
+  "elev_deg": 35.0,
+  "props": [
+    {
+      "file": "prop_0.png",
+      "normal": "prop_0_n.png",
+      "offset": [
+        560,
+        293
+      ],
+      "rect": [
+        420.0,
+        330.0,
+        120.0,
+        120.0
+      ],
+      "sort_y": 450.0
+    },
+    {
+      "file": "prop_1.png",
+      "normal": "prop_1_n.png",
+      "offset": [
+        1840,
+        293
+      ],
+      "rect": [
+        1380.0,
+        330.0,
+        120.0,
+        120.0
+      ],
+      "sort_y": 450.0
+    },
+    {
+      "file": "prop_2.png",
+      "normal": "prop_2_n.png",
+      "offset": [
+        560,
+        866
+      ],
+      "rect": [
+        420.0,
+        760.0,
+        120.0,
+        120.0
+      ],
+      "sort_y": 880.0
+    },
+    {
+      "file": "prop_3.png",
+      "normal": "prop_3_n.png",
+      "offset": [
+        1840,
+        866
+      ],
+      "rect": [
+        1380.0,
+        760.0,
+        120.0,
+        120.0
+      ],
+      "sort_y": 880.0
+    },
+    {
+      "file": "prop_4.png",
+      "normal": "prop_4_n.png",
+      "offset": [
+        1013,
+        685
+      ],
+      "rect": [
+        760.0,
+        560.0,
+        400.0,
+        40.0
+      ],
+      "sort_y": 600.0
+    }
+  ],
+  "render_scale": 1.33333333333333,
+  "room": "storage",
+  "shutters": [
+    {
+      "file": "shutter_west.png",
+      "normal": "shutter_west_n.png",
+      "offset": [
+        0,
+        686
+      ],
+      "side": "west"
+    },
+    {
+      "file": "shutter_north.png",
+      "normal": "shutter_north_n.png",
+      "offset": [
+        1120,
+        0
+      ],
+      "side": "north"
+    }
+  ]
+}

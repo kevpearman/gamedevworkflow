@@ -36,6 +36,13 @@ var cell: Vector2i
 var locked := false
 var cleared := false
 var _shutters := {}        # side -> StaticBody2D
+## Baked art (bake/room/room_bake.tscn), if present: background, y-sorted
+## props, shutter sprites. Without it the room draws placeholder shapes.
+var art := false
+var _shutter_sprites := {} # side -> Sprite2D
+var _lights: Array[PointLight2D] = []
+var _alarm: Array[PointLight2D] = []
+var _t := 0.0
 
 func _init(room_id: String = "", d: Dictionary = {}) -> void:
 	id = room_id
@@ -90,6 +97,8 @@ func _ready() -> void:
 	for d in doors():
 		var sh := _body(door_rect(d.side), 0)   # open until locked
 		_shutters[d.side] = sh
+	_build_art()
+	_build_lights()
 	if data.has("terminal"):
 		var t := Node2D.new()
 		t.position = data.terminal
@@ -117,6 +126,75 @@ func _border_pieces(sides: Dictionary) -> Array:
 			out.append(Rect2(w.position.x, w.position.y, w.size.x, g.position.y - w.position.y))
 			out.append(Rect2(w.position.x, g.end.y, w.size.x, w.end.y - g.end.y))
 	return out
+
+# --- baked art and lights ------------------------------------------------------
+
+static func _canvas_tex(dir: String, e: Dictionary) -> CanvasTexture:
+	var ct := CanvasTexture.new()
+	ct.diffuse_texture = load(dir + e.file)
+	ct.normal_texture = load(dir + e.normal)
+	return ct
+
+func _sprite(dir: String, e: Dictionary, scale_f: float, sort_y: float) -> Sprite2D:
+	var sp := Sprite2D.new()
+	sp.texture = _canvas_tex(dir, e)
+	sp.centered = false
+	sp.scale = Vector2.ONE / scale_f
+	sp.position = Vector2(0, sort_y)
+	# offset is in texture pixels, relative to the node's position
+	sp.offset = Vector2(e.offset[0], e.offset[1]) - Vector2(0, sort_y) * scale_f
+	add_child(sp)
+	return sp
+
+func _build_art() -> void:
+	var dir := "res://art/rooms/%s/" % id
+	if id == "" or not FileAccess.file_exists(dir + "room_meta.json"):
+		return
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "room_meta.json"))
+	var k: float = meta.render_scale
+	art = true
+	y_sort_enabled = true
+	var bg := _sprite(dir, {"file": meta.bg.file, "normal": meta.bg.normal, "offset": [0, 0]}, k, 0.0)
+	bg.z_index = -10
+	for e in meta.props:
+		_sprite(dir, e, k, e.sort_y)
+	for e in meta.shutters:
+		var sp := _sprite(dir, e, k, 0.0)
+		sp.z_index = -9
+		_shutter_sprites[e.side] = sp
+
+func _build_lights() -> void:
+	var tex := GradientTexture2D.new()
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 256
+	tex.height = 256
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	g.add_point(0.45, Color(1, 1, 1, 0.45))
+	tex.gradient = g
+	for l in data.get("lights", []):
+		var pl := PointLight2D.new()
+		pl.texture = tex
+		pl.position = l.pos
+		pl.color = l.color
+		pl.energy = l.get("energy", 1.0)
+		pl.texture_scale = float(l.get("radius", 400)) / 128.0
+		pl.height = l.get("height", 160.0)
+		add_child(pl)
+		_lights.append(pl)
+		if l.get("when", "") == "locked":
+			pl.set_meta("base", pl.energy)
+			pl.visible = false
+			_alarm.append(pl)
+
+func _process(delta: float) -> void:
+	_t += delta
+	for pl in _alarm:
+		pl.visible = locked
+		pl.energy = float(pl.get_meta("base")) * (0.55 + 0.45 * sin(_t * 6.0))
 
 func _body(r: Rect2, layer: int) -> StaticBody2D:
 	var b := StaticBody2D.new()
@@ -156,6 +234,8 @@ func _apply_shutters() -> void:
 	for side in _shutters:
 		var shut := locked or is_sealed(side)
 		_shutters[side].collision_layer = 1 if shut else 0
+		if _shutter_sprites.has(side):
+			_shutter_sprites[side].visible = shut
 	queue_redraw()
 
 func door_shut(side: String) -> bool:
@@ -165,6 +245,9 @@ func _enter_tree() -> void:
 	call_deferred("_apply_shutters")
 
 func _draw() -> void:
+	if art:
+		_draw_terminal()
+		return
 	draw_rect(Rect2(Vector2.ZERO, SIZE), Color("1c1e26"))
 	for x in range(0, int(SIZE.x), 120):
 		draw_line(Vector2(x, 0), Vector2(x, SIZE.y), Color("252833"), 2.0)
@@ -208,6 +291,9 @@ func _draw() -> void:
 		else:
 			draw_rect(g, Color("14151b"))
 			draw_rect(g, Color("3fd8e0", 0.35), false, 3.0)
+	_draw_terminal()
+
+func _draw_terminal() -> void:
 	if data.has("terminal"):
 		var p: Vector2 = data.terminal
 		draw_rect(Rect2(p + Vector2(-34, -70), Vector2(68, 70)), Color("4b4f5c"))

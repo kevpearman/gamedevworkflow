@@ -24,6 +24,12 @@ static func rooms() -> Dictionary:
 			"pits": [
 				Rect2(880, 230, 220, 470),      # collapsed floor: dash across
 			],
+			"lights": [
+				{"pos": Vector2(420, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.9, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 120},
+				{"pos": Vector2(1480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.9, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 120},
+				{"pos": Vector2(1800, 625), "color": Color("3fc6d6"), "radius": 420, "energy": 1.2},   # bay sign by the door
+				{"pos": Vector2(990, 700), "color": Color("3fc6d6"), "radius": 300, "energy": 0.6},    # glow from the shaft
+			],
 		},
 		"storage": {
 			"title": "Storage bay",
@@ -43,5 +49,12 @@ static func rooms() -> Dictionary:
 				Rect2(760, 560, 400, 40),       # low counter mid-room: vault or go round
 			],
 			"terminal": Vector2(1700, 420),    # hack point: unlocks the doors
+			"lights": [
+				{"pos": Vector2(480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.9, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 120},
+				{"pos": Vector2(1440, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.9, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 120},
+				{"pos": Vector2(1700, 380), "color": Color("3fc6d6"), "radius": 380, "energy": 1.3},   # terminal screen
+				{"pos": Vector2(960, 260), "color": Color("e0384a"), "radius": 420, "energy": 1.0},    # sealed exit
+				{"pos": Vector2(120, 625), "color": Color("e0384a"), "radius": 520, "energy": 1.6, "when": "locked", "pulse": true},
+			],
 		},
 	}

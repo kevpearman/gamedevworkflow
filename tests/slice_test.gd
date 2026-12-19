@@ -165,6 +165,9 @@ func _ready() -> void:
 		check(all, "idle and walk exist for all 8 facings")
 		check(sf.get_frame_count(&"walk_0") == 12 and sf.get_frame_count(&"idle_0") == 6, "12 walk frames, 6 idle frames")
 		var tex: Texture2D = sf.get_frame_texture(&"walk_6", 0)
+		check(tex is CanvasTexture and (tex as CanvasTexture).normal_texture != null, "courier frames carry a normal map for 2D lights")
+		if tex is CanvasTexture:
+			tex = (tex as CanvasTexture).diffuse_texture
 		var img := (tex as AtlasTexture).atlas.get_image().get_region(Rect2i((tex as AtlasTexture).region))
 		check(img.get_used_rect().size.y * p.sprite_scale > 170 and img.get_used_rect().size.y * p.sprite_scale < 215,
 			"courier draws ~190 px tall at 1080p (%.0f)" % (img.get_used_rect().size.y * p.sprite_scale))
@@ -188,6 +191,9 @@ func _ready() -> void:
 	var storage: SliceRoom = main.rooms["storage"]
 	check(main.room == dock and not dock.locked, "starts in the loading dock, doors open")
 	check(storage.origin() == Vector2(1920, 0), "storage bay sits east of the dock in the world")
+	check(dock.art and storage.art, "both rooms use their baked art")
+	check(storage._shutter_sprites.has("north") and storage._shutter_sprites["north"].visible, "sealed exit shows its shutter sprite")
+	check(storage._lights.size() >= 4 and dock._lights.size() >= 2, "rooms have their lamps and screen lights")
 	check(storage.door_shut("north") and storage.is_sealed("north"), "storage exit is sealed (needs a keycard later)")
 	await reset(Vector2(1700, SliceRoom.FLOOR_MID_Y))
 	Input.action_press(&"move_right")
