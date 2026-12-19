@@ -50,7 +50,7 @@ Non-combat staff go about their jobs and react when they see the runner.
 
 ## Rooms
 
-### 1. Loading Bay — PROPOSED
+### 1. Loading Bay — DECIDED (Kev, 19 Dec)
 
 - **Corp purpose:** lorries reverse up to the dock, the shift unloads
   pallets, a clerk checks them against the manifest, forklifts move them on
@@ -71,4 +71,34 @@ Non-combat staff go about their jobs and react when they see the runner.
   charger, shrink-wrapped pallet of boxes. Reuses crates, drums, pallets,
   forklift, lamps, pillars, railing.
 
-### 2. Goods-In Scanning — next
+### 2. Goods-In Scanning (security hub) — PROPOSED
+
+- **Corp purpose:** customs-style checkpoint. Every pallet from the dock is
+  X-rayed before it goes further into the tower; flagged goods are diverted
+  to the Quarantine Cage. Staff also badge in here.
+- **Layout:** two lanes with a guard booth between them.
+  - *Freight lane (north):* roller conveyor from the dock door (west) runs
+    through a boxy X-ray tunnel mid-room and out east to Sorting. A diverter
+    branch turns north to a mesh door: the Quarantine Cage.
+  - *Staff lane (south):* turnstile, walk-through scanner arch and badge
+    reader on the wall beside it.
+  - *Guard booth (centre):* raised, armoured glass on both sides, desk facing
+    the X-ray screens, chair, CRT bank on the back wall showing camera feeds.
+    Keypad door at the back. Cameras in the corners.
+- **Security hub:** the CRT bank. Hack it from the booth (or from the cable
+  junction outside, slower) to kill the floor's cameras and reveal the map;
+  shoot it to do the same, loudly.
+- **Ways through:** fight the booth guards (they fire through slots); hack
+  from outside; crawl through the X-ray tunnel along the conveyor (sets off
+  the scanner unless it's hacked first).
+- **Staff:** scanner operator in the booth, guard at the turnstile, worker
+  pushing a pallet jack through.
+- **Story:** the X-ray screen is frozen on a crate holding something odd
+  (a body shape? a gun?), and a magazine is left open on the desk.
+- **Tripo (new):** X-ray scan tunnel, straight roller conveyor (reused in
+  Sorting), walk-through scanner arch, turnstile, wall CRT monitor bank,
+  badge reader, ceiling security camera, wall alarm panel (reused on every
+  floor for the staff alarm). Booth walls built from shell kit glass panels.
+  Reuses desk, chair, junction box, pallet jack.
+
+### 3. Sorting Hall — next
