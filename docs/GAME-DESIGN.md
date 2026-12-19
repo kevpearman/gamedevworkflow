@@ -170,6 +170,7 @@ final boss waits at the top. That's sized for a first game.
 - **Hotline Miami:** noise drawing enemies, in some form (gunshots,
   alarms, loud body quirks).
 - **Binding of Isaac:** camera and room structure.
+- **Arkham Asylum:** predator rooms and height layers in top-down (Kev liked this, 19 Dec).
 - **Deus Ex:** rooms with more than one solution (shoot, hack, sneak, or
   find another way such as a vent or a side door). Adopted.
 - **Returnal:** corrupted pickups. Strong cyberware or programs that carry a
@@ -187,7 +188,7 @@ final boss waits at the top. That's sized for a first game.
 
 ## 9. Next design work (proposed 19 Dec)
 
-1. **Room catalogue.** Floors are built from hand-made rooms, like Isaac,
+1. **Room catalogue** (drafted in `ROOMS.md`). Floors are built from hand-made rooms, like Isaac,
    plus fixed set pieces (intro loading dock, zone boss floors, penthouse).
    Draft room types: combat, security hub (cameras off for the floor),
    server room (big hack), black-market terminal (shop), relay room, vault
