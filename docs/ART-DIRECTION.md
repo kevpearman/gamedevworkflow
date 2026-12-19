@@ -88,13 +88,12 @@ elves and orks are **out for now** and may come back later (Kev).
 
 ## Sprites (characters and props)
 
-- Side view, about 64 px tall, snapped to the palette.
-- **Style is undecided between smooth and hard-pixel.** Kev leans
-  smooth (a cleaner, painted or cel-shaded look rendered at full
-  resolution) but wants **a small test of both** first: the same
-  throwaway character, baked both ways, side by side in the atrium. This
-  fits naturally into the art bake-off (HANDOVER section 8), because the
-  3D bake can output either style from one source.
+- Side view, snapped to the palette.
+- **Style: smooth 2.5D, not pixel art (Kev, 19 Dec; project-notes D13).**
+  3D models, generated or bought, baked to sprites with the lighting rig
+  baked in and normal maps so the room's 2D lights still affect them.
+  Proposed size: 46 px tall in the 640x360 layout, baked at 4x (about
+  184 px) and drawn at full window resolution.
 - **Silhouette first.** Each character type must read in solid black:
   coat shape, hood, gun, posture. Test it in the bake by rendering a
   flat-black pass.
@@ -125,10 +124,11 @@ everything, generic neon kanji, mirror-shiny floors in every room.
 
 1. Magic, elves and orks: later, not now.
 2. The building is a retro-fitted old civic building, for now.
-3. Sprite style: leaning smooth; test both styles before deciding.
+3. Sprite style: smooth 2.5D from baked 3D models, baked lighting plus
+   normal maps (19 Dec, after the style test).
 4. Indoors against outdoors: wait for the story.
 
 ## Still open
 
-- The smooth against hard-pixel test (with the bake-off).
+- Resolution: 1080p target with 4x art proposed, awaiting Kev.
 - Story, which will settle the setting and the outdoors question.

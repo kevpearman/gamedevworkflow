@@ -4,10 +4,9 @@
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) decide first-game scope (see section 7);
-> (2) art bake-off — PixelLab-style direct 2D
-> generation vs. the 3D→sprite bake, which decides how much of R10 to build;
-> (3) R10 / R2 as before.
+> **Next up, in order:** (1) bake the Meshy courier through the R10 harness
+> (`bake/sprite/`) under D13's 2.5D direction, once Kev has the GLB;
+> (2) decide first-game scope (see section 7); (3) R2.
 
 Working notes. Four prototypes built so far, all Godot 4.7.2, all verified
 headlessly. This document records what was decided and why, what has actually
@@ -274,6 +273,24 @@ LoRA training (~15–50 reference images, ~20 minutes on hosted platforms) is th
 mature answer for **2D** consistency and is the right tool for concept art, key
 frames and art-direction artefacts — the director's own outputs. It is not the
 mechanism for in-game asset consistency under D10.
+
+### D13 — 2.5D look: smooth sprites baked from 3D, lit live through normal maps *(Kev, 19 Dec 2026)*
+Settles the smooth-against-hard-pixel style test: **smooth, not pixel art.**
+Characters (and later props) come from 3D models, generated (Meshy) or bought
+from a store, and are baked to sprites by the R10 harness. The lighting rig
+(amber key, cyan rim, D11) is baked into the sprite; the bake's normal maps let
+Godot's 2D lights (lamps, alarms, screens) light it live on top. Middle ground
+between fully baked (fixed, easy to control) and live 3D (flexible, costly).
+
+- The game stays 2D (D1 holds): rooms, collision and the room graph are unchanged.
+  Real-time 3D characters with a side-on camera stay possible later, since the
+  models are the same either way.
+- **Resolution (proposed, awaiting Kev):** logical layout stays 640x360, so room
+  coordinates don't change; switch `stretch/mode` to `canvas_items` so sprites draw
+  at full window resolution; target 1920x1080; bake art at 4x logical (characters
+  ~184 px tall) so it stays sharp up to 2560x1440.
+- Risk to watch: store-bought and generated models looking like different games.
+  The palette snap and the shared lighting rig are the counter.
 
 ---
 
