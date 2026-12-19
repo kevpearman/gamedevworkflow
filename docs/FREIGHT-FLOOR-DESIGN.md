@@ -28,10 +28,12 @@ floor.
 Authoring: ~3 layouts per filler and 2 per spine room keeps runs fresh,
 so roughly 20-25 room layouts for the floor over time.
 
-**Clash to settle:** `GAME-DESIGN.md` says 4 zones x ~3 floors and a 20-40
-minute run. At ~10 minutes a floor, a full climb would be about 2 hours.
-Options: 2 floors per zone, smaller floors, or a longer full climb with
-elevator shortcuts making a typical session 30-45 minutes.
+**DECIDED (Kev, 19 Dec):** Freight Receiving is a **single floor**: it's too
+specialised to repeat higher up. Other biomes can repeat across several
+floors, with more optional rooms and objectives to keep them fresh.
+Floor length and floor count are **revisited after playtest timings**, once
+more gameplay is in (`GAME-DESIGN.md`'s 4 zones x ~3 floors and 20-40 minute
+run are not settled).
 
 ### Entry variants (one per run) — AGREED IDEAS
 
