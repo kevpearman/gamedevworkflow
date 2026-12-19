@@ -6,8 +6,9 @@ extends CharacterBody2D
 ## when it can't, and fires telegraphed shots: a red laser for AIM_TIME, then a
 ## slow bullet you can sidestep or dash through.
 ##
-## Visual: placeholder until Kev's Tripo guard is baked. It's the courier
-## sheet tinted hostile red, with its own frame clock.
+## Visual: Kev's Tripo guard baked at 8 facings (bake/sprite/guard_topdown.json)
+## with Mixamo rifle clips: aim idle, walk, fire, strafe left/right, hit, death.
+## Falls back to the courier sheet tinted red if the bake is missing.
 
 signal died(enemy: SliceEnemy)
 
@@ -87,13 +88,33 @@ func _ready() -> void:
 	modulate.a = 0.0
 	create_tween().tween_property(self, ^"modulate:a", 1.0, WAKE_TIME * 0.6)
 
+## Clip -> [native frames per second, floor speed in px/s it was authored
+## at]. Moving clips speed up with the guard so the feet don't slide.
+## Speeds come from the Mixamo root motion (1 m ~ 105 px at 1080p).
+const CLIP_RATE := {
+	"idle": [2.0, 0.0], "walk": [5.85, 101.0], "fire": [11.0, 0.0],
+	"strafe_r": [12.0, 333.0], "strafe_l": [15.0, 284.0],
+	"hit": [5.0, 0.0], "death": [6.0, 0.0],
+}
+const ONE_SHOT := ["fire", "hit", "death"]
+
+var _clip := "idle"
+var _clip_hold := 0.0        # seconds a one-shot clip keeps the body
+
 func _build_sprite() -> void:
-	var dir := "res://art/characters/courier_topdown/"
+	var dir := "res://art/characters/guard_topdown/"
+	var sheet := "sheet_smooth_grade50.png"
+	var tinted := false
 	if not FileAccess.file_exists(dir + "sheet_meta.json"):
-		return
+		dir = "res://art/characters/courier_topdown/"       # old placeholder
+		tinted = true
+		if not FileAccess.file_exists(dir + "sheet_meta.json"):
+			return
+	if not tinted:
+		tint = Color.WHITE
 	_meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))
 	var ct := CanvasTexture.new()
-	ct.diffuse_texture = load(dir + "sheet_smooth_grade50.png")
+	ct.diffuse_texture = load(dir + sheet)
 	if _meta["files"].has("smooth_normal"):
 		ct.normal_texture = load(dir + _meta["files"]["smooth_normal"])
 	body = Sprite2D.new()
@@ -110,6 +131,17 @@ func _build_sprite() -> void:
 		_clip_first[String(a["id"])] = int(a["first"])
 		_clip_count[String(a["id"])] = int(a["count"])
 
+func has_clip(id: String) -> bool:
+	return _clip_count.has(id)
+
+## Starts a clip that plays once and holds the body for `hold` seconds.
+func _play_once(id: String, hold: float) -> void:
+	if not has_clip(id):
+		return
+	_clip = id
+	_anim_t = 0.0
+	_clip_hold = hold
+
 func alive() -> bool:
 	return state != State.DEAD
 
@@ -124,6 +156,8 @@ func hit(dmg: int, dir: Vector2) -> void:
 	_knock = dir * 260.0
 	if hp <= 0:
 		_die()
+	elif state != State.AIM:
+		_play_once("hit", 0.3)
 	elif state == State.WAKE:
 		state = State.MOVE
 
@@ -134,14 +168,19 @@ func _die() -> void:
 	collision_mask = 0
 	velocity = Vector2.ZERO
 	died.emit(self)
+	_play_once("death", 99.0)
 	var tw := create_tween()
+	tw.tween_interval(1.6 if has_clip("death") else 0.0)   # let the fall play
 	tw.tween_property(self, ^"modulate", Color(0.3, 0.3, 0.3, 0.0), 0.6)
 	tw.tween_callback(queue_free)
 
 func _physics_process(delta: float) -> void:
 	_t += delta
 	_flash = maxf(0.0, _flash - delta)
-	if state == State.DEAD or target == null or not is_instance_valid(target):
+	if state == State.DEAD:
+		_animate(delta)
+		return
+	if target == null or not is_instance_valid(target):
 		return
 	var to := target.global_position - global_position
 	var dist := to.length()
@@ -167,6 +206,7 @@ func _physics_process(delta: float) -> void:
 			_laser_end = _ray_end(global_position, global_position + aim_dir * 1600.0)
 			if _t >= AIM_TIME:
 				SliceBullet.fire(self, global_position + aim_dir * 40.0, aim_dir, shot_speed, "enemy")
+				_play_once("fire", 0.3)
 				shots += 1
 				_shot_in = _rng.randf_range(shot_gap.x, shot_gap.y)
 				state = State.MOVE
@@ -213,12 +253,35 @@ func facing8() -> int:
 func _animate(delta: float) -> void:
 	if body == null:
 		return
-	var moving := velocity.length() > 20.0
-	var clip := "walk" if moving else "idle"
-	_anim_t += delta * (5.15 * maxf(velocity.length() / 330.0, 0.6) if moving else 3.0)
-	var n: int = _clip_count.get(clip, 1)
-	body.frame = facing8() * body.hframes + int(_clip_first.get(clip, 0)) + int(_anim_t) % n
-	body.self_modulate = Color(4, 4, 4) if _flash > 0.0 else tint
+	_clip_hold -= delta
+	var v := velocity.length()
+	if _clip_hold <= 0.0:
+		if v < 20.0:
+			_clip = "idle"
+		else:
+			# Sideways to the facing: strafe clips (screen y is down, so a
+			# positive cross product is the guard's right). Otherwise walk,
+			# reversed when backing off.
+			var side := face.cross(velocity / v)
+			if absf(side) > 0.6 and has_clip("strafe_r"):
+				_clip = "strafe_r" if side > 0.0 else "strafe_l"
+			else:
+				_clip = "walk"
+	var rate: Array = CLIP_RATE.get(_clip, [5.0, 0.0])
+	var k := 1.0
+	if float(rate[1]) > 0.0:
+		k = maxf(v / float(rate[1]), 0.5)
+		if _clip == "walk" and face.dot(velocity) < 0.0:
+			k = -k
+	_anim_t += delta * float(rate[0]) * k
+	var n: int = _clip_count.get(_clip, _clip_count.get("idle", 1))
+	var i: int
+	if _clip in ONE_SHOT:
+		i = clampi(int(_anim_t), 0, n - 1)        # play once, hold the last frame
+	else:
+		i = posmod(int(floor(_anim_t)), n)
+	body.frame = facing8() * body.hframes + int(_clip_first.get(_clip, _clip_first.get("idle", 0))) + i
+	body.self_modulate = Color(4, 4, 4) if _flash > 0.0 and state != State.DEAD else tint
 
 func _draw() -> void:
 	if state == State.DEAD:

@@ -92,6 +92,14 @@ func _combat(hz: float) -> void:
 	await reset(Vector2(300, 560))
 	var g := await _enemy_at(Vector2(700, 560))
 	check(g.hp == g.max_hp and g.alive(), "a guard spawns with %d HP" % g.max_hp)
+	check(g.body != null and g.has_clip("strafe_l") and g.has_clip("death") and g.body.texture.diffuse_texture.resource_path.contains("guard_topdown"),
+		"the guard draws the baked Tripo guard sheet with rifle clips")
+	g.face = Vector2.RIGHT
+	g.velocity = Vector2(0, 200)
+	g._clip_hold = 0.0
+	g._animate(0.016)
+	check(g._clip == "strafe_r", "moving sideways to its aim plays a strafe clip (%s)" % g._clip)
+	g.velocity = Vector2.ZERO
 	await frames(int(hz * p.fire_gap) + 1)
 	p.fire()
 	await frames(int(hz * 0.4))
@@ -105,8 +113,9 @@ func _combat(hz: float) -> void:
 		if p.fire() != null:
 			fired += 1
 	check(not g.alive(), "the guard dies after %d more hits" % fired)
-	await frames(int(hz * 0.8))
-	check(not is_instance_valid(g), "the dead guard fades out and is removed")
+	check(g._clip == "death", "a dead guard plays its fall")
+	await frames(int(hz * 2.6))
+	check(not is_instance_valid(g), "the dead guard falls, fades out and is removed")
 	p.aim_override = Vector2.RIGHT
 
 	await reset(Vector2(300, 560))

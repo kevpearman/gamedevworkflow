@@ -58,6 +58,7 @@ func _run() -> void:
 	_load_model()
 	await _frames(3)
 	var m := _measure()
+	_attach_gun(m)
 	_place_camera(m, cell * ss)
 	await _frames(2)
 
@@ -155,7 +156,86 @@ func _load_model() -> void:
 	_root_bone = _skel.find_bone(cfg.get("root_bone", ""))
 	if _root_bone >= 0:
 		_root_rest = _skel.get_bone_rest(_root_bone).origin
+	_add_extra_clips()
 	print("sprite_bake: model %s, %d bones, clips %s" % [src, _skel.get_bone_count(), _ap.get_animation_list()])
+
+## "extra_clips": {"name": "res://clip.fbx"} adds the first animation of each
+## file to the model's player. Both sides must be imported with the same
+## humanoid BoneMap (art/characters/mixamo_bone_map.tres) so their tracks
+## read %GeneralSkeleton:<ProfileBone> and the rests are normalised: then a
+## Mixamo clip plays on a Tripo rig with no further retargeting.
+func _add_extra_clips() -> void:
+	var extra: Dictionary = cfg.get("extra_clips", {})
+	if extra.is_empty():
+		return
+	var lib := _ap.get_animation_library(&"")
+	for name in extra:
+		var src := (load(extra[name]) as PackedScene).instantiate()
+		var ap: AnimationPlayer = src.find_children("*", "AnimationPlayer", true, false)[0]
+		var anim: Animation = ap.get_animation(ap.get_animation_list()[0]).duplicate(true)
+		anim.loop_mode = Animation.LOOP_LINEAR
+		lib.add_animation(StringName(name), anim)
+		src.free()
+
+## "attach": a held weapon. Placed every frame from the hands: grip at the
+## right hand, barrel along right hand -> left hand (a two-handed hold), so it
+## follows any retargeted clip without per-bone offsets.
+var _gun: Node3D
+var _hand_r := -1
+var _hand_l := -1
+
+func _attach_gun(m: Dictionary) -> void:
+	var at: Dictionary = cfg.get("attach", {})
+	if at.is_empty() or _skel == null:
+		return
+	_hand_r = _skel.find_bone(at.get("bone_r", "RightHand"))
+	_hand_l = _skel.find_bone(at.get("bone_l", "LeftHand"))
+	var k := float(m["height"]) / 1.8          # metres -> model units
+	if at.get("model", "placeholder_smg") == "placeholder_smg":
+		_gun = _placeholder_smg()
+	else:
+		_gun = (load(at["model"]) as PackedScene).instantiate()
+	_gun.scale = Vector3.ONE * k * float(at.get("scale", 1.0))
+	_vp.add_child(_gun)
+
+static func _placeholder_smg() -> Node3D:
+	var root := Node3D.new()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("2b2d33")
+	mat.roughness = 0.6
+	mat.metallic = 0.4
+	var light := StandardMaterial3D.new()
+	light.albedo_color = Color("3fc6d6")
+	light.emission_enabled = true
+	light.emission = Color("3fc6d6")
+	# -Z is the barrel (look_at convention); grip at the origin.
+	for b in [[Vector3(0.07, 0.11, 0.36), Vector3(0, 0.03, -0.12), mat],    # receiver
+			[Vector3(0.035, 0.035, 0.18), Vector3(0, 0.05, -0.38), mat],   # barrel
+			[Vector3(0.05, 0.16, 0.06), Vector3(0, -0.07, -0.16), mat],    # magazine
+			[Vector3(0.05, 0.12, 0.05), Vector3(0, -0.05, 0.0), mat],      # grip
+			[Vector3(0.05, 0.07, 0.16), Vector3(0, 0.02, 0.13), mat],      # stock
+			[Vector3(0.072, 0.015, 0.06), Vector3(0, 0.09, -0.2), light]]: # indicator
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = b[0]
+		bm.material = b[2]
+		mi.mesh = bm
+		mi.position = b[1]
+		root.add_child(mi)
+	return root
+
+func _place_gun() -> void:
+	if _gun == null or _hand_r < 0 or _hand_l < 0:
+		return
+	var g := _skel.global_transform
+	var r := g * _skel.get_bone_global_pose(_hand_r).origin
+	var l := g * _skel.get_bone_global_pose(_hand_l).origin
+	var dir := (l - r)
+	if dir.length() < 0.001:
+		return
+	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
+	_gun.global_position = r
+	_gun.look_at(r + dir, up)
 
 ## Rest-pose bounds of every mesh, in world space.
 func _measure() -> Dictionary:
@@ -230,6 +310,7 @@ func _pose(clip: String, t: float) -> void:
 		# Walk in place: strip root motion so the pivot never drifts.
 		var p := _skel.get_bone_pose_position(_root_bone)
 		_skel.set_bone_pose_position(_root_bone, Vector3(_root_rest.x, p.y, _root_rest.z))
+	_place_gun()
 
 func _grab() -> Image:
 	await _frames(2)
