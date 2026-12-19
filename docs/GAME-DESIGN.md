@@ -93,6 +93,11 @@ final boss waits at the top. That's sized for a first game.
 - **Pick 1 of 3 bodies** before each run. Each body is randomly rolled with
   **quirks**, good and bad (cheap street bodies with glitches): overclocked
   reflexes, colour-blind optics, faulty gyros, a loud servo that makes noise.
+  - **Every body has at least one pro and one con**, so no body is strictly
+    best and the choice always matters.
+  - **Junk bonus:** the worse a body's overall roll, the bigger its paydata
+    multiplier (Rogue Legacy 2 gives gold for negative traits). Playing a
+    wreck is a deliberate high-risk, high-reward choice.
 - Unspent scrip is lost when you jack in (the fence takes a cut), so you
   spend before each run.
 - Possible extra: pay to lock last run's floor layout (Rogue Legacy's architect).
