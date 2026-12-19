@@ -46,10 +46,22 @@ final boss waits at the top. That's sized for a first game.
 
 - **Shooting is the main verb** (ranged first, per D8). Aim, shoot, dodge or
   dash, use cover.
+- **Camera (agreed 19 Dec): top-down, Binding of Isaac style.** You move
+  room to room. A room's doors lock until it's cleared or hacked open.
 - **Hacking is the second verb.** It uses a **bandwidth** meter that refills
   over time. You hack cameras, doors, turrets, drones and terminals, but
   hacking is loud, so it raises the trace. This is where the deckbuilder idea
   can live later as hacking programs you pick like cards.
+- **What hacking does (draft):**
+  - Doors: open a locked door or secret room, or seal one to trap enemies.
+  - Cameras: blind them so they don't raise the trace.
+  - Turrets and drones: take one over so it fights for you.
+  - Cyber enemies: stun, overheat or jam their smart weapons.
+  - Room systems: kill the lights, electrify the floor, trigger sprinklers.
+  - Terminals: reveal the floor map, find paydata, make vending machines pay out.
+  - Programs work like Isaac's active item: one equipped, recharged by
+    clearing rooms. Quick hacks use bandwidth and take a second or two while
+    you stand exposed.
 - **Loot:** weapons, cyberware mods, programs, keycards, scrip (spent during
   the run) and paydata (kept between runs).
 - **Relays:** you carry a few relay charges and plant them at relay points.
@@ -133,8 +145,6 @@ final boss waits at the top. That's sized for a first game.
 
 ## 7. Open questions
 
-- Camera: low top-down or side view? (The courier test was low top-down with
-  8 directions.)
 - Run length target: 20-40 minutes for a full climb?
 - Is melee in at launch, or ranged only (D8)?
 - Final boss and the motive.
