@@ -58,6 +58,10 @@ func _run() -> void:
 
 	var shots := []   # [{id, i}] in sheet order
 	var colour := []
+	if cfg["animations"].is_empty():
+		# A static prop: one frame, no rig needed.
+		colour.append(await _grab())
+		shots.append({"id": "still", "clip": "", "t": 0.0})
 	for anim in cfg["animations"]:
 		var clip: String = anim["clip"]
 		assert(_ap.has_animation(clip), "model has no clip '%s'; has %s" % [clip, _ap.get_animation_list()])
@@ -130,11 +134,17 @@ func _load_model() -> void:
 		_model = ps.instantiate()
 	_vp.add_child(_model)
 	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"]))
-	_skel = _model.find_children("*", "Skeleton3D", true, false)[0]
-	_ap = _model.find_children("*", "AnimationPlayer", true, false)[0]
+	var sk := _model.find_children("*", "Skeleton3D", true, false)
+	var aps := _model.find_children("*", "AnimationPlayer", true, false)
+	if sk.is_empty() or aps.is_empty():
+		assert(cfg["animations"].is_empty(), "model has no rig/clips but the config lists animations")
+		print("sprite_bake: model %s, static prop" % src)
+		return
+	_skel = sk[0]
+	_ap = aps[0]
 	# Manual: the player never advances on its own, so a seek is a frame.
 	_ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	_root_bone = _skel.find_bone(cfg["root_bone"])
+	_root_bone = _skel.find_bone(cfg.get("root_bone", ""))
 	if _root_bone >= 0:
 		_root_rest = _skel.get_bone_rest(_root_bone).origin
 	print("sprite_bake: model %s, %d bones, clips %s" % [src, _skel.get_bone_count(), _ap.get_animation_list()])
@@ -150,32 +160,48 @@ func _measure() -> Dictionary:
 	assert(not first, "model has no meshes")
 	print("sprite_bake: rest bounds ", box)
 	return {"ground": box.position.y, "height": box.size.y,
-		"pivot": _model.global_position}
+		"pivot": _model.global_position, "box": box}
 
 func _place_camera(m: Dictionary, px: int) -> void:
-	var cell: int = cfg["cell"]
 	var ss: int = cfg["supersample"]
-	var ppm_hi: float = float(cfg["figure_px"]) * ss / float(m["height"])
+	var elev := deg_to_rad(float(cfg["camera_elevation_deg"]))
+	_cam.rotation = Vector3(-elev, 0, 0)
+	# Measure the bounds along the camera's up axis, so a tilted camera (which
+	# sees the top of a prop too) still maps the drawn height to figure_px.
+	var box: AABB = m["box"]
+	var up := _cam.basis.y
+	var lo := INF
+	var hi := -INF
+	var low_corner := Vector3.ZERO
+	for i in 8:
+		var c := box.get_endpoint(i)
+		var v := c.dot(up)
+		if v < lo:
+			lo = v
+			low_corner = c
+		hi = maxf(hi, v)
+	var h_screen := hi - lo
+	var ppm_hi: float = float(cfg["figure_px"]) * ss / h_screen
 	_cam.size = px / ppm_hi
 	var h: float = m["height"]
 	_cam.near = h * 0.05
 	_cam.far = h * 20.0
-	var elev := deg_to_rad(float(cfg["camera_elevation_deg"]))
-	_cam.rotation = Vector3(-elev, 0, 0)
 	var pivot: Vector3 = m["pivot"]
 	var foot := Vector3(pivot.x, m["ground"], pivot.z)
 	_cam.position = foot + _cam.basis.z * h * 6.0
-	# Shift along the camera's up axis so the ground lands on ground_row's lower
-	# edge. Orthographic, so screen offset is linear in the shift.
+	# Shift along the camera's up axis so the lowest drawn point lands on
+	# ground_row's lower edge. Orthographic, so screen offset is linear.
 	_cam.force_update_transform()
-	var sy := _cam.unproject_position(foot).y
+	var sy := _cam.unproject_position(low_corner).y
 	var target := float(int(cfg["ground_row"]) + 1) * ss
 	_cam.position += _cam.basis.y * ((target - sy) / ppm_hi)
 	_cam.force_update_transform()
-	print("sprite_bake: %.1f px/m at sprite scale, ground at row %.2f (want %d)" % [
-		ppm_hi / ss, _cam.unproject_position(foot).y / ss, int(cfg["ground_row"]) + 1])
+	print("sprite_bake: %.1f px/m at sprite scale, lowest point at row %.2f (want %d)" % [
+		ppm_hi / ss, _cam.unproject_position(low_corner).y / ss, int(cfg["ground_row"]) + 1])
 
 func _pose(clip: String, t: float) -> void:
+	if _ap == null or clip == "":
+		return
 	_ap.play(clip)
 	_ap.seek(t, true)
 	if cfg["lock_root_xz"] and _root_bone >= 0:
@@ -244,6 +270,8 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 		print("sprite_bake: wrote %s %dx%d err=%d" % [fname, sheets[k].get_width(), sheets[k].get_height(), err])
 	var ranges := []
 	var at := 0
+	if cfg["animations"].is_empty():
+		ranges.append({"id": "still", "clip": "", "first": 0, "count": 1})
 	for anim in cfg["animations"]:
 		ranges.append({"id": anim["id"], "clip": anim["clip"], "first": at, "count": int(anim["frames"])})
 		at += int(anim["frames"])

@@ -44,6 +44,7 @@ func _ready() -> void:
 	var want := 0
 	for a in cfg["animations"]:
 		want += int(a["frames"])
+	want = maxi(want, 1)   # a static prop bakes one "still" frame
 	_check("frame count matches config", int(meta["frames"]) == want,
 		"meta %d, config %d" % [meta["frames"], want])
 	_check("meta model matches config", meta["model"] == cfg["model"])

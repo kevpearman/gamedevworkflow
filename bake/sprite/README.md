@@ -33,6 +33,8 @@ The bake takes about 5 seconds for 12 frames.
 | `build_comparison.py` | `comparison.png` and `walk_compare.gif` for review |
 | `courier_tripo.json` | The Tripo courier (19 Dec) at D13's 1440p scale: 288 px smooth cells, 252 px figure, idle (first 2 s of the clip) and walk |
 | `build_courier_compare.py` | Review images for the Tripo courier against PixelLab |
+| `prop_terminal.json` | A static prop: `"animations": []` bakes one "still" frame, no rig needed. 12 degree camera tilt so the top shows |
+| `build_sprite_frames.py` | Writes a SpriteFrames `.tres` from a bake, for `AnimatedSprite2D` (the player uses it) |
 
 Output goes to `art/characters/placeholder/`: `sheet_pixel.png` (48 px cells),
 `sheet_smooth.png` (192 px cells), a matching `_normal` sheet for each, and
@@ -49,6 +51,13 @@ frames first, then walk. Never hand-edit these; re-bake.
   for a "low top-down" look; the ground is re-registered after the tilt.
 - **Lights:** amber key from the front, cyan rim from behind, dark ambient,
   per the art brief.
+- **Tilted camera:** height and ground are measured along the camera's up axis
+  (all 8 corners of the bounds), so a tilted prop still fits `figure_px` and
+  sits on `ground_row`.
+- **Scale between assets:** keep px per metre equal. The courier is 63 px for
+  1.8 m (35 px/m in pixel-cell units); set a prop's `figure_px` from its real
+  height, and draw every baked sprite at the same in-game scale (0.1825 for
+  the smooth sheet).
 - **Walk in place:** `lock_root_xz` pins the root bone's horizontal position
   after each pose, which strips root motion from any clip.
 - **Hard pixel:** render at 8x, then each 8x8 block becomes one pixel if at
