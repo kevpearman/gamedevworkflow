@@ -11,20 +11,23 @@ extends Node2D
 
 const SIZE := Vector2(1920, 1080)
 const WALL := 60.0
+## The back (north) wall is drawn as a tall face, 3/4-view style, so the
+## player's head never goes above the screen: feet stop ~WALL_TOP down.
+const WALL_TOP := 230.0
 
 ## Layout of the movement test room. Rects are x, y, w, h in room pixels.
 const TEST_ROOM := {
 	"title": "Movement test",
 	"spawn": Vector2(300, 560),
 	"walls": [
-		Rect2(1400, 260, 140, 140),     # crates: future cover
+		Rect2(1400, 360, 140, 140),     # crates: future cover
 		Rect2(1560, 640, 140, 180),
 	],
 	"low": [
 		Rect2(970, 700, 40, 320),       # railing closing the lower walkway: vault it
 	],
 	"pits": [
-		Rect2(880, 60, 220, 640),       # collapsed floor: dash across
+		Rect2(880, 230, 220, 470),      # collapsed floor: dash across
 	],
 }
 
@@ -35,7 +38,7 @@ func _init(d: Dictionary = TEST_ROOM) -> void:
 
 func _ready() -> void:
 	var border := [
-		Rect2(0, 0, SIZE.x, WALL), Rect2(0, SIZE.y - WALL, SIZE.x, WALL),
+		Rect2(0, 0, SIZE.x, WALL_TOP), Rect2(0, SIZE.y - WALL, SIZE.x, WALL),
 		Rect2(0, 0, WALL, SIZE.y), Rect2(SIZE.x - WALL, 0, WALL, SIZE.y),
 	]
 	for r: Rect2 in border + data.walls:
@@ -75,7 +78,8 @@ func _draw() -> void:
 	for r: Rect2 in data.walls:
 		draw_rect(r, Color("4b4f5c"))
 		draw_rect(Rect2(r.position, Vector2(r.size.x, 18)), Color("6b7080"))
-	draw_rect(Rect2(0, 0, SIZE.x, WALL), Color("2e313c"))
+	draw_rect(Rect2(0, 0, SIZE.x, WALL_TOP), Color("2e313c"))
+	draw_rect(Rect2(0, WALL_TOP - 24, SIZE.x, 24), Color("3a3e4a"))   # skirting
 	draw_rect(Rect2(0, SIZE.y - WALL, SIZE.x, WALL), Color("2e313c"))
 	draw_rect(Rect2(0, 0, WALL, SIZE.y), Color("2e313c"))
 	draw_rect(Rect2(SIZE.x - WALL, 0, WALL, SIZE.y), Color("2e313c"))

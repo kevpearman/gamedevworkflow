@@ -14,12 +14,12 @@ func _ready() -> void:
 	for i in 5:
 		await get_tree().physics_frame
 	var p: SlicePlayer = main.player
-	p.global_position = Vector2(760, 420)
+	p.global_position = Vector2(760, 480)
 	p.aim_override = Vector2(1, 0.6)
 	for i in 4:
 		await get_tree().physics_frame
 	await shot("1_room")
-	p.global_position = Vector2(820, 420)
+	p.global_position = Vector2(820, 480)
 	p.start_dash(Vector2.RIGHT)
 	for i in 7:
 		await get_tree().physics_frame

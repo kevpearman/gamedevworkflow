@@ -73,9 +73,14 @@ func _ready() -> void:
 	await hold(&"move_left", int(hz))
 	check(p.global_position.x > SliceRoom.WALL, "outer wall stops the player (x=%.0f)" % p.global_position.x)
 
-	await reset(Vector2(1300, 330))
+	await reset(Vector2(1300, 430))
 	await hold(&"move_right", int(hz))
 	check(p.global_position.x < 1400.0, "crates block walking (x=%.0f)" % p.global_position.x)
+
+	await reset(Vector2(300, 560))
+	await hold(&"move_up", int(hz * 1.5))
+	var head_y := p.global_position.y - 190.0
+	check(head_y > 0.0, "back wall keeps his head on screen (head at y=%.0f)" % head_y)
 
 	print("-- railing (low barrier)")
 	await reset(Vector2(850, 860))
