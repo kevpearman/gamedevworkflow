@@ -205,6 +205,8 @@ func _draw() -> void:
 	var atmos: Dictionary = room.data.get("atmos", {})
 	_draw_wall_ao()
 	_draw_cracks()
+	for cb in atmos.get("cables", []):
+		_cable(cb[0], cb[1], cb[2] if cb.size() > 2 else 30.0)
 	# Grime and oil: soft dark blotches, seeded per room so they never move.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(room.id + "grime")
@@ -227,9 +229,21 @@ func _draw() -> void:
 						Color("f2b866", 0.28))
 					x += 48.0
 			"text":
+				# Worn stencil paint: letters at uneven strength, scuffed through
+				# with floor-coloured wear marks.
 				var font := ThemeDB.fallback_font
+				var fs := int(m.get("size", 150))
+				var col: Color = m.get("color", Color("a9a8b8"))
+				var wear := RandomNumberGenerator.new()
+				wear.seed = hash(m.text)
 				draw_set_transform(m.pos, 0.0, Vector2(1.0, 0.57))
-				draw_string(font, Vector2.ZERO, m.text, HORIZONTAL_ALIGNMENT_CENTER, -1, int(m.get("size", 150)), Color(m.get("color", Color("a9a8b8")), 0.22))
+				var x := 0.0
+				for ch in String(m.text):
+					draw_string(font, Vector2(x, 0), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(col, wear.randf_range(0.10, 0.22)))
+					x += font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+				for i in int(x / 9.0):
+					var c := Vector2(wear.randf_range(0, x), wear.randf_range(-fs * 0.8, 0))
+					draw_circle(c, wear.randf_range(3, 14), Color(0.10, 0.09, 0.09, wear.randf_range(0.25, 0.55)))
 				draw_set_transform(Vector2.ZERO)
 			"line":
 				draw_line(m["from"], m["to"], Color(m.get("color", Color("f2b866")), 0.3), 10.0)
@@ -274,6 +288,20 @@ func _draw_cracks() -> void:
 			var b := pts[2]
 			var bd := Vector2.from_angle(rng.randf_range(0, TAU))
 			draw_line(b, b + Vector2(bd.x, bd.y * 0.57) * rng.randf_range(20, 50), Color(0.02, 0.02, 0.03, 0.45), 1.5)
+
+## A floor cable lying in a loose curve, with a faint highlight on top.
+func _cable(a: Vector2, b: Vector2, bow: float) -> void:
+	var pts := PackedVector2Array()
+	var n := (b - a).orthogonal().normalized()
+	for i in 25:
+		var t := i / 24.0
+		pts.append(a.lerp(b, t) + n * sin(t * PI) * bow + n * sin(t * TAU * 2.0) * bow * 0.15)
+	draw_polyline(pts, Color(0.0, 0.0, 0.0, 0.5), 9.0)
+	draw_polyline(pts, Color(0.06, 0.06, 0.08, 1.0), 5.0)
+	var hi := PackedVector2Array()
+	for p in pts:
+		hi.append(p + Vector2(0, -1.5))
+	draw_polyline(hi, Color(0.35, 0.36, 0.42, 0.35), 1.5)
 
 ## Soft contact shadow under a prop's footprint.
 func _contact(r: Rect2) -> void:

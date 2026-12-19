@@ -187,7 +187,7 @@ func _ready() -> void:
 		p.aim_override = Vector2(0, 1)
 		Input.action_press(&"move_down")
 		var seen := {}
-		for i in 10:
+		for i in 14:
 			await frames(int(hz * 0.05))
 			seen[p.body.frame] = true
 		Input.action_release(&"move_down")

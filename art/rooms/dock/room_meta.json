@@ -40,6 +40,36 @@
       "file": "prop_2.png",
       "normal": "prop_2_n.png",
       "offset": [
+        145,
+        901
+      ],
+      "rect": [
+        110.0,
+        890.0,
+        414.0,
+        105.0
+      ],
+      "sort_y": 995.0
+    },
+    {
+      "file": "prop_3.png",
+      "normal": "prop_3_n.png",
+      "offset": [
+        92,
+        179
+      ],
+      "rect": [
+        70.0,
+        233.0,
+        200.0,
+        96.0
+      ],
+      "sort_y": 329.0
+    },
+    {
+      "file": "prop_4.png",
+      "normal": "prop_4_n.png",
+      "offset": [
         1278,
         830
       ],

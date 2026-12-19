@@ -55,6 +55,10 @@ const MODELS := {
 	"electrical_box": {"h_m": 0.8},
 	"junction_box": {"h_m": 0.7},
 	"roller_door": {"h_m": 3.0},
+	"pipes": {"h_m": 1.2},
+	"forklift": {"h_m": 2.2},
+	"junk_pile": {"h_m": 0.5},
+	"drums": {"h_m": 1.0},
 }
 
 func _ready() -> void:
