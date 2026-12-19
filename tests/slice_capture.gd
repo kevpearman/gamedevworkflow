@@ -24,4 +24,27 @@ func _ready() -> void:
 	for i in 7:
 		await get_tree().physics_frame
 	await shot("2_dash_over_pit")
+	# Through the east door into the storage bay: doors lock behind you.
+	p.global_position = Vector2(1700, SliceRoom.FLOOR_MID_Y)
+	p.aim_override = Vector2.RIGHT
+	Input.action_press(&"move_right")
+	for i in 120:
+		await get_tree().physics_frame
+		if main.transitions > 0:
+			break
+	Input.action_release(&"move_right")
+	for i in 10:
+		await get_tree().physics_frame
+	await shot("3_mid_slide")
+	for i in 30:
+		await get_tree().physics_frame
+	p.global_position = main.room.origin() + main.room.data.terminal + Vector2(-60, 80)
+	p.aim_override = Vector2(0.5, -1)
+	for i in 4:
+		await get_tree().physics_frame
+	await shot("4_storage_locked")
+	main.room.unlock()
+	for i in 4:
+		await get_tree().physics_frame
+	await shot("5_storage_hacked")
 	get_tree().quit()

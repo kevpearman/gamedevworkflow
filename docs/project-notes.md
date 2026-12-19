@@ -4,8 +4,8 @@
 > lives in **github.com/kevpearman/gamedevworkflow** (Claude has push access).
 > Clone it, run `./setup.sh`, and you are ready — see section 9.
 >
-> **Next up, in order:** (1) the core slice from D14: movement done, then
-> combat, then two rooms with a key;
+> **Next up, in order:** (1) the core slice from D14: movement and two rooms
+> done; next one enemy and shooting, so "clear the room" can unlock doors;
 > (2) art bake-off — PixelLab-style direct 2D
 > generation vs. the 3D→sprite bake, which decides how much of R10 to build;
 > (3) R10 / R2 as before.
@@ -328,7 +328,13 @@ camera (`bake/sprite/courier_tripo_topdown.json`), drawn at 0.75 (~190 px);
 it faces where it walks (no sliding), faces the aim when standing or
 when `face_aim()` is called (for shooting), and backpedals with a reversed
 walk cycle. Strafing would need its own clips.
-`tests/slice_test.tscn` (30 checks) and `tests/slice_capture.tscn` (frames).
+**Step 2 (two rooms) is in too:** `scripts/slice/slice_floor.gd` holds the
+floor plan (rooms by id at grid cells, doors by wall side). Rooms sit side by
+side in one world; walking through a door gap slides the camera to the next
+room (0.35 s, player held). An uncleared combat room shuts its doors behind
+you until it's cleared or its terminal is hacked (E); a "sealed" door (the
+exit, keycard later) stays shut. Loading dock (entry) → storage bay (combat).
+`tests/slice_test.tscn` (44 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

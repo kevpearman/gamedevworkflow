@@ -12,6 +12,7 @@ static func ensure() -> void:
 	_action(&"move_down", [_key(KEY_S), _key(KEY_DOWN), _axis(JOY_AXIS_LEFT_Y, 1.0)])
 	_action(&"move_left", [_key(KEY_A), _key(KEY_LEFT), _axis(JOY_AXIS_LEFT_X, -1.0)])
 	_action(&"move_right", [_key(KEY_D), _key(KEY_RIGHT), _axis(JOY_AXIS_LEFT_X, 1.0)])
+	_action(&"use", [_key(KEY_E), _joy(JOY_BUTTON_X)])
 	_action(&"dash", [_key(KEY_SPACE), _key(KEY_SHIFT), _mouse(MOUSE_BUTTON_RIGHT), _joy(JOY_BUTTON_A), _joy(JOY_BUTTON_RIGHT_SHOULDER)])
 
 static func _action(name: StringName, events: Array) -> void:

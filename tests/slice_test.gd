@@ -34,6 +34,12 @@ func reset(pos: Vector2) -> void:
 	p.last_safe = pos
 	await frames(2)
 
+func _use_event() -> InputEventAction:
+	var e := InputEventAction.new()
+	e.action = &"use"
+	e.pressed = true
+	return e
+
 func _ready() -> void:
 	main = load("res://scenes/slice/slice.tscn").instantiate()
 	add_child(main)
@@ -176,6 +182,54 @@ func _ready() -> void:
 		await frames(int(hz * 0.3))
 		check(p.sprite.animation == &"idle_6", "standing still plays idle (%s)" % p.sprite.animation)
 		p.aim_override = Vector2.RIGHT
+
+	print("-- two rooms (Isaac-style doors)")
+	var dock: SliceRoom = main.rooms["dock"]
+	var storage: SliceRoom = main.rooms["storage"]
+	check(main.room == dock and not dock.locked, "starts in the loading dock, doors open")
+	check(storage.origin() == Vector2(1920, 0), "storage bay sits east of the dock in the world")
+	check(storage.door_shut("north") and storage.is_sealed("north"), "storage exit is sealed (needs a keycard later)")
+	await reset(Vector2(1700, SliceRoom.FLOOR_MID_Y))
+	Input.action_press(&"move_right")
+	for i in int(hz * 2.0):
+		await frames(1)
+		if main.transitions > 0:
+			break
+	Input.action_release(&"move_right")
+	await frames(int(hz * (main.SLIDE + 0.15)))
+	check(main.room == storage, "walking through the east door enters the storage bay")
+	check(main.cam.position.is_equal_approx(storage.origin() + SliceRoom.SIZE / 2.0), "camera slid to the storage bay")
+	check(storage.rect().grow(-SliceRoom.WALL).has_point(p.global_position), "player lands inside the new room, clear of the wall")
+	check(storage.locked and storage.door_shut("west"), "uncleared combat room locks its doors behind you")
+	await hold(&"move_left", int(hz * 1.0))
+	check(main.room == storage and p.global_position.x > 1920.0 + SliceRoom.WALL, "locked door blocks the way back (x=%.0f)" % p.global_position.x)
+	p.velocity = Vector2.ZERO
+	p.global_position = storage.origin() + storage.data.terminal + Vector2(0, 60)
+	await frames(2)
+	check(main.near_terminal() == storage, "standing at the terminal offers the hack")
+	main._unhandled_input(_use_event())     # what pressing E sends
+	await frames(2)
+	check(storage.cleared and not storage.door_shut("west"), "hacking the terminal opens the doors")
+	check(storage.door_shut("north"), "the sealed exit stays shut after the hack")
+	await reset(storage.origin() + Vector2(300, SliceRoom.FLOOR_MID_Y))
+	Input.action_press(&"move_left")
+	for i in int(hz * 2.0):
+		await frames(1)
+		if main.room == dock:
+			break
+	Input.action_release(&"move_left")
+	await frames(int(hz * (main.SLIDE + 0.15)))
+	check(main.room == dock and main.transitions == 2, "walk back west into the dock")
+	check(not dock.locked, "entry room never locks")
+	await reset(dock.origin() + Vector2(1700, SliceRoom.FLOOR_MID_Y))
+	Input.action_press(&"move_right")
+	for i in int(hz * 2.0):
+		await frames(1)
+		if main.room == storage:
+			break
+	Input.action_release(&"move_right")
+	await frames(int(hz * (main.SLIDE + 0.15)))
+	check(main.room == storage and not storage.locked, "a cleared room stays open on return")
 
 	print("\n%d/%d checks passed" % [_pass, _pass + _fail])
 	get_tree().quit(1 if _fail > 0 else 0)
