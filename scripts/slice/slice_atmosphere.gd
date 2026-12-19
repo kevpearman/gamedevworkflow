@@ -94,17 +94,20 @@ func _halo(p: Vector2, size: Vector2, c: Color, a: float) -> Sprite2D:
 func _beam(l: Dictionary) -> void:
 	var x: float = l.pos.x
 	var top := float(l.get("fixture_y", 120)) + 14.0
+	# The cone lies on the floor under the props (they occlude it, so it no
+	# longer washes over crates and machines), with soft sides: bright down
+	# the middle, fading to nothing at the edges and with distance.
 	var beam := Polygon2D.new()
 	beam.polygon = PackedVector2Array([
-		Vector2(x - 40, top), Vector2(x + 40, top),
-		Vector2(x + 300, 760), Vector2(x - 300, 760)])
+		Vector2(x - 40, top), Vector2(x, top), Vector2(x + 40, top),
+		Vector2(x + 300, 760), Vector2(x, 760), Vector2(x - 300, 760)])
 	var c: Color = l.color
 	beam.vertex_colors = PackedColorArray([
-		Color(c, 0.16), Color(c, 0.16), Color(c, 0.0), Color(c, 0.0)])
+		Color(c, 0.0), Color(c, 0.17), Color(c, 0.0),
+		Color(c, 0.0), Color(c, 0.03), Color(c, 0.0)])
+	beam.polygons = [PackedInt32Array([0, 1, 4, 5]), PackedInt32Array([1, 2, 3, 4])]
 	beam.material = _add_mat()
-	beam.z_index = 5               # light hangs in the air, over the player
-	beam.z_as_relative = false
-	add_child(beam)
+	add_child(beam)                # z inherits the atmosphere layer: floor, under props
 	var dust := CPUParticles2D.new()
 	dust.position = Vector2(x, 440)
 	dust.amount = 26
