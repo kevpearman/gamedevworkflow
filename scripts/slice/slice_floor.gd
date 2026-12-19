@@ -71,11 +71,11 @@ static func rooms() -> Dictionary:
 			],
 			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate", "yaw": 90.0}, {"model": "vending", "yaw": 0.0}], "low": [{"model": "counter", "yaw": 0.0}, {"model": "junk_pile", "yaw": 0.0}], "terminal": "terminal_security"},
 			"wall_props": [{"model": "junction_box", "x": 1650, "row": 140}],
-			"terminal": Vector2(1700, 420),    # hack point: unlocks the doors
+			"terminal": Vector2(1760, 314),    # door-control terminal against the back wall, wired to the junction box
 			"lights": [
 				{"pos": Vector2(290, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
 				{"pos": Vector2(1560, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
-				{"pos": Vector2(1700, 380), "color": Color("3fc6d6"), "radius": 380, "energy": 1.3},   # terminal screen
+				{"pos": Vector2(1760, 290), "color": Color("3fc6d6"), "radius": 380, "energy": 1.3},   # terminal screen
 				{"pos": Vector2(206, 300), "color": Color("4fd8e8"), "radius": 460, "energy": 1.1, "height": 60.0},   # vending machine glow
 				{"pos": Vector2(960, 260), "color": Color("e0384a"), "radius": 420, "energy": 1.0},    # sealed exit
 				{"pos": Vector2(900, 700), "color": Color("6a86c8"), "radius": 760, "energy": 0.55, "height": 220.0},   # cold fill from the skylight
@@ -87,7 +87,7 @@ static func rooms() -> Dictionary:
 			],
 			"atmos": {
 				"steam": [Vector2(1780, 980)],
-				"cables": [[Vector2(1712, 418), Vector2(1650, 238), 40.0], [Vector2(980, 616), Vector2(1080, 820), 45.0]],
+				"cables": [[Vector2(1730, 300), Vector2(1660, 238), 18.0], [Vector2(980, 616), Vector2(1080, 820), 45.0]],
 				"puddles": [Rect2(700, 820, 300, 130)],
 				"flicker": 0,
 				"markings": [

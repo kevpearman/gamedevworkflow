@@ -67,6 +67,32 @@ Every room = **shell + area + dressing set**, all data, baked by
 5. **Room templates:** a few layouts per type (cover positions, doors, height
    layers), so the floor generator can shuffle them.
 
+## Layout rules: every prop has a reason to be where it is
+
+Kev's point (19 Dec): the hack terminal stood in open floor, which nothing in
+the real world does. Placement follows function first, then gameplay:
+
+1. **Anchored to what it serves.** Wall equipment sits on or against a wall,
+   wired to something (a terminal by the junction box or door it controls; a
+   lamp over a work area; pipes run to the boiler). Cables and conduit show
+   the connection.
+2. **Furniture comes in sets, facing its user.** A desk has a chair on the
+   working side, the screen faces the chair, and the lamp and clutter sit on
+   the desk. Place the set as one unit, never the pieces alone.
+3. **Work flow shapes the room.** Freight moves dock > scan > sort > store >
+   lift, so forklift lanes stay clear and are marked on the floor; storage
+   sits in rows along walls or in bays, not scattered.
+4. **Security gets a screen.** Sensitive kit (terminals, servers, the
+   quarantine cage) sits behind mesh, glass or a counter, or in a booth.
+5. **Gameplay second, but always.** Cover still has to work for combat. When
+   function and gameplay clash, find a reason (crates mid-unload, a
+   toppled rack, a barricade the guards built) rather than placing at random.
+6. **One story per room.** Each room shows what its shift was doing when the
+   runner arrived (half-sorted parcels, a cold coffee, an alarm left on).
+
+The room data will carry these as "sets" (for example desk + chair + terminal)
+with a facing, so the bake places them together.
+
 ## Next steps (once Kev agrees the direction)
 
 1. New back wall with the colour band, then retint the two slice rooms
