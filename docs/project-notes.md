@@ -315,6 +315,8 @@ GOG); mobile and ad-funded models are out.
   Then the roguelite layer: room pool, shuffle, pickups, reset on death.
 - **Camera (DECIDED, Kev 19 Dec): top-down / 3/4 view,** the genre
   norm and the view of both dream RPGs. Characters bake at 8 facings.
+  Kev: "Binding of Isaac style for now", so screen-sized rooms whose doors
+  lock until the room is cleared; step 3 builds that.
 - Story and theme are being decided separately, before Tripo models are
   generated.
 
