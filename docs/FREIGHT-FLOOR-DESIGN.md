@@ -143,4 +143,27 @@ Non-combat staff go about their jobs and react when they see the runner.
   floor for the staff alarm). Booth walls built from shell kit glass panels.
   Reuses desk, chair, junction box, pallet jack.
 
-### 3. Sorting Hall — next
+### 3. Sorting Hall (combat, large 3x2) — PROPOSED
+
+- **Corp purpose:** pallets are broken down into cartons and routed by
+  conveyor to each tower department.
+- **Layout:** the conveyor from Scanning enters west and splits into three
+  parallel lines running east. Chutes along each line drop into labelled roll
+  cages (LABS, EXEC, FOOD COURT). Packing stations at the line ends: table,
+  scale, label printer, tape. Painted walkways between the lines. A catwalk
+  runs along the north wall and crosses the lines mid-hall, reached by
+  stairs at one end and a ladder at the other. On it, the line-control cabin
+  overlooks the floor: desk faces the window, chair behind it, CRT on the
+  desk (the hack point: stop, start or reverse the lines).
+- **Gameplay:** conveyors are moving floors that carry the runner, enemies
+  and crates (moving cover); hacking reverses or stops them. Catwalk = upper
+  layer to shoot down from. Ways through: fight across the lines, go over on
+  the catwalk, or hack the lines and ride them.
+- **Staff:** three or four pickers at stations, supervisor in the cabin.
+- **Story:** one line is jammed, cartons piled up, an amber beacon
+  spinning, a split carton spilling its contents.
+- **Tripo (new):** catwalk section, stair section, wall ladder, conveyor
+  chute/diverter, roll cage, packing station, carton pile, rotating warning
+  beacon. Reuses roller conveyor, desk, chair, CRT, pillars, lamps.
+
+### 4. Storage — next
