@@ -6,7 +6,9 @@ extends CharacterBody2D
 ## and a dash that crosses pits and low barriers. Units are 1080p pixels; the
 ## character is drawn ~190 px tall to match the baked-sprite target.
 ##
-## Placeholder visuals are drawn in code. A baked sprite replaces _draw later.
+## Visuals: the Tripo courier baked at 8 facings (bake/sprite/
+## courier_tripo_topdown.json). If the bake is missing, a placeholder is drawn
+## in code instead.
 
 signal fell
 signal dashed
@@ -24,6 +26,15 @@ const LAYER_LOW := 8          # physics layer 4: railings, low cover
 @export var dash_cooldown := 0.45
 @export var fall_time := 0.4
 @export var pit_grace := 14.0          # feet must be this far inside a pit to fall
+@export var sprite_dir := "res://art/characters/courier_topdown/"
+@export var sprite_sheet := "sheet_smooth_grade50.png"
+## Baked at 1440p scale; 0.75 draws the ~252 px figure at ~190 px for 1080p.
+@export var sprite_scale := 0.75
+## In-game speed (px/s) at which the walk clip's feet don't slide. Measured
+## by eye from the bake; above it the cycle plays faster.
+@export var walk_clip_speed := 330.0
+
+var sprite: AnimatedSprite2D
 
 var state: State = State.FREE
 var aim := Vector2.RIGHT
@@ -50,6 +61,49 @@ func _ready() -> void:
 	shape.rotation = PI / 2.0
 	add_child(shape)
 	last_safe = global_position
+	_build_sprite()
+
+func _build_sprite() -> void:
+	var meta_path := sprite_dir + "sheet_meta.json"
+	if not FileAccess.file_exists(meta_path):
+		return
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
+	var tex: Texture2D = load(sprite_dir + sprite_sheet)
+	var c: int = meta["smooth_cell"]
+	var s := c / int(meta["pixel_cell"])
+	var frames := SpriteFrames.new()
+	frames.remove_animation(&"default")
+	for a in meta["animations"]:
+		for d in int(meta.get("directions", 1)):
+			var name := StringName("%s_%d" % [a["id"], d])
+			frames.add_animation(name)
+			frames.set_animation_loop(name, true)
+			frames.set_animation_speed(name, 3.0 if a["id"] == "idle" else 5.15)
+			for j in int(a["count"]):
+				var at := AtlasTexture.new()
+				at.atlas = tex
+				at.region = Rect2((int(a["first"]) + j) * c, d * c, c, c)
+				frames.add_frame(name, at)
+	sprite = AnimatedSprite2D.new()
+	sprite.sprite_frames = frames
+	sprite.centered = false
+	sprite.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * s
+	sprite.scale = Vector2.ONE * sprite_scale
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(sprite)
+	sprite.play(&"idle_0")
+
+func _animate() -> void:
+	if sprite == null:
+		return
+	var moving := state != State.FALL and velocity.length() > 20.0
+	var name := StringName("%s_%d" % ["walk" if moving else "idle", facing8()])
+	if sprite.animation != name:
+		var f := sprite.frame
+		sprite.play(name)
+		if moving:
+			sprite.frame = f   # keep the stride when the facing changes
+	sprite.speed_scale = maxf(velocity.length() / walk_clip_speed, 0.6) if moving else 1.0
 
 func can_dash() -> bool:
 	return state == State.FREE and _cooldown_left <= 0.0
@@ -69,6 +123,7 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 	if _trail.size() > 0 and state != State.DASH:
 		_trail.pop_front()
+	_animate()
 	queue_redraw()
 
 func _free(delta: float) -> void:
@@ -175,6 +230,10 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
 	draw_circle(Vector2.ZERO, 40.0, C_SHADOW)
 	draw_set_transform(Vector2.ZERO)
+	if sprite != null:
+		if state == State.DASH:
+			draw_arc(Vector2(0, -95), 80.0, 0, TAU, 32, Color(C_VISOR, 0.6), 3.0)
+		return
 	var up := aim.y < -0.3                     # facing away from camera
 	var gun_side := 1.0 if aim.x >= 0.0 else -1.0
 	# legs, body, head: ~190 px from feet to crown

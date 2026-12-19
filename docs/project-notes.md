@@ -321,8 +321,10 @@ GOG); mobile and ad-funded models are out.
 **Step 1 (movement) is in `scenes/slice/`:** eight-way walk, mouse or stick
 aim, a dash (~306 px, 0.45 s cooldown) that crosses pits and vaults low
 railings (physics layer 4). Walking into a pit drops you back to the last safe
-spot. Placeholder art is drawn in code at the 1080p target (~190 px tall).
-`tests/slice_test.tscn` (21 checks) and `tests/slice_capture.tscn` (frames).
+spot. The player is the Tripo courier baked at 8 facings from a 35 degree
+camera (`bake/sprite/courier_tripo_topdown.json`), drawn at 0.75 (~190 px);
+it faces the aim direction, twin-stick style.
+`tests/slice_test.tscn` (27 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

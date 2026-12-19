@@ -144,5 +144,26 @@ func _ready() -> void:
 	var sw := p.facing8()
 	check(e == 0 and n == 2 and sw == 5, "8-way facing: E=0 N=2 SW=5 (got %d %d %d)" % [e, n, sw])
 
+	print("-- courier sprite (8 facings)")
+	check(p.sprite != null, "player uses the baked courier sprite")
+	if p.sprite != null:
+		var sf := p.sprite.sprite_frames
+		var all := true
+		for d in 8:
+			all = all and sf.has_animation(StringName("idle_%d" % d)) and sf.has_animation(StringName("walk_%d" % d))
+		check(all, "idle and walk exist for all 8 facings")
+		check(sf.get_frame_count(&"walk_0") == 12 and sf.get_frame_count(&"idle_0") == 6, "12 walk frames, 6 idle frames")
+		var tex: Texture2D = sf.get_frame_texture(&"walk_6", 0)
+		var img := (tex as AtlasTexture).atlas.get_image().get_region(Rect2i((tex as AtlasTexture).region))
+		check(img.get_used_rect().size.y * p.sprite_scale > 170 and img.get_used_rect().size.y * p.sprite_scale < 215,
+			"courier draws ~190 px tall at 1080p (%.0f)" % (img.get_used_rect().size.y * p.sprite_scale))
+		await reset(Vector2(300, 560))
+		p.aim_override = Vector2(0, 1)
+		await hold(&"move_right", int(hz * 0.3))
+		check(p.sprite.animation == &"walk_6", "walking while aiming down plays walk_6 (%s)" % p.sprite.animation)
+		await frames(int(hz * 0.3))
+		check(p.sprite.animation == &"idle_6", "standing still plays idle (%s)" % p.sprite.animation)
+		p.aim_override = Vector2.RIGHT
+
 	print("\n%d/%d checks passed" % [_pass, _pass + _fail])
 	get_tree().quit(1 if _fail > 0 else 0)

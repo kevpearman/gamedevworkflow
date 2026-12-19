@@ -15,7 +15,7 @@ func _ready() -> void:
 		await get_tree().physics_frame
 	var p: SlicePlayer = main.player
 	p.global_position = Vector2(760, 420)
-	p.aim_override = Vector2(1, -0.3)
+	p.aim_override = Vector2(1, 0.6)
 	for i in 4:
 		await get_tree().physics_frame
 	await shot("1_room")

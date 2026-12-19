@@ -33,6 +33,7 @@ The bake takes about 5 seconds for 12 frames.
 | `build_comparison.py` | `comparison.png` and `walk_compare.gif` for review |
 | `courier_tripo.json` | The Tripo courier (19 Dec) at D13's 1440p scale: 288 px smooth cells, 252 px figure, idle (first 2 s of the clip) and walk |
 | `build_courier_compare.py` | Review images for the Tripo courier against PixelLab |
+| `courier_tripo_topdown.json` | The same courier for the top-down slice (D14): `"directions": 8`, 35 degree camera, `"register": "pivot"`. One sheet row per facing (0 = east, counter-clockwise: 2 = away, 6 = towards camera) |
 | `prop_terminal.json` | A static prop: `"animations": []` bakes one "still" frame, no rig needed. 12 degree camera tilt so the top shows |
 | `build_sprite_frames.py` | Writes a SpriteFrames `.tres` from a bake, for `AnimatedSprite2D` (the player uses it) |
 
@@ -68,6 +69,13 @@ frames first, then walk. Never hand-edit these; re-bake.
   `smooth_variants` (e.g. `[0.0, 0.5]`) also writes `sheet_smooth_gradeNN.png`:
   colours pulled only NN% toward the palette, for textured models where a hard
   16-colour snap looks blotchy. Not test-checked; review aids until Kev picks.
+- **Facings (top-down):** `"directions": N` turns the model N times around
+  its feet while camera and lights stay fixed, so light comes from the same
+  side of the world in every facing. Sheets get one row per facing.
+  `"register": "pivot"` scales by standing height x cos(elevation) and puts
+  the feet centre (not the lowest pixel) on `ground_row`, so the pivot is the
+  same in every facing. The side-view checks in `sprite_bake_test` don't fit
+  this layout; `tests/slice_test` checks the top-down sheet in game.
 - **Clip window:** an animation can set `"start"` and `"span"` (seconds) to
   sample part of a long clip, e.g. the first 2 s of a 15 s idle.
 

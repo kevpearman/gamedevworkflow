@@ -33,6 +33,10 @@ var _ap: AnimationPlayer
 var _cam: Camera3D
 var _root_bone := -1
 var _root_rest := Vector3.ZERO
+## Facings to bake. 1 = side view (the original R10 layout, one row).
+## 8 = top-down: one row per facing, 0 = east, counter-clockwise on screen
+## (1 = north-east, 2 = north/away, ... 6 = south/towards camera).
+var _dirs := 1
 
 ## Config path: pass `-- config=res://...` after the scene to bake another one.
 static func config_path() -> String:
@@ -44,6 +48,7 @@ static func config_path() -> String:
 func _ready() -> void:
 	print("sprite_bake: config ", config_path())
 	cfg = JSON.parse_string(FileAccess.get_file_as_string(config_path()))
+	_dirs = int(cfg.get("directions", 1))
 	_run()
 
 func _run() -> void:
@@ -58,25 +63,28 @@ func _run() -> void:
 
 	var shots := []   # [{id, i}] in sheet order
 	var colour := []
-	if cfg["animations"].is_empty():
-		# A static prop: one frame, no rig needed.
-		colour.append(await _grab())
-		shots.append({"id": "still", "clip": "", "t": 0.0})
-	for anim in cfg["animations"]:
-		var clip: String = anim["clip"]
-		assert(_ap.has_animation(clip), "model has no clip '%s'; has %s" % [clip, _ap.get_animation_list()])
-		# Optional window into the clip: "start" and "span" in seconds. Frames
-		# are spaced evenly across it, so a span of one loop gives a seamless cycle.
-		var start := float(anim.get("start", 0.0))
-		var span := float(anim.get("span", _ap.get_animation(clip).length - start))
-		for i in int(anim["frames"]):
-			var t := start + span * i / float(anim["frames"])
-			_pose(clip, t)
+	for d in _dirs:
+		_face(d)
+		if cfg["animations"].is_empty():
+			# A static prop: one frame, no rig needed.
 			colour.append(await _grab())
-			shots.append({"id": anim["id"], "clip": clip, "t": t})
+			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
+		for anim in cfg["animations"]:
+			var clip: String = anim["clip"]
+			assert(_ap.has_animation(clip), "model has no clip '%s'; has %s" % [clip, _ap.get_animation_list()])
+			# Optional window into the clip: "start" and "span" in seconds. Frames
+			# are spaced evenly across it, so a span of one loop gives a seamless cycle.
+			var start := float(anim.get("start", 0.0))
+			var span := float(anim.get("span", _ap.get_animation(clip).length - start))
+			for i in int(anim["frames"]):
+				var t := start + span * i / float(anim["frames"])
+				_pose(clip, t)
+				colour.append(await _grab())
+				shots.append({"id": anim["id"], "clip": clip, "t": t, "dir": d})
 	_swap_to_normals()
 	var normal := []
 	for s in shots:
+		_face(s["dir"])
 		_pose(s["clip"], s["t"])
 		normal.append(await _grab())
 	_write(shots, colour, normal, m)
@@ -181,6 +189,11 @@ func _place_camera(m: Dictionary, px: int) -> void:
 			low_corner = c
 		hi = maxf(hi, v)
 	var h_screen := hi - lo
+	var pivot_mode: bool = cfg.get("register", "lowest") == "pivot"
+	if pivot_mode:
+		# Top-down: scale by standing height only, so every facing (and arms
+		# out in a rest pose) gets the same scale.
+		h_screen = float(m["height"]) * cos(elev)
 	var ppm_hi: float = float(cfg["figure_px"]) * ss / h_screen
 	_cam.size = px / ppm_hi
 	var h: float = m["height"]
@@ -192,12 +205,21 @@ func _place_camera(m: Dictionary, px: int) -> void:
 	# Shift along the camera's up axis so the lowest drawn point lands on
 	# ground_row's lower edge. Orthographic, so screen offset is linear.
 	_cam.force_update_transform()
+	if pivot_mode:
+		# The feet centre (a point on the yaw axis) lands on ground_row, so
+		# the sprite pivot is the same in every facing.
+		low_corner = foot
 	var sy := _cam.unproject_position(low_corner).y
 	var target := float(int(cfg["ground_row"]) + 1) * ss
 	_cam.position += _cam.basis.y * ((target - sy) / ppm_hi)
 	_cam.force_update_transform()
 	print("sprite_bake: %.1f px/m at sprite scale, lowest point at row %.2f (want %d)" % [
 		ppm_hi / ss, _cam.unproject_position(low_corner).y / ss, int(cfg["ground_row"]) + 1])
+
+## Turn the model to facing d. Lights and camera stay put, so the light comes
+## from the same place in the world whichever way the character faces.
+func _face(d: int) -> void:
+	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"])) + TAU * d / float(_dirs)
 
 func _pose(clip: String, t: float) -> void:
 	if _ap == null or clip == "":
@@ -235,31 +257,34 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 	var ss: int = cfg["supersample"]
 	var sm: int = cfg["smooth_scale"]
 	var post := SpritePost.new(cfg["palette"])
-	var n := shots.size()
+	var n := shots.size() / _dirs          # frames per facing = sheet columns
+	var rows := _dirs
 	var sheets := {
-		"pixel": Image.create(cell * n, cell, false, Image.FORMAT_RGBA8),
-		"pixel_normal": Image.create(cell * n, cell, false, Image.FORMAT_RGBA8),
-		"smooth": Image.create(cell * sm * n, cell * sm, false, Image.FORMAT_RGBA8),
-		"smooth_normal": Image.create(cell * sm * n, cell * sm, false, Image.FORMAT_RGBA8),
+		"pixel": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
+		"pixel_normal": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
+		"smooth": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
+		"smooth_normal": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
 	}
 	# Review variants of the smooth sheet: palette-graded and ungraded colour.
 	# Not checked by the test; they exist to compare against the full snap.
 	var grades: Array = cfg.get("smooth_variants", [])
 	for g in grades:
-		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm, false, Image.FORMAT_RGBA8)
-	for i in n:
-		var px := post.to_pixel(colour[i], ss, float(cfg["pixel_coverage"]))
-		var smo := post.to_smooth(colour[i], ss / sm)
+		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8)
+	for k in shots.size():
+		var i := k % n
+		var row := k / n
+		var px := post.to_pixel(colour[k], ss, float(cfg["pixel_coverage"]))
+		var smo := post.to_smooth(colour[k], ss / sm)
 		for g in grades:
 			sheets["smooth_grade%02d" % int(round(float(g) * 100))].blit_rect(
-				post.to_smooth(colour[i], ss / sm, float(g)),
-				Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, 0))
-		sheets["pixel"].blit_rect(px, Rect2i(0, 0, cell, cell), Vector2i(i * cell, 0))
-		sheets["smooth"].blit_rect(smo, Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, 0))
-		sheets["pixel_normal"].blit_rect(SpritePost.normals_down(normal[i], px),
-			Rect2i(0, 0, cell, cell), Vector2i(i * cell, 0))
-		sheets["smooth_normal"].blit_rect(SpritePost.normals_down(normal[i], smo),
-			Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, 0))
+				post.to_smooth(colour[k], ss / sm, float(g)),
+				Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+		sheets["pixel"].blit_rect(px, Rect2i(0, 0, cell, cell), Vector2i(i * cell, row * cell))
+		sheets["smooth"].blit_rect(smo, Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+		sheets["pixel_normal"].blit_rect(SpritePost.normals_down(normal[k], px),
+			Rect2i(0, 0, cell, cell), Vector2i(i * cell, row * cell))
+		sheets["smooth_normal"].blit_rect(SpritePost.normals_down(normal[k], smo),
+			Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
 	var out_dir: String = cfg["out_dir"]
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var files := {}
@@ -280,6 +305,8 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 		"model": cfg["model"],
 		"config": config_path(),
 		"frames": n,
+		"directions": _dirs,
+		"camera_elevation_deg": cfg["camera_elevation_deg"],
 		"animations": ranges,
 		"files": files,
 		"pixel_cell": cell,

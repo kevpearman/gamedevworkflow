@@ -14,7 +14,9 @@
       "id": "walk"
     }
   ],
+  "camera_elevation_deg": 0.0,
   "config": "res://bake/sprite/bake_config.json",
+  "directions": 1,
   "figure_px": 46.0,
   "files": {
     "pixel": "sheet_pixel.png",
