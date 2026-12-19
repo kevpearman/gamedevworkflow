@@ -87,6 +87,16 @@ final boss waits at the top. That's sized for a first game.
   Overload (stun), Breaker (open a door without a keycard), Blackout (kill
   the lights).
 
+**Rogue Legacy-style progression (Kev's preferred model, 19 Dec)**
+- Paydata buys upgrades on a **hideout/van upgrade tree**, like Rogue
+  Legacy's manor. Each node unlocks a stat, a chassis type or a service.
+- **Pick 1 of 3 bodies** before each run. Each body is randomly rolled with
+  **quirks**, good and bad (cheap street bodies with glitches): overclocked
+  reflexes, colour-blind optics, faulty gyros, a loud servo that makes noise.
+- Unspent scrip is lost when you jack in (the fence takes a cut), so you
+  spend before each run.
+- Possible extra: pay to lock last run's floor layout (Rogue Legacy's architect).
+
 **Permanent (bought with paydata in the van)**
 - **Chassis:** unlock new body types.
   - Courier: fast, light armour, extra dash.
@@ -130,7 +140,9 @@ final boss waits at the top. That's sized for a first game.
 - **Setting:** an unnamed megacity in a Blade Runner-style perpetual night.
   The Spire is a corp arcology (placeholder corp name: Halcyon Dynamics).
 - **The runner:** a decker/runner, maybe with a small team, working from the van.
-- **Delivery:** light-touch, so it never stops a run.
+- **Delivery:** light-touch, so it never stops a run. Kev isn't sold on
+  Hades-style "story advances through death", so story moves with
+  progress up the tower and with upgrades.
   - Comms chatter from the team during runs.
   - Paydata fragments found on floors (emails, logs, voice memos).
   - Short hub conversations in the van between runs (Hades-style).
@@ -143,13 +155,28 @@ final boss waits at the top. That's sized for a first game.
   3. Revenge: the corp burned your old crew, and the leader is at the top.
 - **Later:** magic, metahumans, outdoor areas.
 
-## 7. Open questions
+## 7. Reference games (Kev, 19 Dec)
+
+- **Rogue Legacy:** the progression model (see section 4). Adopted.
+- **Hades:** worth considering for van conversations between runs and
+  choosing 1 of 3 upgrade offers. Not for story-through-death.
+- **Syndicate (1993):** the theme. Corp towers, cold corporate menace,
+  cybernetic agents.
+- **Hotline Miami:** noise drawing enemies, in some form (gunshots,
+  alarms, loud body quirks).
+- **Binding of Isaac:** camera and room structure.
+- Studied and rejected: **Enter the Gungeon**.
+- Still to look at: Invisible Inc. (alarm level), Dead Cells (blueprints),
+  Returnal (corrupted pickups), Deus Ex (multiple routes), Ruiner (closest
+  existing game).
+
+## 8. Open questions
 
 - Run length target: 20-40 minutes for a full climb?
 - Is melee in at launch, or ranged only (D8)?
 - Final boss and the motive.
 
-## 8. First Tripo shopping list (when approved)
+## 9. First Tripo shopping list (when approved)
 
 Characters (rigged, about 95 credits each): base proxy chassis, guard, riot
 trooper, heavy, cyber hound. Mechanical (about 55-95): hover drone, turret,
