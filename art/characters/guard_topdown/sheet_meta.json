@@ -1,0 +1,68 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "aim",
+      "count": 4,
+      "first": 0,
+      "id": "idle"
+    },
+    {
+      "clip": "rifle_walk",
+      "count": 8,
+      "first": 4,
+      "id": "walk"
+    },
+    {
+      "clip": "fire",
+      "count": 3,
+      "first": 12,
+      "id": "fire"
+    },
+    {
+      "clip": "strafe_r",
+      "count": 8,
+      "first": 15,
+      "id": "strafe_r"
+    },
+    {
+      "clip": "strafe_l",
+      "count": 8,
+      "first": 23,
+      "id": "strafe_l"
+    },
+    {
+      "clip": "hit_to_body_01",
+      "count": 4,
+      "first": 31,
+      "id": "hit"
+    },
+    {
+      "clip": "fall",
+      "count": 8,
+      "first": 35,
+      "id": "death"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "config": "res://bake/sprite/guard_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 43,
+  "model": "res://art/characters/guard/source/guard.glb",
+  "model_height": 0.979492604732513,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    40,
+    73
+  ],
+  "pixel_cell": 80,
+  "smooth_cell": 320
+}

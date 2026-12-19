@@ -20,6 +20,8 @@ var transitions := 0
 var _sliding := false
 var _hud: Label
 var _prompt: Label
+var _banner: Label
+var dead := false
 
 func _ready() -> void:
 	SliceInput.ensure()
@@ -36,6 +38,12 @@ func _ready() -> void:
 	player = SlicePlayer.new()
 	player.position = room.origin() + room.data.spawn
 	add_child(player)
+	player.died.connect(_on_player_died)
+	var bullets := Node2D.new()
+	bullets.name = "Bullets"
+	bullets.z_index = 5            # tracers fly above props and heads
+	bullets.add_to_group("bullet_layer")
+	add_child(bullets)
 	cam = Camera2D.new()
 	cam.position = room.origin() + SliceRoom.SIZE / 2.0
 	add_child(cam)
@@ -46,6 +54,14 @@ func _ready() -> void:
 	add_child(layer)
 	_hud = _label(layer, Vector2(80, 1026), 24)
 	_prompt = _label(layer, Vector2(80, 975), 30)
+	_banner = _label(layer, Vector2(0, 470), 72)
+	_banner.size = Vector2(1920, 140)
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.add_theme_color_override("font_color", Color("e0384a"))
+
+func _on_player_died() -> void:
+	dead = true
+	_banner.text = "BODY DESTROYED\n[R] jack in a new body"
 
 ## Darkened corners and faint grain over the whole screen, under the HUD.
 func _add_vignette() -> void:
@@ -129,15 +145,19 @@ func near_terminal() -> SliceRoom:
 
 func _process(_delta: float) -> void:
 	var state := "   DOORS LOCKED" if room.locked else ""
-	_hud.text = "%s%s   WASD move · mouse aim · Space/Shift/RMB dash · E use   falls: %d" % [
-		room.data.title, state, player.falls]
+	var left := room.enemies_left()
+	if left > 0:
+		state += "   HOSTILES %d" % left
+	var pips := "■".repeat(player.hp) + "□".repeat(player.max_hp - player.hp)
+	_hud.text = "BODY %s   %s%s   WASD move · mouse aim · LMB fire · Space/RMB dash · E use" % [
+		pips, room.data.title, state]
 	var t := near_terminal()
 	_prompt.text = "[E] Hack terminal: open the doors" if t else ""
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.physical_keycode == KEY_R:
 		get_tree().reload_current_scene()
-	if event.is_action_pressed(&"use"):
+	if event.is_action_pressed(&"use") and not dead:
 		var t := near_terminal()
 		if t:
 			t.unlock()

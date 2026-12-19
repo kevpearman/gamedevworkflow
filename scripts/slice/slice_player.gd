@@ -12,11 +12,14 @@ extends CharacterBody2D
 
 signal fell
 signal dashed
+signal hurt(hp: int)
+signal died
 
-enum State { FREE, DASH, FALL }
+enum State { FREE, DASH, FALL, DEAD }
 
 const LAYER_WORLD := 1
 const LAYER_LOW := 8          # physics layer 4: railings, low cover
+const LAYER_ENEMY := 16       # physics layer 5
 
 @export var speed := 560.0
 @export var accel := 4200.0
@@ -33,6 +36,11 @@ const LAYER_LOW := 8          # physics layer 4: railings, low cover
 ## In-game speed (px/s) at which the walk clip's feet don't slide. Measured
 ## by eye from the bake; above it the cycle plays faster.
 @export var walk_clip_speed := 330.0
+@export var max_hp := 5
+@export var fire_gap := 0.16           # seconds between shots
+@export var shot_speed := 1500.0
+@export var shot_spread := 0.05        # radians, either side
+@export var hurt_invuln := 0.6         # seconds of mercy after a hit
 
 var sprite: AnimatedSprite2D      # animation clock (not drawn)
 var body: Sprite2D                 # what is drawn: the sheet, lit by 2D lights
@@ -54,11 +62,15 @@ var _dash_dir := Vector2.ZERO
 var _dash_left := 0.0
 var _cooldown_left := 0.0
 var _trail: Array[Vector2] = []
+var hp := 5
+var shots := 0
+var _fire_left := 0.0
+var _invuln := 0.0
 
 func _ready() -> void:
 	add_to_group("player")
 	collision_layer = 2
-	collision_mask = LAYER_WORLD | LAYER_LOW
+	collision_mask = LAYER_WORLD | LAYER_LOW | LAYER_ENEMY
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	var shape := CollisionShape2D.new()
 	var cap := CapsuleShape2D.new()       # feet footprint, not the whole body
@@ -68,6 +80,7 @@ func _ready() -> void:
 	shape.rotation = PI / 2.0
 	add_child(shape)
 	last_safe = global_position
+	hp = max_hp
 	_build_sprite()
 
 func _build_sprite() -> void:
@@ -161,8 +174,15 @@ func _physics_process(delta: float) -> void:
 			_free(delta)
 		State.DASH:
 			_dash(delta)
-		State.FALL:
+		State.FALL, State.DEAD:
 			velocity = Vector2.ZERO
+	_fire_left = maxf(0.0, _fire_left - delta)
+	_invuln = maxf(0.0, _invuln - delta)
+	if state == State.FREE and Input.is_action_pressed(&"fire"):
+		fire()
+	if body != null:
+		var blink := _invuln > 0.0 and int(_invuln * 20.0) % 2 == 0
+		body.self_modulate = Color(3, 1.2, 1.2) if _invuln > hurt_invuln - 0.08 else (Color(1, 1, 1, 0.45) if blink else Color.WHITE)
 	if _trail.size() > 0 and state != State.DASH:
 		_trail.pop_front()
 	_animate()
@@ -182,6 +202,33 @@ func _free(delta: float) -> void:
 		_start_fall()
 	elif not _over_pit(-40.0):
 		last_safe = global_position
+
+## Fires one shot along the aim if the gun is ready. Returns the bullet.
+func fire() -> SliceBullet:
+	if state != State.FREE or _fire_left > 0.0:
+		return null
+	_fire_left = fire_gap
+	face_aim(0.4)
+	shots += 1
+	var dir := aim.rotated(randf_range(-shot_spread, shot_spread))
+	return SliceBullet.fire(self, global_position + aim * 40.0, dir, shot_speed, "player")
+
+## Bullets pass through while dashing (dash i-frames) and after death.
+func dodges() -> bool:
+	return state == State.DASH or state == State.DEAD
+
+func hit(dmg: int, _dir: Vector2) -> void:
+	if dodges() or _invuln > 0.0:
+		return
+	hp = maxi(0, hp - dmg)
+	_invuln = hurt_invuln
+	hurt.emit(hp)
+	if hp == 0:
+		state = State.DEAD
+		velocity = Vector2.ZERO
+		_trail.clear()
+		died.emit()
+		create_tween().tween_property(self, ^"modulate", Color(0.4, 0.4, 0.4, 0.5), 0.5)
 
 func start_dash(dir: Vector2) -> void:
 	if not can_dash():
@@ -203,7 +250,7 @@ func _dash(delta: float) -> void:
 		state = State.FREE
 		_cooldown_left = dash_cooldown
 		velocity = _dash_dir * speed      # carry momentum out of the dash
-		collision_mask = LAYER_WORLD | LAYER_LOW
+		collision_mask = LAYER_WORLD | LAYER_LOW | LAYER_ENEMY
 		_resolve_low_overlap()
 		if _over_pit(pit_grace):
 			_start_fall()

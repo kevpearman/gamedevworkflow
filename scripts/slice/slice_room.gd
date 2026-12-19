@@ -17,8 +17,11 @@ extends Node2D
 ##             a shutter closes it while the room is locked
 ##   terminal  a hack point: interact to unlock the room's doors
 ##   kind      "entry" (safe) or "combat" (doors lock until cleared/hacked)
+##   enemies   [{kind, pos}]: spawned when the room locks; killing them all
+##             clears the room
 
 signal unlocked
+signal enemy_died(left: int)
 
 const SIZE := Vector2(1920, 1080)
 const WALL := 60.0
@@ -44,6 +47,8 @@ var terminal_sprite: Sprite2D      # baked Tripo terminal, if the room has one
 var _lights: Array[PointLight2D] = []
 var _alarm: Array[PointLight2D] = []
 var _t := 0.0
+var enemies: Array[SliceEnemy] = []
+var spawned := false
 
 func _init(room_id: String = "", d: Dictionary = {}) -> void:
 	id = room_id
@@ -241,7 +246,34 @@ func lock() -> void:
 	if cleared:
 		return
 	locked = true
+	spawn_enemies()
 	_apply_shutters()
+
+## Bring in the room's guards (once). Hacking the doors open doesn't send
+## them away: they keep fighting until they're dead or you leave.
+func spawn_enemies() -> void:
+	if spawned:
+		return
+	spawned = true
+	for e in data.get("enemies", []):
+		var g := SliceEnemy.new()
+		g.position = e.pos
+		g.died.connect(_on_enemy_died)
+		enemies.append(g)
+		add_child(g)
+
+func enemies_left() -> int:
+	var n := 0
+	for e in enemies:
+		if is_instance_valid(e) and e.alive():
+			n += 1
+	return n
+
+func _on_enemy_died(_e: SliceEnemy) -> void:
+	var left := enemies_left()
+	enemy_died.emit(left)
+	if left == 0 and not cleared:
+		unlock()
 
 ## Open the doors for good: room cleared or hacked.
 func unlock() -> void:

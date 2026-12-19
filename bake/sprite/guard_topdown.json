@@ -1,0 +1,70 @@
+{
+  "_doc": "Tripo security guard (enemy) for the top-down slice: same camera and scale as courier_tripo_topdown.json. Rifle clips are Mixamo FBX (art/characters/guard/anims/), retargeted through the humanoid BoneMap. The weapon is a placeholder SMG until the Tripo one exists. Run sprite_bake.tscn with: -- config=res://bake/sprite/guard_topdown.json The retargeted rig faces +Z, hence facing_yaw_deg 90. strafe_a.fbx moves to the character's right, strafe_b.fbx to its left.",
+  "model": "res://art/characters/guard/source/guard.glb",
+  "facing_yaw_deg": 90.0,
+  "camera_elevation_deg": 35.0,
+  "directions": 8,
+  "register": "pivot",
+  "root_bone": "Hips",
+  "lock_root_xz": true,
+  "cell": 80,
+  "figure_px": 63,
+  "ground_row": 72,
+  "supersample": 8,
+  "smooth_scale": 4,
+  "pixel_coverage": 0.45,
+  "smooth_variants": [
+    0.5
+  ],
+  "extra_clips": {
+    "aim": "res://art/characters/guard/anims/rifle_aim_idle.fbx",
+    "rifle_walk": "res://art/characters/guard/anims/rifle_walk.fbx",
+    "fire": "res://art/characters/guard/anims/firing_rifle.fbx",
+    "strafe_r": "res://art/characters/guard/anims/strafe_a.fbx",
+    "strafe_l": "res://art/characters/guard/anims/strafe_b.fbx"
+  },
+  "attach": {
+    "model": "placeholder_smg"
+  },
+  "animations": [
+    {
+      "id": "idle",
+      "clip": "aim",
+      "frames": 4
+    },
+    {
+      "id": "walk",
+      "clip": "rifle_walk",
+      "frames": 8
+    },
+    {
+      "id": "fire",
+      "clip": "fire",
+      "frames": 3
+    },
+    {
+      "id": "strafe_r",
+      "clip": "strafe_r",
+      "frames": 8
+    },
+    {
+      "id": "strafe_l",
+      "clip": "strafe_l",
+      "frames": 8
+    },
+    {
+      "id": "hit",
+      "clip": "hit_to_body_01",
+      "frames": 4,
+      "span": 0.8
+    },
+    {
+      "id": "death",
+      "clip": "fall",
+      "frames": 8,
+      "span": 2.4
+    }
+  ],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/characters/guard_topdown/"
+}
