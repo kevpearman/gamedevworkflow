@@ -12,6 +12,27 @@ colours, modular shell, layout rules). Status tags: **DECIDED**, **AGREED IDEA**
   boiler, maintenance) hang off that spine.
 - **DECIDED:** the entry and exit change per run, so no two runs play the same.
 
+### Room count — PROPOSED
+
+About **12-14 rooms on the map**, of which a player sees **8-10** (5-6 on the
+critical path plus a few side rooms). Roughly 1 minute a room = ~10 minutes a
+floor.
+
+| Kind | Count | Examples |
+|---|---|---|
+| Set pieces (entry/exit variants, boss on the zone's last floor) | 2-3 | Lorry bay, vent drop, freight lift, stairwell |
+| Floor-unique spine, random inside | 3-4 | Goods-In Scanning, Sorting Hall, Storage, Loading Bay |
+| Side specials (drawn from a pool each run) | 2-3 | Servers, break room relay, black market, boiler predator, secret stash |
+| Repeatable fillers (shared across zone 1, redressed) | 4-5 | Corridors, storage aisles, small offices, maintenance runs |
+
+Authoring: ~3 layouts per filler and 2 per spine room keeps runs fresh,
+so roughly 20-25 room layouts for the floor over time.
+
+**Clash to settle:** `GAME-DESIGN.md` says 4 zones x ~3 floors and a 20-40
+minute run. At ~10 minutes a floor, a full climb would be about 2 hours.
+Options: 2 floors per zone, smaller floors, or a longer full climb with
+elevator shortcuts making a typical session 30-45 minutes.
+
 ### Entry variants (one per run) — AGREED IDEAS
 
 | Entry | How it plays |
