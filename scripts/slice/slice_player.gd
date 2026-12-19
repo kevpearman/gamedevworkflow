@@ -40,6 +40,11 @@ var state: State = State.FREE
 var aim := Vector2.RIGHT
 ## Tests (and later AI-driven demos) set this to bypass mouse/stick aim.
 var aim_override := Vector2.ZERO
+## Direction the body faces (what the sprite shows). Walking faces the walk
+## direction so the legs never slide sideways; standing still faces the aim;
+## face_aim() turns to the aim for a moment (shooting will call it).
+var face := Vector2.RIGHT
+var _aim_hold := 0.0
 var last_safe := Vector2.ZERO
 var falls := 0
 
@@ -104,6 +109,10 @@ func _animate() -> void:
 		if moving:
 			sprite.frame = f   # keep the stride when the facing changes
 	sprite.speed_scale = maxf(velocity.length() / walk_clip_speed, 0.6) if moving else 1.0
+	# Backpedalling while facing the aim: run the walk cycle in reverse so the
+	# feet push the right way. Sideways strafing would need its own clips.
+	if moving and face.dot(velocity.normalized()) < -0.3:
+		sprite.speed_scale = -sprite.speed_scale
 
 func can_dash() -> bool:
 	return state == State.FREE and _cooldown_left <= 0.0
@@ -114,6 +123,8 @@ func move_input() -> Vector2:
 func _physics_process(delta: float) -> void:
 	_cooldown_left = maxf(0.0, _cooldown_left - delta)
 	_update_aim()
+	_aim_hold = maxf(0.0, _aim_hold - delta)
+	_update_face()
 	match state:
 		State.FREE:
 			_free(delta)
@@ -213,7 +224,21 @@ func _update_aim() -> void:
 ## Eight-way facing index (0 = east, counter-clockwise in screen terms), the
 ## same split the sprite bake will render.
 func facing8() -> int:
-	return int(round(fposmod(-aim.angle(), TAU) / (TAU / 8.0))) % 8
+	return int(round(fposmod(-face.angle(), TAU) / (TAU / 8.0))) % 8
+
+## Face the aim for `seconds`, even while walking (e.g. when firing).
+func face_aim(seconds: float) -> void:
+	_aim_hold = maxf(_aim_hold, seconds)
+
+func _update_face() -> void:
+	if state == State.DASH:
+		face = _dash_dir
+	elif _aim_hold > 0.0:
+		face = aim
+	elif state == State.FREE and velocity.length() > 20.0:
+		face = velocity.normalized()
+	elif state == State.FREE:
+		face = aim
 
 # --- placeholder drawing ----------------------------------------------------
 
