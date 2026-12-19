@@ -192,7 +192,11 @@ func _build_lights() -> void:
 	g.set_color(1, Color(1, 1, 1, 0))
 	g.add_point(0.45, Color(1, 1, 1, 0.45))
 	tex.gradient = g
-	for l in data.get("lights", []):
+	var lights: Array = data.get("lights", []).duplicate()
+	# Each lit sign throws a little of its colour onto the wall and floor.
+	for sg in data.get("signs", []):
+		lights.append({"pos": sg.pos + Vector2(0, 60), "color": sg.color, "radius": 420, "energy": 0.8, "height": 60.0})
+	for l in lights:
 		var pl := PointLight2D.new()
 		pl.texture = tex
 		pl.position = l.pos

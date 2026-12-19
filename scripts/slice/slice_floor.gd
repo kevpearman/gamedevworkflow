@@ -15,19 +15,19 @@ static func rooms() -> Dictionary:
 			"spawn": Vector2(300, 560),
 			"doors": [{"side": "east", "to": "storage"}],
 			"walls": [
-				Rect2(1400, 360, 140, 140),     # crates
-				Rect2(1500, 760, 140, 180),
+				Rect2(1407, 371, 125, 118),     # crates
+				Rect2(1509, 783, 122, 135),
 			],
 			"low": [
-				Rect2(970, 700, 40, 320),       # railing closing the lower walkway: vault it
+				Rect2(958, 704, 63, 312),       # railing closing the lower walkway: vault it
 			],
-			"skins": {"walls": ["crate", "crate_stack"], "low": ["railing"]},
+			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}], "low": [{"model": "railing", "yaw": 90.0}]},
 			"pits": [
 				Rect2(880, 230, 220, 470),      # collapsed floor: dash across
 			],
 			"lights": [
-				{"pos": Vector2(420, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 135},
-				{"pos": Vector2(1480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 135},
+				{"pos": Vector2(420, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
+				{"pos": Vector2(1480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
 				{"pos": Vector2(1800, 625), "color": Color("3fc6d6"), "radius": 420, "energy": 1.2},   # bay sign by the door
 				{"pos": Vector2(990, 700), "color": Color("3fc6d6"), "radius": 300, "energy": 0.6},    # glow from the shaft
 			],
@@ -55,19 +55,19 @@ static func rooms() -> Dictionary:
 				{"side": "north", "to": "exit", "sealed": true},   # needs a keycard (later)
 			],
 			"walls": [
-				Rect2(420, 330, 120, 120),      # crate stacks: cover
-				Rect2(1380, 330, 120, 120),
-				Rect2(420, 760, 120, 120),
-				Rect2(1380, 760, 120, 120),
+				Rect2(418, 331, 125, 118),      # crate stacks: cover
+				Rect2(1379, 323, 122, 135),
+				Rect2(419, 753, 122, 135),
+				Rect2(1378, 761, 125, 118),
 			],
 			"low": [
-				Rect2(760, 560, 400, 40),       # low counter mid-room: vault or go round
+				Rect2(719, 544, 483, 72),       # low counter mid-room: vault or go round
 			],
-			"skins": {"walls": ["crate", "crate_stack", "crate_stack", "crate"], "low": ["counter"], "terminal": "terminal_security"},
+			"skins": {"walls": [{"model": "crate", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate_stack", "yaw": 90.0}, {"model": "crate", "yaw": 90.0}], "low": [{"model": "counter", "yaw": 0.0}], "terminal": "terminal_security"},
 			"terminal": Vector2(1700, 420),    # hack point: unlocks the doors
 			"lights": [
-				{"pos": Vector2(480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 135},
-				{"pos": Vector2(1440, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 260.0, "fixture": "wall_lamp", "fixture_y": 135},
+				{"pos": Vector2(480, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
+				{"pos": Vector2(1440, 330), "color": Color("ffb04a"), "radius": 1050, "energy": 1.55, "height": 140.0, "fixture": "wall_lamp", "fixture_y": 135},
 				{"pos": Vector2(1700, 380), "color": Color("3fc6d6"), "radius": 380, "energy": 1.3},   # terminal screen
 				{"pos": Vector2(960, 260), "color": Color("e0384a"), "radius": 420, "energy": 1.0},    # sealed exit
 				{"pos": Vector2(120, 625), "color": Color("e0384a"), "radius": 520, "energy": 1.6, "when": "locked", "pulse": true},

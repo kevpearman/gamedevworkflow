@@ -10,7 +10,7 @@ extends Node2D
 const SLIDE := 0.35
 const HACK_RANGE := 110.0
 ## Ambient light: the room is dark; lamps, screens and alarms do the lighting.
-const AMBIENT := Color(0.30, 0.31, 0.40)
+const AMBIENT := Color(0.24, 0.26, 0.37)
 
 var rooms := {}            # id -> SliceRoom
 var room: SliceRoom        # the room the camera shows

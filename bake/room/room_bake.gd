@@ -41,13 +41,14 @@ var _model_cache := {}
 ## Tripo props (art/props/<name>/source/<name>.glb). Rooms pick them per
 ## rect through "skins" (SliceFloor); "tile" repeats the model along a long
 ## thin rect (railing runs, counter rows) instead of stretching it.
+const PX_PER_M := 128.0                # world units per metre (courier 1.8 m)
 const MODELS := {
-	"crate": {"tile": false},
-	"crate_stack": {"tile": false},
-	"railing": {"tile": true, "max_h": 70.0},
-	"counter": {"tile": true, "max_h": 72.0},
-	"terminal_security": {"tile": false},
-	"wall_lamp": {"tile": false},
+	"crate": {"h_m": 1.1},
+	"crate_stack": {"h_m": 1.8},
+	"railing": {"h_m": 1.0, "tile": true},
+	"counter": {"h_m": 1.0, "tile": true},
+	"terminal_security": {"h_m": 1.5},
+	"wall_lamp": {"h_m": 0.75},
 }
 
 func _ready() -> void:
@@ -175,12 +176,21 @@ func _build_materials() -> void:
 	housing.metallic = 0.6
 	housing.roughness = 0.4
 	_mats.housing = housing
+	_mats.pillar = _ph("metal_plate", 160.0, Color("9294a4"), 0.5)
 	var panel := StandardMaterial3D.new()
 	panel.albedo_color = Color("0b0c14")
 	panel.roughness = 0.3
 	_mats.panel = panel
 
 # --- geometry ----------------------------------------------------------------
+
+func _glow_mat(col: Color, energy: float, albedo: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = albedo
+	m.emission_enabled = true
+	m.emission = col
+	m.emission_energy_multiplier = energy
+	return m
 
 ## A fresh instance of a Tripo prop and its local bounds (cached per model).
 func _load_model(name: String) -> Array:
@@ -236,9 +246,9 @@ func _model(parent: Node3D, r: Rect2, name: String, opts: Dictionary = {}) -> No
 		elif k > best:
 			best = k
 			best_yaw = yaw
-	var k := best
-	if spec.has("max_h"):
-		k = minf(k, float(spec.max_h) / box.size.y)
+	# Real-world size (all props share the courier's scale); the data rect
+	# should match the footprint, and a mismatch is reported, not hidden.
+	var k: float = float(spec.get("h_m", 1.0)) * PX_PER_M / box.size.y
 	if opts.has("height"):
 		k = float(opts.height) / box.size.y
 	var centers: Array[Vector3] = []
@@ -249,11 +259,14 @@ func _model(parent: Node3D, r: Rect2, name: String, opts: Dictionary = {}) -> No
 		var m_long := (box.size.x if best_yaw == 0.0 else box.size.z) if along_x else (box.size.z if best_yaw == 0.0 else box.size.x)
 		var long_r := rx if along_x else rz
 		var n := maxi(1, roundi(long_r / (m_long * k)))
-		k = minf(k, long_r / (n * m_long))
 		for i in n:
 			var t := (float(i) + 0.5) / float(n) - 0.5
 			centers.append(Vector3(cx + t * long_r, 0, cz) if along_x else Vector3(cx, 0, cz + t * long_r))
 	else:
+		var fx := (box.size.x if best_yaw == 0.0 else box.size.z) * k
+		var fz := (box.size.z if best_yaw == 0.0 else box.size.x) * k * s
+		if not opts.has("height") and (absf(fx - r.size.x) > 12 or absf(fz - r.size.y) > 12):
+			print("room_bake: note: %s footprint %.0fx%.0f vs rect %.0fx%.0f" % [name, fx, fz, r.size.x, r.size.y])
 		if opts.get("anchor_back", false):
 			var depth := (box.size.z if best_yaw == 0.0 else box.size.x) * k
 			cz = r.position.y / s + depth / 2.0
@@ -266,6 +279,11 @@ func _model(parent: Node3D, r: Rect2, name: String, opts: Dictionary = {}) -> No
 		inst.position = Vector3(ctr.x - off.x, ctr.y - box.position.y * k, ctr.z - off.z)
 		holder.add_child(inst)
 	return holder
+
+func _skinned(r: Rect2, sk: Variant) -> Node3D:
+	if sk is Dictionary:
+		return _model(_root, r, sk.model, sk)
+	return _model(_root, r, sk)
 
 static func _cast(n: Node, mode: int) -> void:
 	if n is GeometryInstance3D:
@@ -390,7 +408,27 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 		# two pipe runs high on the wall
 		for row in [18.0, 34.0]:
 			_pipe(parent, Vector3((r.x + r.y) / 2.0, (BACK_FACE - row) / c, face_z + 14), r.y - r.x, 8.0 if row < 25 else 5.0, Vector3(0, 0, PI / 2))
-	# vertical conduits, skipping doors and lamps
+	# steel pillars: wall corners plus a few between, clear of doors/signs/lamps
+	var pillars: Array[float] = []
+	for px in [84.0, 330.0, 600.0, 1320.0, 1590.0, 1836.0]:
+		var ok := true
+		for g in gaps:
+			if px > g.x - 40 and px < g.y + 40:
+				ok = false
+		for l in room.get("lights", []):
+			if l.get("fixture", "") == "wall_lamp" and absf(px - l.pos.x) < 90:
+				ok = false
+		for sg in room.get("signs", []):
+			if absf(px - sg.pos.x) < float(sg.get("width", 360)) / 2.0 + 40.0:
+				ok = false
+		if ok:
+			pillars.append(px)
+	var wall_h := (BACK_FACE + 120.0) / c
+	for px in pillars:
+		_slab(parent, Vector3(px, wall_h / 2.0, face_z + 18), Vector3(52, wall_h, 36), _mats.pillar)
+		_slab(parent, Vector3(px, 30.0, face_z + 20), Vector3(56, 60, 40), _mats.hazard)
+		_slab(parent, Vector3(px, 4.0, face_z + 24), Vector3(76, 8, 52), _mats.housing)
+	# vertical conduits, skipping doors, lamps and pillars
 	var x := 240.0
 	while x < 1800.0:
 		var clear := true
@@ -402,6 +440,9 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 				clear = false
 		for sg in room.get("signs", []):
 			if absf(x - sg.pos.x) < float(sg.get("width", 360)) / 2.0 + 20.0:
+				clear = false
+		for px in pillars:
+			if absf(x - px) < 70:
 				clear = false
 		if clear:
 			_pipe(parent, Vector3(x, BACK_FACE / c / 2.0, face_z + 10), BACK_FACE / c, 6.0, Vector3.ZERO)
@@ -420,7 +461,13 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 		var p: Vector2 = sg.pos
 		var y := (BACK_FACE - p.y) / c
 		var w := float(sg.get("width", 360))
-		_slab(parent, Vector3(p.x, y, face_z + 6), Vector3(w, 70.0 / c, 10), _mats.panel)
+		var hgt := 70.0 / c
+		# lightbox: dark housing, inner panel, a neon tube border in the sign colour
+		_slab(parent, Vector3(p.x, y, face_z + 8), Vector3(w + 26, hgt + 26, 16), _mats.housing)
+		_slab(parent, Vector3(p.x, y, face_z + 10), Vector3(w, hgt, 16), _glow_mat(sg.color, 0.35, Color("0b0c14")))
+		var tube := _glow_mat(sg.color, 2.2, sg.color)
+		for e in [[0.0, hgt / 2.0 - 3, w, 5.0], [0.0, -hgt / 2.0 + 3, w, 5.0], [w / 2.0 - 3, 0.0, 5.0, hgt], [-w / 2.0 + 3, 0.0, 5.0, hgt]]:
+			_slab(parent, Vector3(p.x + e[0], y + e[1], face_z + 20), Vector3(e[2], e[3], 4), tube)
 		var lab := Label3D.new()
 		lab.text = sg.text
 		lab.font_size = int(sg.get("size", 56))
@@ -429,7 +476,7 @@ func _dress(parent: Node3D, room: Dictionary) -> void:
 		lab.modulate = sg.color
 		lab.shaded = false
 		lab.double_sided = false
-		lab.position = Vector3(p.x, y, face_z + 12)
+		lab.position = Vector3(p.x, y, face_z + 20)
 		parent.add_child(lab)
 
 func _runs(a: float, b: float, gaps: Array) -> Array:
@@ -529,16 +576,16 @@ func _bake_room(rid: String, room: Dictionary) -> void:
 	for i in walls.size():
 		var r: Rect2 = walls[i]
 		var sk: Variant = _skin(room, "walls", i)
-		props.append({"rect": r, "node": _model(_root, r, sk) if sk != null else _box(_root, r, CRATE_LIFT, _mats.crate)})
+		props.append({"rect": r, "node": _skinned(r, sk) if sk != null else _box(_root, r, CRATE_LIFT, _mats.crate)})
 	var lows: Array = room.get("low", [])
 	for i in lows.size():
 		var r: Rect2 = lows[i]
 		var sk: Variant = _skin(room, "low", i)
-		props.append({"rect": r, "node": _model(_root, r, sk) if sk != null else _box(_root, r, LOW_LIFT, _mats.hazard)})
+		props.append({"rect": r, "node": _skinned(r, sk) if sk != null else _box(_root, r, LOW_LIFT, _mats.hazard)})
 	if room.has("terminal") and room.get("skins", {}).has("terminal"):
 		var tp: Vector2 = room.terminal
-		var tr := Rect2(tp.x - 40, tp.y - 60, 80, 60)
-		props.append({"rect": tr, "tag": "terminal", "node": _model(_root, tr, room.skins.terminal, {"height": 150.0, "yaw": 0.0})})
+		var tr := Rect2(tp.x - 44, tp.y - 78, 88, 78)
+		props.append({"rect": tr, "tag": "terminal", "node": _model(_root, tr, room.skins.terminal, {"yaw": 0.0})})
 	var shutters := []
 	var probe := SliceRoom.new("probe", room)
 	for d in room.get("doors", []):

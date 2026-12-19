@@ -24,6 +24,11 @@ func _ready() -> void:
 		if l.get("fixture", "") == "wall_lamp":
 			_beam(l)
 	_glows()
+	for r: Rect2 in room.data.get("walls", []) + room.data.get("low", []):
+		_contact(r)
+	if room.data.has("terminal"):
+		var tp: Vector2 = room.data.terminal
+		_contact(Rect2(tp.x - 44, tp.y - 78, 88, 78))
 	for p in atmos.get("steam", []):
 		_steam(p)
 	for r in atmos.get("puddles", []):
@@ -101,7 +106,7 @@ func _beam(l: Dictionary) -> void:
 	add_child(beam)
 	var dust := CPUParticles2D.new()
 	dust.position = Vector2(x, 440)
-	dust.amount = 40
+	dust.amount = 26
 	dust.lifetime = 7.0
 	dust.preprocess = 7.0
 	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -111,12 +116,12 @@ func _beam(l: Dictionary) -> void:
 	dust.gravity = Vector2(0, 4)
 	dust.initial_velocity_min = 3.0
 	dust.initial_velocity_max = 12.0
-	dust.scale_amount_min = 1.5
-	dust.scale_amount_max = 3.5
+	dust.scale_amount_min = 0.6
+	dust.scale_amount_max = 1.5
 	dust.texture = _soft_dot(8)
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color(c, 0.0))
-	ramp.add_point(0.3, Color(c.lightened(0.4), 0.55))
+	ramp.add_point(0.3, Color(c.lightened(0.2), 0.32))
 	ramp.set_color(1, Color(c, 0.0))
 	dust.color_ramp = ramp
 	dust.material = _add_mat()
@@ -146,7 +151,7 @@ func _steam(p: Vector2) -> void:
 	s.texture = _soft_dot(32)
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color(0.42, 0.44, 0.52, 0.0))
-	ramp.add_point(0.15, Color(0.42, 0.44, 0.52, 0.07))
+	ramp.add_point(0.15, Color(0.42, 0.44, 0.52, 0.045))
 	ramp.set_color(1, Color(0.42, 0.44, 0.52, 0.0))
 	s.color_ramp = ramp
 	# Unshaded: lamps would otherwise blow the overlapping puffs out to white.
@@ -198,6 +203,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var atmos: Dictionary = room.data.get("atmos", {})
+	_draw_wall_ao()
+	_draw_cracks()
 	# Grime and oil: soft dark blotches, seeded per room so they never move.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(room.id + "grime")
@@ -230,6 +237,53 @@ func _draw() -> void:
 		draw_rect(Rect2(p - Vector2(40, 14), Vector2(80, 28)), Color(0.05, 0.05, 0.07, 0.9))
 		for i in 5:
 			draw_line(p + Vector2(-34 + i * 17, -10), p + Vector2(-34 + i * 17, 10), Color(0.3, 0.3, 0.36, 0.9), 3.0)
+
+## Dark falloff where the floor meets the walls (ambient occlusion), so the
+## walls sit on the floor instead of floating over it.
+func _draw_wall_ao() -> void:
+	var W := SliceRoom.SIZE.x
+	var H := SliceRoom.SIZE.y
+	var top := SliceRoom.WALL_TOP
+	var wl := SliceRoom.WALL
+	var dark := Color(0, 0, 0, 0.6)
+	var clear := Color(0, 0, 0, 0)
+	_grad(Rect2(wl, top, W - 2 * wl, 90), dark, dark, clear, clear)
+	_grad(Rect2(wl, top, 70, H - top - wl), dark, clear, clear, dark)
+	_grad(Rect2(W - wl - 70, top, 70, H - top - wl), clear, dark, dark, clear)
+	_grad(Rect2(wl, H - wl - 50, W - 2 * wl, 50), clear, clear, Color(0, 0, 0, 0.4), Color(0, 0, 0, 0.4))
+
+## Quad with a colour per corner: top-left, top-right, bottom-right, bottom-left.
+func _grad(r: Rect2, tl: Color, tr: Color, br: Color, bl: Color) -> void:
+	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]),
+		PackedColorArray([tl, tr, br, bl]))
+
+## Hairline cracks in the concrete, seeded per room.
+func _draw_cracks() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(room.id + "cracks")
+	for i in 9:
+		var p := Vector2(rng.randf_range(140, 1780), rng.randf_range(300, 980))
+		var dir := Vector2.from_angle(rng.randf_range(0, TAU))
+		var pts := PackedVector2Array([p])
+		for k in rng.randi_range(4, 8):
+			dir = dir.rotated(rng.randf_range(-0.7, 0.7))
+			p += Vector2(dir.x, dir.y * 0.57) * rng.randf_range(14, 38)
+			pts.append(p)
+		draw_polyline(pts, Color(0.02, 0.02, 0.03, 0.55), 2.0)
+		if pts.size() > 3:
+			var b := pts[2]
+			var bd := Vector2.from_angle(rng.randf_range(0, TAU))
+			draw_line(b, b + Vector2(bd.x, bd.y * 0.57) * rng.randf_range(20, 50), Color(0.02, 0.02, 0.03, 0.45), 1.5)
+
+## Soft contact shadow under a prop's footprint.
+func _contact(r: Rect2) -> void:
+	var sp := Sprite2D.new()
+	sp.texture = _soft_dot(64)
+	sp.position = r.get_center() + Vector2(0, r.size.y * 0.1)
+	sp.scale = Vector2(r.size.x * 1.5, r.size.y * 1.7 + 30) / 64.0
+	sp.modulate = Color(0, 0, 0, 0.75)
+	sp.z_index = -1
+	add_child(sp)
 
 func _ellipse(c: Vector2, r: float, col: Color) -> void:
 	draw_set_transform(c, 0.0, Vector2(1.0, 0.57))
