@@ -4,7 +4,7 @@
 marks as agreed. Direction A is the recommendation, and the detail below it is
 written as if A is chosen. All names are placeholders.
 
-Related docs: the crew belongs to the runner's-team thread, unlock rules to
+Related docs: the crew is in `TEAM.md` (runner's-team thread), unlock rules to
 the upgrades thread, and floor layouts to the floors thread. This doc owns the
 plot, the motive, the villains, the runner's arc and who gets rescued.
 
@@ -85,8 +85,9 @@ Proposed:
 - **What he wants:** to get the copy out.
 - **What he won't say:** he knew. He built the handover tool that became the
   scanner. He saw the first test copy wake up and ask what time it was. Then he
-  took the payoff, signed the form and said nothing. The van was bought with
-  that money.
+  took the payoff, signed the form and said nothing. His half of the
+  van was bought with that money. Mags, who owns the other half, thinks it was
+  his savings.
 - **Why that matters:** he tells the crew he had no idea. His copy remembers
   everything up to the scan, so it knows he's lying from the first call.
 - **His arc:** he starts out rescuing himself, which is easy to justify. He has
@@ -146,14 +147,14 @@ and starts to sound like individuals.
 
 | Zone | Boss | Story purpose |
 |---|---|---|
-| 1. Freight | **Gaffer Boyle**, freight chief in a cargo loader mech | Sets up Crane's rig. He thinks you're stealing stock |
+| 1. Freight | **Gaffer Boyle**, freight chief in a cargo loader mech | Sets up Crane's rig. He thinks you're stealing stock. Once beaten he's sacked and joins the crew, and an automated loader with his recorded voice replaces him |
 | 2. Offices | **The Auditors**, twin bodyguards who finish each other's reports | They're checking which staff can go |
-| 3. R&D | **The Model Employee**, one prototype body running forty copies at once | Shows what happens when copies are forced into a body |
+| 3. R&D | **The Model Employee**, one prototype body running forty copies at once | Shows what happens when copies are forced into a body. Beating it sends all forty back to their desks, unharmed |
 | 4. Executive | **Augusta Crane** in the Topping Rig | The person who decided all this |
 
 ## 6. Who you rescue
 
-These are eight named people, plus hundreds of others who exist as names on a
+These are nine named people, plus hundreds of others who exist as names on a
 list. Rewards are suggestions for the upgrades thread.
 
 | Who | Found in | Who they are | Possible unlock |
@@ -161,11 +162,19 @@ list. Rewards are suggestions for the upgrades thread.
 | **Moss** | Freight | Dock foreman. Still worried about a late lorry | New ways into the building |
 | **Oona Pruitt** | Offices | Payroll clerk. Knows every name on the list | Shows who's being held on each floor |
 | **Halina Dusek** | Offices | Night cleaner, copied for her knowledge of the building | Vents and secret rooms on the map |
+| **Joan** | Offices, from act 4 | Switchboard operator, and the late wife of Mags, the van's driver. She connected Dayshift's first call | Tips you off about nearby guards by listening to their calls |
 | **Femi Alder** | R&D | Designed the service bodies | A new body type |
 | **Marchetti, twice** | R&D | Two copies of one test pilot, who can't stand each other | Two rival movement upgrades; pick one per run |
 | **Kit's copy** | R&D | Kit Sorley, six years younger and still loyal to Pell | Turns the hunter storyline |
 | **Percival Lunt** | Executive | Speechwriter. Wrote every line Steward says | Fake announcements that distract guards |
 | **Dayshift** | The core, at the top | The one who called | The ending |
+
+**Joan's story.** The real Joan has died. Her copy doesn't know that, or that Mags
+is on the other end of the line. She found the dead maintenance line and put
+Dayshift through because he sounded lonely. Once Pell's secret is out, Mags
+wants Joan fetched before anyone else. Joan decides for herself whether to
+come, and what she and Mags are to each other now. She isn't a replacement for
+the woman who died, and both of them know it.
 
 **How a rescue works (for the gameplay thread to refine):**
 - One body has room for one person. They have to be carried to an exit, because
@@ -181,6 +190,8 @@ list. Rewards are suggestions for the upgrades thread.
    us clear of Altered Carbon's sleeves. The Model Employee is the one attempt,
    and it's a disaster.
 2. **Bodies are tools.** Nobody lives in them, so losing one is never a death.
+   `TEAM.md` proposes one exception, Stray: an empty body that gets up as someone
+   new. It isn't a copy, so rule 1 still holds. Kev decides whether it stays.
 3. **A copy is a person, and a separate one.** The game never treats that as a
    puzzle. Only the company pretends otherwise.
 4. **Not noir.** No doomed detective, no rain-soaked voiceover. The mood is
@@ -195,7 +206,7 @@ It moves when you **get somewhere or get someone out**, never because you died.
 |---|---|---|
 | **1. The call** | Beat the freight boss | The caller is real, and he's a copy |
 | **2. The list** | Bring out your first person from Offices | There are hundreds. Kit works out that it's Pell |
-| **3. The tool** | Beat the R&D boss | Steward isn't an AI. The Restructure is coming. Pell knew, and Dayshift tells the crew |
+| **3. The tool** | Beat the R&D boss | Steward isn't an AI. The Restructure is coming. Pell knew, and Dayshift tells the crew. Mags takes it worst, and Joan can now be found |
 | **4. The chair** | Beat Crane for the first time | Dayshift won't leave. He holds the schedule together, and if he goes the others get wiped |
 | **5. Last one out** | Bring out all the others, then win once more | Dayshift comes home |
 
