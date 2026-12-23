@@ -1,4 +1,4 @@
-# Upgrades and unlocks: first draft (23 Dec 2026)
+# Upgrades and unlocks: second draft (23 Dec 2026)
 
 Everything kept between runs: bodies, the van, and what you unlock by finding
 things in the tower. It builds on `GAME-DESIGN.md` section 4.
@@ -208,7 +208,7 @@ Six kinds of find, each opening something different:
 
 | Find | Example | What opens |
 |---|---|---|
-| **People** | Teo, who loads freight on nights | A crew member, with a station and conversations |
+| **People** | Teo, who loads freight on nights, or Oona from payroll | A crew member with a station, or a rescued person who opens one thing |
 | **Bodies** | A crate that shouldn't be there | A new chassis in the rolls |
 | **Blueprints** | A rail gun drawing in an R&D vault | That item starts appearing in the tower |
 | **Parts** | The loader mech's arm | Tier 3 at one station |
@@ -234,33 +234,59 @@ secrets were easy to miss for good, so here a step you miss just comes round aga
 | 1 | **The wrong crate** | See a body shape on the frozen X-ray in Goods-In Scanning. Trace its number in Manifest Servers. Open the Quarantine Cage and get the crate's core to a relay. | **Ghost** chassis |
 | 2 | **Night shift** | Finish Freight without hurting any staff. Next time, the Smuggler's Stash is open, with a note. Bank the parcel inside for its owner. | **Teo** joins and opens the Board |
 | 3 | **Dress code** | Take a staff ID from a guard with no alarm raised. Find a uniform in the Old Locker Room. Leave by the personnel lift wearing it. | **Badge** chassis |
-| 4 | **Still on the payroll** | Find the runner's old login in Manifest Servers. Use it to pull his personnel file from Offices (HR). Open what it points to in zone 3. | **Night Supervisor** program (staff and machines in the room obey you for 10 s), and the runner's backstory |
+| 4 | **Still on the payroll** | Find a phone line with Pell's name on it in Manifest Servers. Pull his personnel file from Offices (HR). Open the clinic room it leads to in zone 3. | **Night Supervisor** program (staff and machines in the room obey you for 10 s), and the truth about what Pell heard |
 | 5 | **Someone else's body** | Find another crew's dead body. Bank its memory core. Meet its pilot over comms, then win the race to a vault, or let them have it. | **The rival**: friend (sells rare mods) or enemy (hunts you, drops rare mods) |
 | 6 | **Older than the tower** | Spot the bricked-up stone arch in the Plant. Find the original plans in Offices (Legal). Break through. | **The Old Precinct** floor, as a new choice in zone 1 |
 
-Lead 1 uses the X-ray story Kev agreed for the Scanning room. The plots of
-leads 4 and 5 depend on the story he picks.
+Lead 1 uses the X-ray story Kev agreed for the Scanning room. Lead 4
+follows Pell's secret in `STORY.md`, which is still a proposal.
 
-### If Kev picks the "Still at Work" story
+### Rescues
 
-`STORY.md` recommends that runs are rescues: each body can carry one copied
-employee out. That fits here with no new system. A rescue is a **People** find
-that can't be sent through a relay, so you have to carry it to an exit, and each
-one opens a single thing. Rescued people stay as software in the van and never
-get a body.
+**DECIDED (Kev, 23 Dec, "for now"):** story direction A in `STORY.md`. Runs are
+rescues, and each person you bring out opens something. Who they are belongs to
+that doc. This one sets what they unlock and when.
 
-| Rescued | Opens |
-|---|---|
-| Moss | One more exit open on every floor |
-| Oona | The board shows which floor each person or lead is on |
-| Halina | Vents and secret rooms on the map |
-| Femi | The Carrier chassis |
-| Marchetti, twice | Two dash variants: pick one per run |
-| Kit's copy | Changes how the hunters behave |
-| Percival | A fake-announcement program that draws guards away |
-| Dayshift | The ending |
+Rules:
 
-If he picks another story, drop this table. The rest of the design still works.
+- **One person per run** until the true ending, then three.
+- They use the found-weapon slot, so you can't carry a lead item as well.
+- They're too big for a relay. You have to carry them out through a floor exit.
+- If the body dies, they wake up back at their desk. You can try again next run.
+- Paydata never buys a rescue or speeds one up.
+
+| Rescued | Found from | Opens |
+|---|---|---|
+| **Moss** | Start | One more exit open on every floor |
+| **Oona** | Offices | **Headcount**, the almanac (below) |
+| **Halina** | Offices | Vents and secret rooms on the map |
+| **Femi** | R&D | The Carrier chassis |
+| **Marchetti, twice** | R&D | Two dash variants: pick one per run |
+| **Kit's copy** | R&D | Changes how the hunters behave |
+| **Joan** | Offices, once the zone 3 boss is beaten | **Intercepts:** about once a floor you overhear a guard call with a real tip |
+| **Percival** | Executive | A fake-announcement program that draws guards away |
+| **Dayshift** | The Core, once the other eight are out | The true ending |
+
+### Headcount, the almanac
+
+**Kev's idea (23 Dec):** a *Plants vs. Zombies*-style collection book, opened by
+rescuing Oona. The name and the entries are in `STORY.md`. How it fills:
+
+| Page | First entry | Full entry |
+|---|---|---|
+| **Enemies and machines** | Meet one | Beat 10 of them, then ride one if it's a machine |
+| **Bosses** | Reach one | Beat it |
+| **Bodies** | Unlock the chassis | Reach the top of its service record |
+| **Weapons, mods, programs** | Pick one up | Finish a floor with it |
+| **People** | Learn their name | Bring them out |
+
+- **It counts from run 1,** so pages you've already earned fill in at once when
+  Oona arrives.
+- **It shows who's trapped on which floor.** That makes it the map for rescues,
+  while the van's board stays the map for leads.
+- **A full page gives information, never power,** such as exact health and what
+  a thing is weak to. Collecting is for its own sake, so nobody has to grind it.
+- **Blank silhouettes** show what's still out there, which is a hint in itself.
 
 ### First-time boss rewards
 
@@ -282,10 +308,10 @@ pool is small and solid, blueprints replace weak items where they can, and
 | 1 | Three Couriers with different faults. Die in Freight, buy one upgrade |
 | 2-3 | First lead appears. Second and third upgrades |
 | 4-6 | First zone boss beaten. Boyle and the Locker, elevator shortcut, Frame bought |
-| 7-9 | Teo and the Board, then Ghost or Badge |
+| 7-9 | Teo and the Board, Oona and Headcount, then Ghost or Badge |
 | 10-12 | Zone 3 regularly. Three or four chassis in the rolls |
 | ~13 | First win for an average player |
-| ~32 | Tree full |
+| ~32 | Tree full, and the true ending |
 
 **The promise:** every run ends with at least one of an upgrade, a lead step or
 a new conversation.
@@ -299,15 +325,47 @@ level, 7 floors, guessed pay per floor and chance of clearing each one).
 | Average | run 13 | run 32 | 9 of 30 |
 | Strong | run 7 | run 24 | 13 of 30 |
 
-That only shows the costs hang together. It ignores the parts and station
+A second pass added rescues, assuming the person you need turns up in 70% of the
+runs that get far enough. That's where the finishing lines in section 7 come from.
+
+This only shows the costs hang together. It ignores the parts and station
 unlocks, and real playtests should replace it.
 
 ## 7. After the first win
 
-- **Heat:** choose how the tower has adapted (more cameras, faster hunters, a
-  second boss phase) for more paydata. Each setting is its own switch.
-- **Halcyon One** joins the rolls.
-- Leads that only open now, for the story to use.
+There are three finishing lines, each optional after the one before:
+
+| Finish | What it takes | Average player |
+|---|---|---|
+| **First win** | Beat Crane once | about run 13 |
+| **True ending** | Bring out the other eight, then win again | about run 32 |
+| **Everyone out** | Cross all sixty names off | about run 54 |
+
+The true ending lands at about the same time as a full upgrade tree, so money
+and story run out together. After that the list takes over as the reason to play.
+
+**The list of sixty.** Nine people have names and stories, which leaves fifty-one.
+Each body can now carry three at a time. The main reward is the phone call home
+in `STORY.md`. On top of that, the list opens something about every ten people:
+
+| Out | Opens |
+|---|---|
+| 9 | Heat switches, and three seats instead of one |
+| 20 | A second perk on one body in every rack |
+| 30 | The Core as a floor you can visit |
+| 40 | Choose the chassis of one body on the rack |
+| 50 | A body with no perks and five faults, for very high pay |
+| 60 | The last scene |
+
+**Heat.** The tower gets harder as the list gets shorter: each step at 20, 30, 40
+and 50 adds one permanent change, such as more cameras, faster hunters or an
+extra boss phase. You pick which one comes next. Extra switches can be turned on
+by choice for more paydata.
+
+**Paydata after the tree is full** buys looks, not power: van decoration, body
+paint and music for the van radio.
+
+**Halcyon One** joins the rolls after the first win.
 
 ## 8. Build this first
 
@@ -318,7 +376,8 @@ in the game:
 2. The rack: three Couriers, 4 perks and 6 faults.
 3. A plain menu with six upgrades: Plating I, Hot loads I, Cooling I,
    Bandwidth I, Second look, Burst upload.
-4. Lead 3 (**Badge**), because it reuses the guard art.
+4. Moss as the only rescue, matching the first playable in `STORY.md`.
+5. Lead 3 (**Badge**), because it reuses the guard art.
 
 Two number problems to avoid. Enemy health and damage are small whole numbers now
 (a guard has 4), so both need multiplying by 10, as `RUN-GAMEPLAY.md` proposes.
@@ -331,6 +390,7 @@ from four to three.
 - **In a run** (`RUN-GAMEPLAY.md`): each chassis's ability, wrecks, mods and
   programs, and what the trace does.
 - **Team** (`TEAM.md`): station owners, the three scenes and the calls.
-- **Story** (`STORY.md`): the plots of leads 4 and 5, and the rescues.
+- **Story** (`STORY.md`): who gets rescued, what Headcount says, the phone
+  calls home, and the plots of leads 4 and 5.
 - **Floors** (`UPPER-FLOORS.md`): where parts and lead rooms sit, the locked
   floors and the floor count.
