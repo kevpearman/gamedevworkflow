@@ -1,0 +1,331 @@
+# Upgrades and unlocks: first draft (23 Dec 2026)
+
+Everything kept between runs: bodies, the van, and what you unlock by finding
+things in the tower. It builds on `GAME-DESIGN.md` section 4.
+
+**Status:** draft for Kev. **AGREED** marks what he has already settled.
+Everything else is a proposal, and names and numbers are placeholders.
+
+## 1. The idea in four lines
+
+1. **Paydata makes you stronger. Finds give you new options.** You buy steady
+   upgrades in the van. New bodies, people, weapons and ways in come from
+   things you do in the tower.
+2. **Your three bodies are your three lives.** The van's rack holds three
+   flawed bodies. You choose which goes first, and which follows when it dies.
+3. **The van is the upgrade tree.** Five stations, each run by a crew member.
+   Three are there from the start, and two open when their owner joins.
+4. **You always have a lead.** A pinboard in the van says what to look for next,
+   so a failed run can still move something forward.
+
+## 2. What you carry and what you keep
+
+| Thing | Where it's from | If the body dies | When the run ends |
+|---|---|---|---|
+| Scrip | Enemies, lockers | Lost | Lost |
+| Weapons, mods, programs | Rooms, black market | Lost with the body* | Lost |
+| Paydata | Terminals, vaults, bosses | Half of what isn't banked | Kept |
+| Finds (blueprints, parts, lead items) | Special rooms, leads, bosses | Lost if not banked | Kept |
+| Lead progress, people met | Leads | Kept | Kept |
+
+*Whether you can loot your own wreck belongs to the combat design.
+
+**Banking.** Planting a relay uploads your paydata and finds, and from then on
+they're safe. This gives relays a second job and makes every floor a small bet:
+detour to the relay now, or push on with full pockets.
+
+**No tax on saving.** The earlier draft suggested losing unspent money at
+jack-in, as in Rogue Legacy. I'd leave that out, because unbanked paydata is
+already at risk, and two penalties on the same currency would feel mean.
+
+## 3. Bodies
+
+**AGREED:** pick 1 of 3 bodies, and every body has an upside and a downside.
+
+### The rack
+
+- Before a run the van holds **three rolled bodies**. Pick one to send in.
+- When it dies, choose from the remaining two, and it deploys at your last
+  relay. When all three are gone, the run is over.
+- So the 1-of-3 choice becomes a plan. Send the wreck in first for the bonus
+  pay, or save the good one for the boss?
+- This replaces the draft's separate "2-3 spare bodies" stock. The number of
+  lives stays at three, which makes difficulty much easier to balance.
+
+### Rolling a body
+
+Each body is a **chassis** + **one perk** + **one or two faults**. Faults raise
+the paydata you collect while using that body, so a wreck pays best.
+
+| Perk | Effect |
+|---|---|
+| Overclocked | 15% faster fire rate |
+| Fresh cells | Dash recharges 25% faster |
+| Ex-military frame | +2 health |
+| Soft soles | Footsteps make no noise |
+| Clean signal | Trace rises 20% slower |
+| Deep pockets | Carries a third weapon |
+| Good hands | Reloads 30% faster |
+| Open ports | One extra mod slot |
+| Hot spare | Survives one killing blow on 1 health |
+| Wired | +1 bandwidth |
+
+| Fault | Effect | Bonus pay |
+|---|---|---|
+| Sticky trigger | Automatic weapons keep firing for a moment | +10% |
+| Cheap optics | You see less far ahead when aiming | +10% |
+| Talkative | A stuck advert jingle plays now and then, making noise | +10% |
+| Leaky coolant | Leaves a trail that hounds and hunters follow | +15% |
+| Loud servos | Footsteps make noise | +15% |
+| Faulty gyro | Aim drifts while moving | +20% |
+| Bad knee | Dash is 30% shorter | +20% |
+| Known serial | Cameras spot you twice as fast | +20% |
+| Jammed port | One mod slot fewer | +20% |
+| Weak battery | Bandwidth refills 25% slower | +25% |
+| Cracked casing | -2 health | +35% |
+| Ownership dispute | One hunter arrives early on each floor | +35% |
+
+Rules: no perk and fault that cancel out (Soft soles with Loud servos), and
+nothing that relies on telling colours apart.
+
+**Showing it.** Each rack card shows the chassis, one green line, one or two
+red lines and the pay bonus. In the world, start with tints, glows and sparks
+laid over the existing sprites. Extra baked parts come later, because each new
+body part means a full set of baked sheets.
+
+### Chassis
+
+| Chassis | Plays as | How you get it | Art cost |
+|---|---|---|---|
+| **Courier** | Fast, 5 health, double dash | Start | Done |
+| **Frame** | 8 health, slow, two weapons at once, no dash (shoulder charge) | Bought at the Bench | New model |
+| **Badge** | A body in guard uniform. Guards and staff ignore you until you shoot, hack in view or get scanned. 4 health | Lead 3 | Reuses the guard already in the game |
+| **Ghost** | 3 health, short cloak, quiet hacks | Lead 1 | New model |
+| **Stray** | The Shell with no pilot, from `TEAM.md`. Dodges some shots by itself, won't fire on staff | Beat the zone 3 boss | Mostly the base Shell |
+| **Halcyon One** | The corp's own executive body. No faults, no bonus pay | Beat the tower | New model |
+
+**Later:** the Carrier (launches a small drone that fights for you), copied
+from the Proxy Works floor.
+
+New chassis join the rolls. You don't pick them from a menu, but once a
+chassis is unlocked, the rack always holds at least two different ones.
+
+**Service record.** Each chassis has three ranks, earned by using it: bank a
+total amount of paydata with it, then beat a zone boss with it, then clear a
+floor on its last point of health. Each rank adds one small trick (the Courier's
+second dash passes through bullets, for example). It's a reason to try a body
+you'd normally skip.
+
+## 4. The van tree
+
+**AGREED:** Rogue Legacy-style tree, and the van has its own upgrade path.
+
+![The van upgrade tree](van-upgrade-tree.png)
+
+Five stations, six upgrades each. Owners follow the `TEAM.md` draft. You start
+with the Rig, Bench and Mast. Beating the zone 1 boss brings Boyle and the
+Locker. Sparing the freight staff brings Teo and the Board. Two tier 1 upgrades
+at a station open its tier 2. Tier 3 also needs a **part** found in the tower, so money alone can't finish the
+tree.
+
+**Rig.** The runner: hacking. Tier 3 part: Executive deck (zone 3 server room).
+
+| Tier | Upgrade | What it does | Paydata |
+|---|---|---|---|
+| 1 | Bandwidth I | +1 bandwidth | 40 |
+| 1 | Quiet hands | Hacks add 25% less trace | 90 |
+| 2 | Bandwidth II | +1 bandwidth | 110 |
+| 2 | Old login | First hack on each floor is free | 140 |
+| 3 | Second program | Carry two programs, not one | 200 |
+| 3 | Bandwidth III | +1 bandwidth | 240 |
+
+**Bench.** Quill: bodies. Tier 3 part: Loader arm (zone 1 boss).
+
+| Tier | Upgrade | What it does | Paydata |
+|---|---|---|---|
+| 1 | Plating I | Every body +1 health | 50 |
+| 1 | Frame | Unlocks the heavy chassis | 120 |
+| 2 | Plating II | Every body +1 health | 120 |
+| 2 | Second look | Swap one body on the rack each run | 90 |
+| 3 | Refit | Fix one fault per run (lose its bonus pay) | 220 |
+| 3 | Plating III | Every body +1 health | 260 |
+
+**Mast.** Mags: trace and relays. Tier 3 part: Military transponder (zone 3 boss).
+
+| Tier | Upgrade | What it does | Paydata |
+|---|---|---|---|
+| 1 | Cooling I | Trace rises 10% slower | 50 |
+| 1 | Burst upload | Keep 75% of unbanked paydata, not 50% | 80 |
+| 2 | Cooling II | Trace rises 10% slower | 120 |
+| 2 | Spare relay | +1 relay charge | 140 |
+| 3 | Floor plan | Exits and one special room shown on arrival | 200 |
+| 3 | Decoy | Drops the trace to zero, once per run | 260 |
+
+**Locker.** Opens when Boyle joins. Tier 3 part: Twin smartlink (zone 2 boss).
+
+| Tier | Upgrade | What it does | Paydata |
+|---|---|---|---|
+| 1 | Hot loads I | +8% weapon damage | 50 |
+| 1 | Sidearm choice | Start with any weapon type you've found | 90 |
+| 2 | Hot loads II | +8% weapon damage | 120 |
+| 2 | Leave it out | Remove up to 3 items from the drop pool | 100 |
+| 3 | Fitted | Choose 1 of 3 mods before each run | 220 |
+| 3 | Hot loads III | +8% weapon damage | 260 |
+
+**Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
+
+| Tier | Upgrade | What it does | Paydata |
+|---|---|---|---|
+| 1 | Second lead | Follow two leads at once | 50 |
+| 1 | Pick the way in | Choose your entry, if you've used it before | 90 |
+| 2 | Tip-off | A room for your lead always turns up | 120 |
+| 2 | Standing order | Black market 15% cheaper | 110 |
+| 3 | Same again | Keep last run's floor layouts, for 30% less pay | 180 |
+| 3 | Finder's fee | +15% paydata | 240 |
+
+**How much stronger does it make you?** A full tree gives +3 health (5 to 8) and
++24% damage. Together that's about twice as tough as on day one. The other
+upgrades add choice, information or safety. A very good player could still win
+with an empty van.
+
+**The crew grow too.** In `TEAM.md` each person has three scenes: meet, trust
+and choice. Each scene should also improve what they do for you:
+
+- **Meet:** their station opens, and you can put them on the line in a run.
+- **Trust:** the catch on their call is halved.
+- **Choice:** their passive gets stronger, and they help on the final climb.
+
+These come from progress and leads, never from paydata, so you can't buy trust.
+
+**What you see.** Each station has three looks: bare, working, fully fitted.
+By the end, a van with a folding chair and a laptop has become a proper rig.
+
+## 5. Finding things: how new options open
+
+Six kinds of find, each opening something different:
+
+| Find | Example | What opens |
+|---|---|---|
+| **People** | Teo, who loads freight on nights | A crew member, with a station and conversations |
+| **Bodies** | A crate that shouldn't be there | A new chassis in the rolls |
+| **Blueprints** | A rail gun drawing in an R&D vault | That item starts appearing in the tower |
+| **Parts** | The loader mech's arm | Tier 3 at one station |
+| **Floors** | A bricked-up stone arch | A locked floor joins the climb |
+| **Ways in** | Leaving by the vent you came past | You can choose that entry later (with *Pick the way in*) |
+
+### Leads
+
+A lead is a short trail over **several runs**, like FTL's hidden ships, but
+with the next step always written on the board in plain words. FTL's best
+secrets were easy to miss for good, so here a step you miss just comes round again.
+
+- You follow one lead at a time (two with *Second lead*).
+- Finished steps are kept, even if you die.
+- Night shift (lead 2) counts even when you aren't following it, so mercy is
+  never wasted.
+- The room a lead needs turns up **within two runs** (every run with *Tip-off*).
+- Lead items take up your second weapon slot until you bank them, so carrying
+  one is a real risk.
+
+| # | Lead | Steps | Opens |
+|---|---|---|---|
+| 1 | **The wrong crate** | See a body shape on the frozen X-ray in Goods-In Scanning. Trace its number in Manifest Servers. Open the Quarantine Cage and get the crate's core to a relay. | **Ghost** chassis |
+| 2 | **Night shift** | Finish Freight without hurting any staff. Next time, the Smuggler's Stash is open, with a note. Bank the parcel inside for its owner. | **Teo** joins and opens the Board |
+| 3 | **Dress code** | Take a staff ID from a guard with no alarm raised. Find a uniform in the Old Locker Room. Leave by the personnel lift wearing it. | **Badge** chassis |
+| 4 | **Still on the payroll** | Find the runner's old login in Manifest Servers. Use it to pull his personnel file from Offices (HR). Open what it points to in zone 3. | **Skeleton Key** program (opens any one door per floor), and the runner's backstory |
+| 5 | **Someone else's body** | Find another crew's dead body. Bank its memory core. Meet its pilot over comms, then win the race to a vault, or let them have it. | **The rival**: friend (sells rare mods) or enemy (hunts you, drops rare mods) |
+| 6 | **Older than the tower** | Spot the bricked-up stone arch in the Plant. Find the original plans in Offices (Legal). Break through. | **The Old Precinct** floor, as a new choice in zone 1 |
+
+Lead 1 uses the X-ray story Kev agreed for the Scanning room. The plots of
+leads 4 and 5 depend on the story he picks.
+
+### If Kev picks the "Still at Work" story
+
+`STORY.md` recommends that runs are rescues: each body can carry one copied
+employee out. That fits here with no new system. A rescue is a **People** find
+that can't be sent through a relay, so you have to carry it to an exit, and each
+one opens a single thing. Rescued people stay as software in the van and never
+get a body.
+
+| Rescued | Opens |
+|---|---|
+| Moss | One more exit open on every floor |
+| Oona | The board shows which floor each person or lead is on |
+| Halina | Vents and secret rooms on the map |
+| Femi | The Carrier chassis |
+| Marchetti, twice | Two dash variants: pick one per run |
+| Kit's copy | Changes how the hunters behave |
+| Percival | A fake-announcement program that draws guards away |
+| Dayshift | The ending |
+
+If he picks another story, drop this table. The rest of the design still works.
+
+### First-time boss rewards
+
+The first win against each zone boss gives a permanent part, plus the elevator
+shortcut already in the design. Zone 1: loader arm (Bench), and Boyle joins.
+Zone 2: twin smartlink (Locker). Zone 3: military transponder (Mast), and Stray
+joins. Boss rewards are kept at once, with no need to bank them.
+
+### Keeping the drops good
+
+Adding blueprints can make runs worse if good items get buried. So the starting
+pool is small and solid, blueprints replace weak items where they can, and
+*Leave it out* lets you remove three you don't like.
+
+## 6. How the first runs should feel
+
+| Run | What's new |
+|---|---|
+| 1 | Three Couriers with different faults. Die in Freight, buy one upgrade |
+| 2-3 | First lead appears. Second and third upgrades |
+| 4-6 | First zone boss beaten. Boyle and the Locker, elevator shortcut, Frame bought |
+| 7-9 | Teo and the Board, then Ghost or Badge |
+| 10-12 | Zone 3 regularly. Three or four chassis in the rolls |
+| ~13 | First win for an average player |
+| ~32 | Tree full |
+
+**The promise:** every run ends with at least one of an upgrade, a lead step or
+a new conversation.
+
+**Where the numbers come from.** I ran a rough simulation (4,000 players per skill
+level, 7 floors, guessed pay per floor and chance of clearing each one).
+
+| Player | First win | Tree full | Upgrades after 10 runs |
+|---|---|---|---|
+| Weaker | run 19 | run 42 | 8 of 30 |
+| Average | run 13 | run 32 | 9 of 30 |
+| Strong | run 7 | run 24 | 13 of 30 |
+
+That only shows the costs hang together. It ignores the parts and station
+unlocks, and real playtests should replace it.
+
+## 7. After the first win
+
+- **Heat:** choose how the tower has adapted (more cameras, faster hunters, a
+  second boss phase) for more paydata. Each setting is its own switch.
+- **Halcyon One** joins the rolls.
+- Leads that only open now, for the story to use.
+
+## 8. Build this first
+
+The smallest version that shows whether the loop is fun, using what's already
+in the game:
+
+1. Paydata drops, and banking at one relay.
+2. The rack: three Couriers, 4 perks and 6 faults.
+3. A plain menu with six upgrades: Plating I, Hot loads I, Cooling I,
+   Bandwidth I, Second look, Burst upload.
+4. Lead 3 (**Badge**), because it reuses the guard art.
+
+One change is needed: enemy health and damage are whole numbers now (a guard has
+4), so an 8% damage upgrade would do nothing. Multiply both by 10 first.
+
+## 9. Links to the other designs
+
+- **Combat and abilities:** what perks, faults and chassis moves do in detail,
+  looting your wreck, and what happens at maximum trace.
+- **Team** (`TEAM.md`): station owners, the three scenes and the calls.
+- **Story** (`STORY.md`): the plots of leads 4 and 5, and the rescues.
+- **Floors** (`UPPER-FLOORS.md`): where parts and lead rooms sit, the locked
+  floors and the floor count.
