@@ -526,16 +526,35 @@ cover except what falls through from part 1.
 
 - The crane can be hacked for the biggest hit in the game.
 - The van's headlights are visible far below, where the run began.
-- This arena suits the leader in a robot, the AI in a wrecked robot, or both.
+- Built for the founder in the Topping Rig (story draft, not confirmed).
+- A ladder by the mast leads to the Core once the boss is down.
 
 ---
 
-# Locked floors (outline only)
+# Found later (outline only)
 
 **The Old Precinct** (zone 1, instead of Plant or Motor Pool). The old civic
 building the tower swallowed: atrium, front desk, cells, evidence store, all
 under dust. No power, so no cameras, turrets or map. Opened by the lead in
 `UPGRADES.md`: the arch in the Plant, then the plans in Legal. Good place to meet someone who lives there.
 
-**The Core** (after the final boss). One long, cold machine hall, no guards and
-almost no light. It should be the quietest room in the game.
+## The Core: comms and mast room (standard)
+
+Reached from the roof after the final boss. No guards and almost no light. It
+should be the quietest room in the game.
+
+- **Job:** every phone line, camera feed and radio call in the tower passes
+  through here, on its way to the mast above.
+- **Layout:** two rows of tall racks run north, sixty in all, each with a small
+  screen and a name label. Cable trays gather overhead and climb the foot of the
+  mast at the north end. Below it, one desk faces the racks: switchboard, CRT,
+  chair, rota pinned to the wall beside it. The mast's junction panel is on the
+  wall behind the desk. A service lift goes down to the street.
+- **First win:** you reach the runner's copy, but he can't leave without closing
+  the line. You carry someone else out by the service lift.
+- **Last win:** with the other named people out, you plant a relay at the
+  junction panel to do his job, and bring him home.
+- **Changes over the game:** each person you rescue leaves a dark screen, so the
+  room keeps count. At the end his desk lamp goes off.
+- **Scene:** a clock on the wall, stopped at ten past three.
+- **New props:** one rack and the mast foot. The rest is reused.

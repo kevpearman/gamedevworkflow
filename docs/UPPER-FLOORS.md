@@ -33,14 +33,18 @@ the lifts only stop where the runner can force them to.
 | 7 | **Executive Floor** | Where the board lives and meets | Silent carpet, elite guards, secret staff passages |
 | Final | Penthouse and Roof Pad | | The big boss |
 
-**Two locked floors, found later (good unlocks for the upgrades thread):**
+**Two places found later:**
 
 - **The Old Precinct.** The tower was built around an old civic building and
   sealed it in. It would sit in zone 1 as a third choice for step 2. It uses the
   old atrium look and fits "retro-fitted old stone" in `ART-DIRECTION.md`.
-- **The Core.** The machine hall that runs the tower, above the penthouse
-  under the roof plant. In the story draft's direction A it's where the runner's
-  copy is held; if the tower's AI becomes the villain, it's the AI's boss arena.
+- **The Core.** The comms and mast room at the very top, reached by beating the
+  final boss. It holds the sixty copied staff's racks and the desk where the
+  runner's copy works. It's a story room, not another fight.
+
+**Why floors change between runs:** the building's facilities staff move
+partitions and re-lock doors after every breach (`STORY.md`). Fresh plaster,
+stacked partition panels and "we've moved!" signs can show it.
 
 ## The climb tells a story without words
 
@@ -185,13 +189,14 @@ car first. If it fails, Motor Pool drops back to parked cars under dust covers.
 
 1. Is 7 floors a run right, chosen by which exit you take?
 2. Does the tower building the bodies you pilot (Proxy Works) fit the story?
-3. Final boss still open. The Penthouse works for a leader in a robot, the AI,
-   or both.
+3. Final boss: the arena is built for the story draft's founder in the Topping
+   Rig, which Kev hasn't confirmed. It would suit another boss too.
 
 ## Fit with the other drafts
 
-`STORY.md`, `TEAM.md` and `UPGRADES.md` are drafts too, and nothing here depends
-on them. If they are approved, these rooms already have a place for their ideas:
+Kev picked story direction A, "Still at Work", for now (DECIDED 23 Dec). Most
+details in `STORY.md`, `TEAM.md` and `UPGRADES.md` are still proposals. These
+rooms already have a place for them:
 
 | Their idea | Where it goes |
 |---|---|
@@ -205,7 +210,7 @@ on them. If they are approved, these rooms already have a place for their ideas:
 | Old Precinct clues (lead 6) | Ash Tunnel (Plant), then the evidence library (Legal) |
 | Executive deck part | Data Lab (Labs) |
 | Final boss in the Topping Rig | On display in the Penthouse, so you see it before you fight it |
-| The runner's copy, "Dayshift" | The Core |
+| The runner's copy, "Dayshift", and the copies' racks | The Core |
 
 A lead's room must turn up within two runs, so the exit panel should mark which
 floor holds it. Otherwise a player could keep missing it by picking the other lift.
