@@ -1,4 +1,4 @@
-# Story: second draft (23 Dec 2026)
+# Story: third draft (23 Dec 2026)
 
 Tags: **DECIDED** = Kev has said so. **KEV'S IDEA** = he raised it and it's
 worked up here for him to check. Everything else is a proposal. All names are
@@ -152,7 +152,9 @@ be original music in that style, so there's nothing to license.
 
 ## 4. The tone
 
-**Yes, the action-movie cheese and the almanac humour go together.** The model
+**DECIDED (Kev, 23 Dec): the B-movie level.**
+
+The action-movie cheese and the almanac humour go together. The model
 is *Big Trouble in Little China*: a ridiculous world, full-blooded action, and
 characters who never know they're in a comedy. Pell is that film's hero turned
 inside out. Jack Burton is all swagger and little use. Pell has no swagger at all,
@@ -172,7 +174,7 @@ worries about Doug.
 
 - **Gritty:** "Contract guard, twelve-hour shifts. Paid by the hour, fined by the
   bullet."
-- **B movie (recommended):** "Punctual. Armed. Has asked twice about the dental
+- **B movie (chosen):** "Punctual. Armed. Has asked twice about the dental
   plan. There is no dental plan."
 - **Full spoof:** "Keen to show visitors his weapon. Tends to go off early."
 
@@ -276,6 +278,14 @@ Ledger*, *Deadfile*.
   review** by Oona.
 - The game records who you've met from the first run. When Oona arrives, those
   pages all fill in at once, so rescuing her feels like a present.
+- **It's the company's own HR system.** Oona brings a login out with her, and the
+  crew reads everyone's file on the van's screen. So the pages look like staff
+  records: photo, job title, start date, warnings, review.
+- **Tidbits (KEV'S IDEA):** small discoveries about the more interesting
+  characters, as frequent little unlocks. Each has three blanked-out lines
+  on their page. One clears when you first meet them, one from something found in
+  a run, one from something you do. A small "file updated" tick appears at the
+  time, and you read it later in the van.
 - Weak points are also taught in play. The book must never be required.
 
 > **Hover drone.** Exceeds expectations, mainly by hovering above them.
@@ -285,6 +295,13 @@ Ledger*, *Deadfile*.
 > **Riot trooper.** Hides behind policy. Policy is bulletproof from the front.
 >
 > **Spider mine.** Brought great energy to the meeting. Attended one meeting.
+
+**A file filling in** (Gaffer Boyle):
+
+> 1. *Met him:* "Eleven commendations for stock accuracy. All self-nominated."
+> 2. *Found his clipboard:* "Reports one pallet missing every Thursday."
+> 3. *Beat him without breaking a crate:* "Requested that this be noted. It's
+>    been noted."
 
 ### Joan and the intercepts
 **KEV'S IDEA:** tie Joan's listening-in to the *Metal Gear Solid* style calls with
@@ -310,6 +327,25 @@ other end of the line. She put Doug's call through because he sounded lonely.
 Once Pell's secret is out, Mags wants Joan fetched before anyone else. Joan
 decides for herself whether to come, and what she and Mags are to each other
 now. She isn't a replacement for the woman who died, and both of them know it.
+
+### The originals
+**KEV'S IDEA:** some of the real people turn up now and then. The other thought was that
+they're all dead and disposed of somewhere. Proposal: **most are alive**, because
+it leaves room for phone calls home, comedy and awkward meetings, and the
+company's real crime is colder: it kept the useful part and let the
+person go.
+
+| Original | Where you meet them |
+|---|---|
+| **Oona** | She was promoted. She runs HR, and her signature is on the evictions. The two Oonas can't both be right |
+| **Marchetti** | Now Kit's best hunter, with the same moves as the two copies. A recurring rival |
+| **Halina** | Still cleans the same floor, thirty years in. She's never been told. She sees you, and leaves a door unlocked |
+| **Percival** | Laid off. Sells noodles next to where the van parks, and still talks in slogans |
+| **Kit** | Runs the hunters (section 6) |
+
+**One dark corner, if we want it:** a few files say "on long-term leave", and
+nobody can be reached at the number. A locked room under the staff clinic explains
+why. One room, found late, and not played for laughs.
 
 ## 8. How the story unfolds
 
@@ -346,11 +382,30 @@ ending, fifty-one people are still in there. Four things to pull the player on:
    you bring out rings theirs, for two or three lines. Some are funny, some
    aren't. This is the real reward, and it's cheap to make: "Hello. You don't know me. Do
    you still have the cat?"
-3. **The tower fights back harder.** New management, tougher guards, Crane's rig
-   with everything bolted on. This is where the difficulty levels live.
+3. **The tower fights back harder,** because every rescue leaves a vacancy
+   (below).
 4. **There's a last scene.** With every name, floor by floor, the Spire's lights
    go out. Steward says goodnight, in one voice, then nobody's. This is the
    full-completion ending.
+
+### Vacancies
+**KEV'S IDEA:** when you take someone out, the company replaces them with something
+nastier. It suits the joke that nobody there is irreplaceable, and it makes
+who to rescue next a real choice.
+
+| You take out | Their job goes to |
+|---|---|
+| Moss | Automated loaders that don't stop for people |
+| Halina | Cleaning robots that patrol the vents |
+| Femi | A new batch of Shells, armed, on the company's side |
+| Percival | An automatic announcer. It gives away guards' positions by mistake, then sends more |
+| Kit's copy | A stricter hunter captain, once Kit changes sides |
+| Joan | Guards change their call codes, so her tips get shorter and need working out |
+| Every ten unnamed people | One tougher change across the tower. The player picks it (`UPGRADES.md`, "Heat") |
+
+Two rules keep it fair. **A rescue always gives more than it costs,** or players
+will learn to leave people behind. And a vacancy brings **something new to
+deal with,** not the same guards with more health.
 
 Players who only want the story can stop at the true ending and miss nothing
 they need.
@@ -387,7 +442,7 @@ the only rescue.
 
 ## 12. Open questions
 
-1. Does the B-movie setting in section 4 feel right?
+1. Crane as the final boss: yes, or someone else?
 2. Pell's secret: does it make him more interesting, or less likeable?
-3. Crane as the final boss: yes, or someone else?
+3. Which originals to use (section 7).
 4. Names.
