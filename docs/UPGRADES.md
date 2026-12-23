@@ -23,12 +23,13 @@ Everything else is a proposal, and names and numbers are placeholders.
 | Thing | Where it's from | If the body dies | When the run ends |
 |---|---|---|---|
 | Scrip | Enemies, lockers | Lost | Lost |
-| Weapons, mods, programs | Rooms, black market | Lost with the body* | Lost |
-| Paydata | Terminals, vaults, bosses | Half of what isn't banked | Kept |
+| Weapons, mods, programs | Rooms, black market | Left on the wreck* | Lost |
+| Paydata | Terminals, vaults, bosses | Half of what isn't banked, left on the wreck* | Kept |
 | Finds (blueprints, parts, lead items) | Special rooms, leads, bosses | Lost if not banked | Kept |
 | Lead progress, people met | Leads | Kept | Kept |
 
-*Whether you can loot your own wreck belongs to the combat design.
+*`RUN-GAMEPLAY.md` proposes that your next body can reach the wreck and take
+back the carried weapon, one mod and the lost paydata, until you leave the floor.
 
 **Banking.** Planting a relay uploads your paydata and finds, and from then on
 they're safe. This gives relays a second job and makes every floor a small bet:
@@ -63,10 +64,10 @@ the paydata you collect while using that body, so a wreck pays best.
 | Fresh cells | Dash recharges 25% faster |
 | Ex-military frame | +2 health |
 | Soft soles | Footsteps make no noise |
-| Clean signal | Trace rises 20% slower |
-| Deep pockets | Carries a third weapon |
+| Clean signal | Everything adds 20% less trace |
+| Deep pockets | Carries a second found weapon |
 | Good hands | Reloads 30% faster |
-| Open ports | One extra mod slot |
+| Open ports | One of the four mod slots holds two mods |
 | Hot spare | Survives one killing blow on 1 health |
 | Wired | +1 bandwidth |
 
@@ -77,16 +78,17 @@ the paydata you collect while using that body, so a wreck pays best.
 | Talkative | A stuck advert jingle plays now and then, making noise | +10% |
 | Leaky coolant | Leaves a trail that hounds and hunters follow | +15% |
 | Loud servos | Footsteps make noise | +15% |
-| Faulty gyro | Aim drifts while moving | +20% |
+| Faulty gyro | Shots spread wider while moving | +20% |
 | Bad knee | Dash is 30% shorter | +20% |
 | Known serial | Cameras spot you twice as fast | +20% |
-| Jammed port | One mod slot fewer | +20% |
+| Jammed port | One of the four mod slots doesn't work | +20% |
 | Weak battery | Bandwidth refills 25% slower | +25% |
 | Cracked casing | -2 health | +35% |
 | Ownership dispute | One hunter arrives early on each floor | +35% |
 
 Rules: no perk and fault that cancel out (Soft soles with Loud servos), and
-nothing that relies on telling colours apart.
+nothing that relies on telling colours apart, and nothing that takes aim or
+movement out of the player's hands.
 
 **Showing it.** Each rack card shows the chassis, one green line, one or two
 red lines and the pay bonus. In the world, start with tints, glows and sparks
@@ -133,7 +135,7 @@ tree.
 | Tier | Upgrade | What it does | Paydata |
 |---|---|---|---|
 | 1 | Bandwidth I | +1 bandwidth | 40 |
-| 1 | Quiet hands | Hacks add 25% less trace | 90 |
+| 1 | Quiet hands | Big hacks add half as much trace | 90 |
 | 2 | Bandwidth II | +1 bandwidth | 110 |
 | 2 | Old login | First hack on each floor is free | 140 |
 | 3 | Second program | Carry two programs, not one | 200 |
@@ -154,23 +156,23 @@ tree.
 
 | Tier | Upgrade | What it does | Paydata |
 |---|---|---|---|
-| 1 | Cooling I | Trace rises 10% slower | 50 |
+| 1 | Cooling I | Everything adds 10% less trace | 50 |
 | 1 | Burst upload | Keep 75% of unbanked paydata, not 50% | 80 |
-| 2 | Cooling II | Trace rises 10% slower | 120 |
+| 2 | Cooling II | Everything adds 10% less trace | 120 |
 | 2 | Spare relay | +1 relay charge | 140 |
 | 3 | Floor plan | Exits and one special room shown on arrival | 200 |
-| 3 | Decoy | Drops the trace to zero, once per run | 260 |
+| 3 | Ghost signal | Drops the trace to zero, once per run | 260 |
 
 **Locker.** Opens when Boyle joins. Tier 3 part: Twin smartlink (zone 2 boss).
 
 | Tier | Upgrade | What it does | Paydata |
 |---|---|---|---|
-| 1 | Hot loads I | +8% weapon damage | 50 |
-| 1 | Sidearm choice | Start with any weapon type you've found | 90 |
-| 2 | Hot loads II | +8% weapon damage | 120 |
+| 1 | Hot loads I | +12% weapon damage | 50 |
+| 1 | Off the shelf | Start with a second gun, of any type you've found | 90 |
+| 2 | Hot loads II | +12% weapon damage | 120 |
 | 2 | Leave it out | Remove up to 3 items from the drop pool | 100 |
 | 3 | Fitted | Choose 1 of 3 mods before each run | 220 |
-| 3 | Hot loads III | +8% weapon damage | 260 |
+| 3 | Hot loads III | +12% weapon damage | 260 |
 
 **Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
 
@@ -184,8 +186,8 @@ tree.
 | 3 | Finder's fee | +15% paydata | 240 |
 
 **How much stronger does it make you?** A full tree gives +3 health (5 to 8) and
-+24% damage. Together that's about twice as tough as on day one. The other
-upgrades add choice, information or safety. A very good player could still win
++36% damage. Together that's a little over twice as tough as on day one. The
+other upgrades add choice, information or safety. A very good player could still win
 with an empty van.
 
 **The crew grow too.** In `TEAM.md` each person has three scenes: meet, trust
@@ -224,7 +226,7 @@ secrets were easy to miss for good, so here a step you miss just comes round aga
 - Night shift (lead 2) counts even when you aren't following it, so mercy is
   never wasted.
 - The room a lead needs turns up **within two runs** (every run with *Tip-off*).
-- Lead items take up your second weapon slot until you bank them, so carrying
+- Lead items take up your found-weapon slot until you bank them, so carrying
   one is a real risk.
 
 | # | Lead | Steps | Opens |
@@ -232,7 +234,7 @@ secrets were easy to miss for good, so here a step you miss just comes round aga
 | 1 | **The wrong crate** | See a body shape on the frozen X-ray in Goods-In Scanning. Trace its number in Manifest Servers. Open the Quarantine Cage and get the crate's core to a relay. | **Ghost** chassis |
 | 2 | **Night shift** | Finish Freight without hurting any staff. Next time, the Smuggler's Stash is open, with a note. Bank the parcel inside for its owner. | **Teo** joins and opens the Board |
 | 3 | **Dress code** | Take a staff ID from a guard with no alarm raised. Find a uniform in the Old Locker Room. Leave by the personnel lift wearing it. | **Badge** chassis |
-| 4 | **Still on the payroll** | Find the runner's old login in Manifest Servers. Use it to pull his personnel file from Offices (HR). Open what it points to in zone 3. | **Skeleton Key** program (opens any one door per floor), and the runner's backstory |
+| 4 | **Still on the payroll** | Find the runner's old login in Manifest Servers. Use it to pull his personnel file from Offices (HR). Open what it points to in zone 3. | **Night Supervisor** program (staff and machines in the room obey you for 10 s), and the runner's backstory |
 | 5 | **Someone else's body** | Find another crew's dead body. Bank its memory core. Meet its pilot over comms, then win the race to a vault, or let them have it. | **The rival**: friend (sells rare mods) or enemy (hunts you, drops rare mods) |
 | 6 | **Older than the tower** | Spot the bricked-up stone arch in the Plant. Find the original plans in Offices (Legal). Break through. | **The Old Precinct** floor, as a new choice in zone 1 |
 
@@ -318,13 +320,16 @@ in the game:
    Bandwidth I, Second look, Burst upload.
 4. Lead 3 (**Badge**), because it reuses the guard art.
 
-One change is needed: enemy health and damage are whole numbers now (a guard has
-4), so an 8% damage upgrade would do nothing. Multiply both by 10 first.
+Two number problems to avoid. Enemy health and damage are small whole numbers now
+(a guard has 4), so both need multiplying by 10, as `RUN-GAMEPLAY.md` proposes.
+Damage upgrades also only count when they save a shot: three at +8% would still
+leave a guard needing four sidearm shots. At +12% each, the full set takes it
+from four to three.
 
 ## 9. Links to the other designs
 
-- **Combat and abilities:** what perks, faults and chassis moves do in detail,
-  looting your wreck, and what happens at maximum trace.
+- **In a run** (`RUN-GAMEPLAY.md`): each chassis's ability, wrecks, mods and
+  programs, and what the trace does.
 - **Team** (`TEAM.md`): station owners, the three scenes and the calls.
 - **Story** (`STORY.md`): the plots of leads 4 and 5, and the rescues.
 - **Floors** (`UPPER-FLOORS.md`): where parts and lead rooms sit, the locked
