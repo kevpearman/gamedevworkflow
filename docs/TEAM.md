@@ -21,9 +21,9 @@ body, she brings in **Quill**. The other three are found in the tower.
 | **Boyle**, 50s, sacked freight chief | Weapons | Zone 1, by beating him: he's the boss | Weapon unlocks | Gives the guards a false order |
 | **Stray**, a Shell with no pilot | Nobody knows, including Stray | Zone 3, after beating the boss | A playable body unlike the others | Takes over your body for a few seconds |
 
-The runner has a job as well. He was a comms engineer, so he turns old line
-tools into the **programs**, so hacking
-upgrades happen at his own deck. That avoids adding a second hacker.
+The runner has a job as well. He was a comms engineer, and he turns old line
+tools into the **programs**. Hacking upgrades happen at his own deck, which
+avoids adding a second hacker.
 
 ## 2. How the crew works in play
 
