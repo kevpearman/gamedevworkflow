@@ -7,6 +7,10 @@ one covers who the crew are and what each of them changes in play. It's written
 to fit `STORY.md` direction A ("Still at Work"), which Kev picked for now on
 23 Dec. The crew itself hasn't been approved.
 
+**[SECRET]** marks anything that rests on what the runner is hiding. Kev wants
+him to have a secret but will choose it later, so the clinic phone line is only a
+working example. Change these parts when he picks.
+
 ## 1. The line-up
 
 Two people are aboard from the opening. The runner is at home when the first
@@ -82,6 +86,7 @@ without a menu:
 - **Who:** drove the Spire's staff shuttle for 20 years, until the route was
   automated. The van is the last shuttle, bought at auction with the runner's
   money and her licence. She thinks the money was his savings.
+  **[SECRET]**
 - **Manner:** calm and dry. She talks about the trace like traffic.
 - **Wants:** her half of the van paid off, and to stop parking near that building.
 - **Contradiction:** says she'll drive off without anyone who's late. She has
@@ -114,7 +119,7 @@ without a menu:
   through he's left the stash open, with a note.
 - **Hook:** the longer he helps, the more he risks. Around zone 3 he goes
   quiet, and an optional rescue brings him to the van for good.
-- **With the runner:** every fine on Teo's account went down a line the runner
+- **With the runner [SECRET]:** every fine on Teo's account went down a line the runner
   kept working for years. He never asked what it carried. Teo doesn't know at
   first.
 - **Line:** "Crate on your left. Don't ask what I signed it in as."
@@ -167,19 +172,19 @@ without a menu:
   Teo opens a lift, Boyle sends up one heavy weapon and Stray fights beside you. You can win without any of them.
 - **Cross-talk:** a few exchanges fire when two of them are aboard. The best
   pairs are Boyle and Teo (the missing stock), Quill and Stray (the wall) and Teo and
-  the runner (the fines).
+  the runner (the fines, **[SECRET]**).
 
 ### How they fit "Still at Work"
-Years ago the runner connected a room at the staff clinic, heard a copied voice
+**[SECRET]** Years ago the runner connected a room at the staff clinic, heard a copied voice
 ask what time it was, and took the company's money to keep quiet. He didn't
 know they had copied him too. He hides this from the crew until his copy tells
 them, after the R&D boss.
 
-- **Mags takes it worst.** Joan could be in there too, and he had heard enough
+- **Mags takes it worst [SECRET].** Joan could be in there too, and he had heard enough
   to guess. The van, her home, was bought with that money. The driver who never
   leaves anyone behind finds out that he did. This is the crew's main
   conflict, and it leads straight into fetching Joan.
-- **Quill suspects first**, from the scan marks, and has to decide whether to
+- **Quill suspects first [SECRET]**, from the scan marks, and has to decide whether to
   warn Mags.
 - **Teo** learns there's a copy of him, which will keep working his debt off.
 - **Boyle** realises what he was signing for.
@@ -190,10 +195,12 @@ Crew are living people outside the tower or getting out of it (apart from
 Stray). Rescued staff are voices on the van's rack, and `STORY.md` owns them.
 
 ### Tone
-Kev hasn't settled how funny the game is. These people are written for the
-story thread's suggestion: B-movie action played straight, with dry crew banter.
-Nobody in the van knows they're in a comedy. If Kev wants it grittier, only the
-lines change, not the people.
+Agreed by Kev, 23 Dec: B-movie action played straight, with dry crew banter.
+Nobody in the van knows they're in a comedy.
+
+**Whatever the secret turns out to be,** the crew needs three things from it: it
+lets somebody down, Mags has a personal reason to mind most, and the runner
+could have said so sooner.
 
 ## 5. What it costs to build
 
