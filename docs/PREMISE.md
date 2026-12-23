@@ -43,8 +43,8 @@ This is the working premise for the first game. The detailed draft design is in 
 - **A big boss at the top**, in the spirit of Streets of Rage 3 and Final
   Fight. Candidates: the tower's AI, or the corp leader in a super robot
   (RoboCop / ED-209 energy). Still open.
-- *Why* the runner climbs is still open. Kev wants something more
-  interesting than the first pitch (an implant kill-switch).
+- **Why the runner climbs (agreed for now, 23 Dec):** to rescue a copy of himself
+  that the company has kept working since he left. See `STORY.md`.
 
 ## Model needs this implies (for Tripo)
 Proxy body (base chassis), corp security guards, drones, turrets,

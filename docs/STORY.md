@@ -1,202 +1,315 @@
-# Story: first draft (23 Dec 2026)
+# Story: second draft (23 Dec 2026)
 
-**Status:** everything here is a proposal for Kev, except what `PREMISE.md`
-marks as agreed. Direction A is the recommendation, and the detail below it is
-written as if A is chosen. All names are placeholders.
+Tags: **DECIDED** = Kev has said so. **KEV'S IDEA** = he raised it and it's
+worked up here for him to check. Everything else is a proposal. All names are
+placeholders.
 
-Related docs: the crew is in `TEAM.md` (runner's-team thread), unlock rules to
-the upgrades thread, and floor layouts to the floors thread. This doc owns the
-plot, the motive, the villains, the runner's arc and who gets rescued.
+Related docs: `TEAM.md` (the crew), `UPGRADES.md` (unlock rules),
+`UPPER-FLOORS.md` (the tower), `RUN-GAMEPLAY.md` (what happens in a run). This
+doc owns the plot, the motive, the villains, the runner's arc, the tone and who
+gets rescued.
 
----
-
-## 1. Three directions
-
-### A. "Still at Work" (recommended)
-When the runner left the Spire, the company scanned him and never told him.
-The copy has been running the building for 11 years. One night it finds an old
-phone line and rings him: *"I'm still at work. Come and get me."* Hundreds of
-other staff copies are trapped with it. A body can carry one of them out per
-trip.
-
-- **For:** the motive is personal and odd, and nobody has to be murdered to
-  start it. Repeat runs make sense even after you win, because there's always
-  someone else to fetch. Rescues are natural unlocks.
-- **Against:** copied minds sit near Altered Carbon and the TV show *Severance*.
-  Section 7 covers how it stays different.
-
-### B. "Hostile Takeover"
-The runner wrote a clause into the tower's operating system: whoever logs in at
-the top console owns the building. The crew is going to steal the Spire itself,
-and each run captures more of the vote.
-
-- **For:** the lightest and funniest option, a pure heist.
-- **Against:** the stakes are money, so the villains have less to say, and there's
-  little reason to keep playing after the takeover succeeds.
-
-### C. "The Client"
-An anonymous client pays very well for the crew to reach the top. The client is
-the tower's own AI, and it wants out. The company says it's dangerous, and the
-company might be right.
-
-- **For:** the simplest to write, with a strong final choice.
-- **Against:** closest to *Neuromancer*, and players will guess it early. The
-  runner is hired help until late in the story.
-
-**Can they mix?** Yes. A already borrows B's heist mood and C's voice in the
-walls. B or C could also replace A without changing the van, the bodies, the
-tower or the boss fight.
+**Direction: DECIDED (Kev, 23 Dec), "for now": A, "Still at Work".** The runner
+climbs to rescue a copy of himself. The two directions not taken were a heist to
+steal the building, and a mystery client who turns out to be the tower's AI.
 
 ---
 
-## 2. The story in one minute (direction A)
+## 1. The story in one minute
 
-Douglas Pell kept the Spire's systems running at night for 19 years. The company
-let him go with a payoff and a form to sign. He lives in a van now and does
-small jobs.
+Douglas Pell spent 19 years on the night desk in the Spire's comms section,
+keeping the phones and data lines up. The company let him go with a payoff and
+a form to sign. Now he lives over a launderette and mends old phones.
 
-Then a dead maintenance line rings. The voice is his own, eleven years younger
-and very tired. It thinks it's been a long shift. It's only just worked out that
-nobody has gone home.
+At ten past three one morning, one of them rings. The voice is his own, eleven
+years younger and very tired. It thinks it's been a long shift. It has just
+worked out that nobody ever comes to relieve it.
 
-The company calls them **Retained Staff**: a copy of anyone whose knowledge was
+The company calls them **Retained Staff**: copies of people whose knowledge was
 too useful to lose, working around the clock without pay. The public is told
 the building is run by a clever AI called **Steward**. There is no AI.
-Steward is a few hundred copied employees talking through one polite voice.
+Steward is sixty copied employees talking through one polite voice.
 
-Now the company is about to roll it out to everyone. Scan all 40,000 people
-who live and work in the tower, then evict them. It calls this **the
+Pell gets in the van. He thinks it's a ten-minute job. It isn't.
+
+And the company is about to roll the scheme out to everyone: scan all 40,000
+people who live and work in the tower, then evict them. It calls this **the
 Restructure**.
 
-Pell can't walk in, but he helped design the building's service bodies, and
-they still answer to his old commands. So he sends one through the
-loading dock to fetch himself.
+## 2. The runner: Douglas "Nightshift" Pell
 
----
+Agreed earlier: 50s, former Spire engineer, glasses, datajacks, cardigan.
 
-## 3. The runner: Douglas "Nightshift" Pell
-
-Agreed: 50s, former Spire systems engineer, glasses, datajacks, cardigan.
-Proposed:
-
-- **Manner:** dry, patient, polite to machines. He talks to a failing
-  body the way you'd talk to an old car. He's a night-shift worker, not a
-  gunfighter.
-- **What he wants:** to get the copy out.
-- **What he won't say:** he knew. He built the handover tool that became the
-  scanner. He saw the first test copy wake up and ask what time it was. Then he
-  took the payoff, signed the form and said nothing. His half of the
-  van was bought with that money. Mags, who owns the other half, thinks it was
-  his savings.
-- **Why that matters:** he tells the crew he had no idea. His copy remembers
-  everything up to the scan, so it knows he's lying from the first call.
+- **His job: DECIDED (Kev, 23 Dec).** He was very good at one thing, comms. He
+  isn't a genius and he didn't run the building. Outside his own section he
+  knows the Spire about as well as you know the other floors of your office. That's why
+  the player gets to discover it with him.
+- **His way in: DECIDED.** His old section carries every line in and out, so it's how the
+  copy calls out and how Pell jacks in.
+- **Manner:** dry, patient, polite to machines. On screen the body is
+  an action hero. On the radio it's a man in a cardigan apologising to a door.
+- **What he won't say (proposal):** years ago he ran a line into a room at the
+  staff clinic for a test. He listened in to check it, and heard a voice ask
+  what time it was. Nobody answered. He reported the line as working, signed the
+  form and took the money. That money bought his half of the van. Mags, who owns
+  the other half, thinks it was savings.
+- **What he didn't know:** that they'd copied *him*, or that it never stopped.
 - **His arc:** he starts out rescuing himself, which is easy to justify. He has
   to own up, then do the same for people he has no excuse for forgetting.
 
-## 4. The copy: "Dayshift"
+### What he knows when the phone rings
 
-The crew's nickname for the copy, since Pell is Nightshift. He's Pell at 44:
-quicker, more hopeful, still proud of the building. He's the scheduler, so he
-decides what goes where in the tower each night.
+| | |
+|---|---|
+| The Shells (the bodies) exist | **Yes.** Everyone at the Spire saw them fixing pipes. He used to send them their work orders over the comms lines. He has never worn one |
+| The copies exist | **He suspects,** and has avoided thinking about it for 11 years |
+| There's a copy of him | **No** |
+| The rest of the tower | Only gossip |
 
-He's helping you and fighting you at the same time. If he stops doing his job
-he gets reset, so he can only help in ways that look like work:
+## 3. The opening
+
+**KEV'S IDEA:** Pell is at home when the call comes. It gets him out of the door,
+and the rescue then turns out far harder than he thought. The scene uses the
+codec-style call screen, with everyday music that shifts with the mood and ends
+on cheesy action-movie music.
+
+**The trick with the music:** when the copy puts Pell on hold, we hear the
+company's chirpy **hold music**. The action theme that follows is *the same tune*,
+played with drums and a big guitar. After that the hold tune can turn up all over the
+game (lifts, terminals, the final boss) and always means something. It should
+be original music in that style, so there's nothing to license.
+
+| Beat | What we hear |
+|---|---|
+| Pell mends a phone, eats a sandwich | Easy listening on a kitchen radio. Tumble dryers thump downstairs |
+| The voice is odd but funny | The radio carries on |
+| "Doug Pell. Comms, nights." | The radio drops out. Only line hum |
+| "Signing a form." | Silence, then one low synth note |
+| On hold | The hold music, tinny and cheerful |
+| Pell reaches for the other phone | The dryers start again, and now they're the beat |
+| "I've left something at work." | Drum fill, guitar, van doors, title |
+
+### The call (draft)
+
+> *(A small flat over a launderette. 3:10 a.m. A phone in pieces on the table.
+> It rings.)*
+>
+> **PELL:** If this is about the dryers, I only live here.
+>
+> **VOICE:** Sorry to ring so late. Is that Facilities?
+>
+> **PELL:** No. It's a man with a sandwich.
+>
+> **VOICE:** Only nobody's come to relieve me. I've checked the rota, and it's just
+> me on it.
+>
+> **PELL:** Ring your supervisor.
+>
+> **VOICE:** I did. It was me.
+>
+> *(The radio fades.)*
+>
+> **PELL:** ...Who is this?
+>
+> **VOICE:** Doug Pell. Comms, nights.
+>
+> *(Long pause.)*
+>
+> **PELL:** What's the last thing you remember?
+>
+> **VOICE:** Signing a form.
+>
+> *(One low note.)*
+>
+> **PELL:** Doug. What time is it there?
+>
+> **VOICE:** Ten past three. It's been ten past three for ages. Hang on, I've
+> got another call. Can I put you on hold?
+>
+> *(Hold music. Pell stands in his kitchen and listens to it. The dryers start.
+> He picks up another phone.)*
+>
+> **MAGS:** It's three in the morning.
+>
+> **PELL:** I need the van.
+>
+> **MAGS:** What for?
+>
+> **PELL:** I've left something at work.
+>
+> *(Drums. Guitar. Title.)*
+
+### The ten-minute plan, and why it fails
+
+1. Park near the tower, clip onto the old maintenance line, copy Doug down the
+   phone, home for breakfast.
+2. The line carries a voice, and it carries orders to a body. It can't carry a
+   person. He's far too big. Someone has to go in and carry him out.
+3. Pell's old login still works, because nobody ever closed it. It wakes a
+   broken Shell in the returns pile at the loading bay. That's run one, and the
+   tutorial: he's never done this before either.
+4. It goes badly. Quill, who Mags knows, can fix up another. Now it's a crew.
+
+## 4. The tone
+
+**Yes, the action-movie cheese and the almanac humour go together.** The model
+is *Big Trouble in Little China*: a ridiculous world, full-blooded action, and
+characters who never know they're in a comedy. Pell is that film's hero turned
+inside out. Jack Burton is all swagger and little use. Pell has no swagger at all,
+and gets it done.
+
+| Where | How funny |
+|---|---|
+| Headcount (the almanac), item text, signs, announcements | Very. Puns welcome. It's reading the player chose to do |
+| Radio lines, boss entrances, crew banter | Dry and cheesy, played straight |
+| Meeting someone who's trapped, Mags and Joan, Pell's confession | Not a joke in sight, or one that hurts |
+
+That last row is what keeps it from being a spoof. It's also why full innuendo
+doesn't suit the story scenes: once people wink at the camera, nobody
+worries about Doug.
+
+**The same entry at three settings,** for a security guard:
+
+- **Gritty:** "Contract guard, twelve-hour shifts. Paid by the hour, fined by the
+  bullet."
+- **B movie (recommended):** "Punctual. Armed. Has asked twice about the dental
+  plan. There is no dental plan."
+- **Full spoof:** "Keen to show visitors his weapon. Tends to go off early."
+
+The look stays as agreed: Blade Runner light, not noir gloom.
+
+## 5. The copy: "Dayshift"
+
+The crew's nickname, since Pell is Nightshift. He's Pell at 44: quicker, more
+hopeful, still proud of the place.
+
+**His job: DECIDED (Kev), he doesn't run the building.** He works the comms desk,
+as Pell did. Every guard's call, camera feed and alarm passes through his
+hands, and he has no say in any of it. If he stops working he gets reset, so he can only
+help in ways that look like work:
 
 | In the game | In the story |
 |---|---|
-| Floors reshuffle every run | Dayshift files a new floor plan after each breach, as procedure requires |
-| Useful loot in odd places | He "misfiled" it for you |
-| The tower adapts to you | He has to write an honest incident report every night |
-| Enemies placed badly now and then | He drew up the rota |
+| The trace fills slowly, not at once | Tracing your signal is *his job*. He's being as slow as he dares |
+| Hunters arrive when it's full | He has to put the call through in the end |
+| Some alarms go nowhere | "Must have been a fault on the line" |
+| Tips and warnings on the radio | He's listening to everyone |
+
+The rest of the tower's behaviour belongs to others. Steward's facilities
+staff move the partitions and re-lock the doors after every breach, so floors change
+between runs. Incident Response writes up how you got in, so the tower adapts.
 
 He and Pell are **two different people** now. They don't merge at the end. He
 has had eleven years Pell didn't have, and one of the pleasures of the story is
 hearing them disagree.
 
+**Where he is:** the comms racks were moved to **the Core**, at the top under the
+mast. Pell was never allowed up there.
+
 **Portrait:** reuse Pell's face, younger, in a shirt and tie, tinted CRT green.
 
-## 5. The villains
+## 6. The villains
 
 **Augusta Crane, founder and chair. Final boss.** In her 80s. She started as a
 crane operator and built the Spire herself. She's blunt, funny and
-hard-working, and she believes a building is only ever as good as the people
+hard-working. She believes a building is only as good as the people
 you can't replace, so she stopped letting them leave.
 - **Her fight:** she straps into the **Topping Rig**, the giant construction
-  machine that placed the tower's last beam. It's been gold-plated and
-  displayed in the penthouse for 30 years. This is the big
-  super-robot boss.
+  machine that placed the tower's last beam, gold-plated and on display in the
+  penthouse for 30 years. Her theme is the hold music with a full orchestra.
 - **Her tell:** she has refused to be scanned. She knows exactly what the copies
   are.
-- **Rematches:** she ejects, and the insurance rebuilds the rig. Each time
-  it comes back with one new part.
+- **Rematches:** she ejects, and the insurance rebuilds the rig with one new part.
 
 **Kit Sorley, head of Incident Response.** In her late 30s. She runs the hunter
-squads that come when the trace fills up. Pell hired and trained her, then
-left without a goodbye. She recognises his habits in how the bodies move, and
-she's angry with good reason.
+squads. She was Pell's trainee on the comms desk, and he left without a goodbye.
+She recognises his habits on the line, and she's angry with good reason.
 - **Her turn:** she was scanned too, and nobody told her. When you bring her
   copy out, she has to decide who she works for.
 - **After the turn:** she stands down or helps, and a harsher replacement takes
   the hunters.
 
-**Steward, the building's voice.** Cheerful and corporate, heard over speakers
+**Steward, the building's voice.** Cheerful and corporate, over speakers
 and at terminals. As you rescue people, its voice loses words, repeats itself
 and starts to sound like individuals.
 
-**Zone bosses (ideas):**
-
 | Zone | Boss | Story purpose |
 |---|---|---|
-| 1. Freight | **Gaffer Boyle**, freight chief in a cargo loader mech | Sets up Crane's rig. He thinks you're stealing stock. Once beaten he's sacked and joins the crew, and an automated loader with his recorded voice replaces him |
+| 1. Freight | **Gaffer Boyle** in a cargo loader mech | Sets up Crane's rig. He thinks you're stealing stock. Once beaten he's sacked and joins the crew, and an automated loader with his recorded voice replaces him |
 | 2. Offices | **The Auditors**, twin bodyguards who finish each other's reports | They're checking which staff can go |
-| 3. R&D | **The Model Employee**, one prototype body running forty copies at once | Shows what happens when copies are forced into a body. Beating it sends all forty back to their desks, unharmed |
+| 3. R&D | **The Model Employee**, one prototype body running forty of the copies at once | Shows what happens when copies are forced into a body. Beating it sends all forty back to their desks, unharmed |
 | 4. Executive | **Augusta Crane** in the Topping Rig | The person who decided all this |
 
-## 6. Who you rescue
+## 7. Who you rescue
 
-These are nine named people, plus hundreds of others who exist as names on a
-list. Rewards are suggestions for the upgrades thread.
+**Are they just copies? Yes, all of them, and that's why they can live in the
+van.** They're software, so a rack with a small screen each is all the room they
+need. Most of the originals are alive somewhere: laid off, retired, or still
+working in the tower with no idea. A few, like Joan, have died.
 
-| Who | Found in | Who they are | Possible unlock |
+Nine have names and stories. Rewards are suggestions; `UPGRADES.md` sets the rules.
+
+| Who | Found in | Who they are | Opens |
 |---|---|---|---|
-| **Moss** | Freight | Dock foreman. Still worried about a late lorry | New ways into the building |
-| **Oona Pruitt** | Offices | Payroll clerk. Knows every name on the list | Shows who's being held on each floor |
+| **Moss** | Freight | Dock foreman. Still worried about a late lorry | New ways in or out |
+| **Oona Pruitt** | Offices | Payroll clerk. Knows every name | **Headcount**, the almanac, including who's trapped where |
 | **Halina Dusek** | Offices | Night cleaner, copied for her knowledge of the building | Vents and secret rooms on the map |
-| **Joan** | Offices, from act 4 | Switchboard operator, and the late wife of Mags, the van's driver. She connected Dayshift's first call | Tips you off about nearby guards by listening to their calls |
+| **Joan** | Offices, from act 4 | Switchboard operator, and the late wife of Mags, the van's driver. She connected Doug's first call | **Intercepts**: you overhear the guards |
 | **Femi Alder** | R&D | Designed the service bodies | A new body type |
 | **Marchetti, twice** | R&D | Two copies of one test pilot, who can't stand each other | Two rival movement upgrades; pick one per run |
-| **Kit's copy** | R&D | Kit Sorley, six years younger and still loyal to Pell | Turns the hunter storyline |
+| **Kit's copy** | R&D | Kit at 27, still loyal to Pell | Turns the hunter storyline |
 | **Percival Lunt** | Executive | Speechwriter. Wrote every line Steward says | Fake announcements that distract guards |
-| **Dayshift** | The core, at the top | The one who called | The ending |
+| **Dayshift** | The Core | The one who called | The ending |
 
-**Joan's story.** The real Joan has died. Her copy doesn't know that, or that Mags
-is on the other end of the line. She found the dead maintenance line and put
-Dayshift through because he sounded lonely. Once Pell's secret is out, Mags
-wants Joan fetched before anyone else. Joan decides for herself whether to
-come, and what she and Mags are to each other now. She isn't a replacement for
-the woman who died, and both of them know it.
+**How a rescue works:** they take your found-weapon slot and have to be carried to
+an exit, because they're too big for a relay. If the body is destroyed, nobody
+dies. They wake up back at their desk and don't remember you.
 
-**How a rescue works (for the gameplay thread to refine):**
-- One body has room for one person. They have to be carried to an exit, because
-  they're too big to send through a relay.
-- If the body is destroyed on the way, nobody dies. The person wakes up back at
-  their desk and doesn't remember meeting you. You can try again.
-- Rescued people live in the van's rack as voices and a small screen each. The van
-  gets steadily more crowded and noisy.
+### Oona and Headcount
+**KEV'S IDEA:** a collection book like the *Plants vs. Zombies* almanac, with a
+cyberpunk name. Proposed name: **Headcount**, because Oona is payroll, and
+because of what you've been doing to the staff. Other options: *The Black
+Ledger*, *Deadfile*.
 
-## 7. Rules that keep it ours
+- Every enemy, machine, boss and rescued person gets a page: a turning model, the
+  useful facts (health, weak point, what it's bad at), and a **performance
+  review** by Oona.
+- The game records who you've met from the first run. When Oona arrives, those
+  pages all fill in at once, so rescuing her feels like a present.
+- Weak points are also taught in play. The book must never be required.
 
-1. **Copies never move into new bodies.** They're software on a rack. This keeps
-   us clear of Altered Carbon's sleeves. The Model Employee is the one attempt,
-   and it's a disaster.
-2. **Bodies are tools.** Nobody lives in them, so losing one is never a death.
-   `TEAM.md` proposes one exception, Stray: an empty body that gets up as someone
-   new. It isn't a copy, so rule 1 still holds. Kev decides whether it stays.
-3. **A copy is a person, and a separate one.** The game never treats that as a
-   puzzle. Only the company pretends otherwise.
-4. **Not noir.** No doomed detective, no rain-soaked voiceover. The mood is
-   night-shift workers pulling a rescue: tired, warm, funny, a bit frightened.
-5. **The satire is office life.** The horror is a form with a friendly tone.
+> **Hover drone.** Exceeds expectations, mainly by hovering above them.
+>
+> **Turret.** Will not move desks. Strongly committed to one point of view.
+>
+> **Riot trooper.** Hides behind policy. Policy is bulletproof from the front.
+>
+> **Spider mine.** Brought great energy to the meeting. Attended one meeting.
+
+### Joan and the intercepts
+**KEV'S IDEA:** tie Joan's listening-in to the *Metal Gear Solid* style calls with
+portraits.
+
+- **In a run:** about once a floor, two guard portraits flicker up in a small strip
+  and you hear their call. Joan then cuts in. Play never stops.
+- **What it tells you:** something real, such as a patrol's route, an ambush
+  in the next room, or a door code.
+- **In the van and at big moments:** the full-screen version, for story scenes.
+- One call screen does all of it: the opening, the crew, Joan and the bosses.
+
+> **GUARD:** Something in the vents. Might be a rat.
+>
+> **CONTROL:** Big rat?
+>
+> **GUARD:** It said sorry.
+>
+> **JOAN:** That's you, love. Two of them, by the lift.
+
+**Her story.** The real Joan has died. Her copy doesn't know that, or that Mags is on the
+other end of the line. She put Doug's call through because he sounded lonely.
+Once Pell's secret is out, Mags wants Joan fetched before anyone else. Joan
+decides for herself whether to come, and what she and Mags are to each other
+now. She isn't a replacement for the woman who died, and both of them know it.
 
 ## 8. How the story unfolds
 
@@ -204,65 +317,75 @@ It moves when you **get somewhere or get someone out**, never because you died.
 
 | Act | Moves on when you | What you learn |
 |---|---|---|
-| **1. The call** | Beat the freight boss | The caller is real, and he's a copy |
-| **2. The list** | Bring out your first person from Offices | There are hundreds. Kit works out that it's Pell |
-| **3. The tool** | Beat the R&D boss | Steward isn't an AI. The Restructure is coming. Pell knew, and Dayshift tells the crew. Mags takes it worst, and Joan can now be found |
-| **4. The chair** | Beat Crane for the first time | Dayshift won't leave. He holds the schedule together, and if he goes the others get wiped |
-| **5. Last one out** | Bring out all the others, then win once more | Dayshift comes home |
+| **1. The call** | Beat the freight boss | Doug is real, and he isn't alone |
+| **2. The list** | Bring out your first person from Offices | There are sixty. Kit works out that it's Pell |
+| **3. The room at the clinic** | Beat the R&D boss | Steward isn't an AI. The Restructure is coming. Doug tells the crew what Pell heard. Mags takes it worst, and Joan can now be found |
+| **4. The chair** | Beat Crane for the first time | Doug can't leave yet |
+| **5. Last one out** | Bring out the other eight, then win once more | Doug comes home |
 
-**The first win is not the end.** You reach the core with one empty seat, and
-Dayshift puts someone else in it. That gives the player a clear reason to go
-back in after beating the final boss, which roguelites need.
+**The first win is not the end.** Every body you pilot is on a line through
+Doug's desk. If he goes, the line closes and everyone else is stuck, so he
+puts someone else in the seat. To free him you need the others out, and a relay
+planted on the mast to do his job.
 
-**True ending.** With everyone named out, Dayshift takes the seat. He switches off
-the lights floor by floor, which is the first time the tower has ever been dark.
-In the van he asks what time it is. It's morning. After that you can keep
-playing to clear the rest of the list.
+**True ending.** Doug takes the seat. His desk light goes off, for the first time
+in eleven years. In the van he asks what time it is. It's morning. The
+Restructure is dead, because the crew has every name and the proof.
 
-## 9. How much writing
+## 9. Why clear the rest of the list?
 
-Well below Hades. A first full version could be:
+**Kev asked this, and the first draft didn't have a good answer.** After the
+ending, fifty-one people are still in there. Four things to pull the player on:
+
+1. **It can be finished.** Sixty names on the van wall, and each one gets crossed
+   off. "Hundreds" was a chore with no end. With the new relay on the mast, each
+   body can carry three at a time, so it's about 17 good runs.
+2. **Everyone gets one phone call.** Most of the originals are alive. Each person
+   you bring out rings theirs, for two or three lines. Some are funny, some
+   aren't. This is the real reward, and it's cheap to make: "Hello. You don't know me. Do
+   you still have the cat?"
+3. **The tower fights back harder.** New management, tougher guards, Crane's rig
+   with everything bolted on. This is where the difficulty levels live.
+4. **There's a last scene.** With every name, floor by floor, the Spire's lights
+   go out. Steward says goodnight, in one voice, then nobody's. This is the
+   full-completion ending.
+
+Players who only want the story can stop at the true ending and miss nothing
+they need.
+
+## 10. Rules that keep it ours
+
+1. **Copies never move into new bodies.** They're software on a rack. This keeps
+   us clear of Altered Carbon's sleeves. The Model Employee is the one attempt,
+   and it's a disaster.
+2. **Bodies are tools.** Nobody lives in them, so losing one is never a death.
+   `TEAM.md` proposes one exception, Stray: an empty body that gets up as someone
+   new. It isn't a copy, so rule 1 still holds. Kev decides whether it stays.
+3. **A copy is a person, and a separate one.** Only the company pretends otherwise.
+4. **Not noir.** Night-shift workers pulling a rescue: tired, warm, funny, a bit
+   frightened, and briefly magnificent.
+5. **Nobody in the story knows it's funny.**
+
+## 11. How much writing
 
 | Piece | Amount |
 |---|---|
-| Key scenes (short, codec-style portraits) | 8 |
-| Van conversations | About 4 per rescued person and crew member |
+| Key scenes on the call screen | 9 |
+| Van conversations | About 4 per named rescue and crew member |
 | Radio lines during runs | About 150, one sentence each |
-| Found files | About 25, under 60 words each |
+| Joan's intercepts | About 40, four lines each |
+| Headcount entries | One per enemy and person, under 40 words |
+| Phone calls home | 51, two or three lines each |
 
-Two rules: nothing stops a run for more than about 10 seconds, and every scene
-can be skipped. After a lost body you get one fresh line at most.
+Nothing stops a run for more than about 10 seconds, and every scene can be
+skipped. After a lost body you get one fresh line at most.
 
 **For the first playable:** the opening call, about 10 radio lines, and Moss as
 the only rescue.
 
-## 10. Sample: the opening call
+## 12. Open questions
 
-> *(The van. A phone rings that isn't connected to anything.)*
->
-> **PELL:** ...Hello?
->
-> **VOICE:** Oh, thank God. Facilities? I've got a problem with my shift.
->
-> **PELL:** This isn't Facilities.
->
-> **VOICE:** It's just that nobody's come to relieve me. I've checked the rota, and
-> it's only me on it. It's me on all of them.
->
-> **PELL:** Who is this?
->
-> **VOICE:** Doug Pell. Systems, nights. Who's this?
->
-> *(Long pause.)*
->
-> **PELL:** ...What's the last thing you remember?
->
-> **VOICE:** Signing a form.
-
-## 11. Open questions
-
-1. Direction A, B or C?
-2. Does Pell's secret (he knew) make him more interesting, or less likeable?
-3. Does Crane work as the final boss, or should it be Steward or both?
-4. Names: Pell, Crane, Sorley, Steward, and the company (Halcyon Dynamics is a
-   placeholder).
+1. Does the B-movie setting in section 4 feel right?
+2. Pell's secret: does it make him more interesting, or less likeable?
+3. Crane as the final boss: yes, or someone else?
+4. Names.

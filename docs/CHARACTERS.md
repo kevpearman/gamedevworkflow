@@ -7,9 +7,9 @@ and **the Shell** (the remote body you play in the tower).
 
 ## The runner: the ex-insider (agreed 19 Dec)
 
-- In their 50s. A former systems engineer at the Spire who knows the
-  building's guts, which is why they can breach it at all. Why they left is
-  open (it's a story hook).
+- In his 50s. He spent 19 years in the Spire's comms section, and was very good at
+  that one job. He doesn't know the rest of the building (Kev, 23 Dec). His old
+  section's lines are how he jacks in. Name and story: `STORY.md`.
 - Look: wire-frame glasses, two chrome datajack ports at the temple, a worn
   knit cardigan over a work shirt, a homebuilt cyberdeck covered in tape and
   cables, tired, sharp eyes.
