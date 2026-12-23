@@ -269,6 +269,28 @@ riding drops out. It threatens the thing that makes us different. It must
 
 **Hunter squad:** a lead with a rail gun, a hound and a jammer.
 
+### Vacancies: enemies you cause
+
+Kev's idea: rescue someone, and the company fills their job with something nastier
+(`STORY.md` section 9). Each one is a new question, never more health, and each
+machine can also be used by you. They replace an enemy in the room budget, so rooms
+get trickier and not more crowded.
+
+| After you rescue | You start meeting | The question | How you see it coming | How you use it |
+|---|---|---|---|---|
+| **Moss** | **Driverless loader** (2): follows its lane and never stops | Are you standing in the road? | Lane lights up, horn, 1 s | Ride it, or lure guards into the lane |
+| **Halina** | **Vent sweeper** (1): patrols the crawl routes | Is your secret way still safe? | Brushes heard two turns away | Ride it through the vents, unseen |
+| **Femi** | **Company Shell** (2): an armed body like yours. It dashes, and detonates when it dies | Can you beat your own tricks? | Red optic; 3 s of flicker before the blast | Shove it into its friends as it goes |
+| **Percival** | **Auto-announcer**: calls in one extra patrol per fight | Can you shut it up? | Chime, then it names the door they'll use | It gives away where guards are. Hack it to send the patrol elsewhere |
+
+Only the floors where they make sense get them: loaders in freight areas, sweepers
+wherever there are vents. Company Shells can turn up from zone 3.
+
+**Marchetti, the rival hunter.** Meets you at most once a run, in place of a
+hunter squad's lead. He has the same two dash moves you can unlock from his copies,
+so fighting him shows you what they do. At a third of his health he leaves, and he
+remembers: next time he opens with a counter to the weapon that hurt him most.
+
 ### Fair-fight rules
 
 1. **Two shooters at once**, three in a large room. The others reposition.
@@ -386,7 +408,9 @@ small portrait strip while you keep playing, and it holds one true tip.
   lost under gunfire.
 - **The tip is always about something you haven't reached yet:** a patrol route,
   an ambush next door, or a door code.
-- **It marks the map as well**, so missing the words doesn't lose the tip.
+- **It marks the room on the map**, so missing the words doesn't lose the tip. The
+  exact detail stays in the call, since the guards change their codes once
+  Joan is gone.
 
 ## 13. First boss: the cargo loader
 
