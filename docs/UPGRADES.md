@@ -262,10 +262,34 @@ Rules:
 | **Halina** | Offices | Vents and secret rooms on the map |
 | **Femi** | R&D | The Carrier chassis |
 | **Marchetti, twice** | R&D | Two dash variants: pick one per run |
-| **Kit's copy** | R&D | Changes how the hunters behave |
+| **Kit's copy** | R&D | The first hunter squad each run lets you go |
 | **Joan** | Offices, once the zone 3 boss is beaten | **Intercepts:** about once a floor you overhear a guard call with a real tip |
 | **Percival** | Executive | A fake-announcement program that draws guards away |
 | **Dayshift** | The Core, once the other eight are out | The true ending |
+
+### Vacancies: what each rescue costs
+
+**Kev's idea (23 Dec):** take someone out and the company replaces them with
+something nastier. It starts on the next run. Three rules:
+
+1. **A rescue gives more than it costs.** The replacement never takes away the
+   thing you just unlocked.
+2. **It brings something new to deal with,** not the same guards with more health.
+3. **You see it coming.** The job advert goes up in the van as soon as you know
+   where the person is, so you can choose who to fetch first.
+
+| You take out | You get | The vacancy is filled by | Why it's still worth it |
+|---|---|---|---|
+| **Moss** | An extra exit | Automated loaders that don't stop for people | They flatten guards too, and you can ride them |
+| **Oona** | Headcount | An automatic bonus scheme: one Employee of the Month per floor, with better kit | Headcount says where, and they drop extra paydata |
+| **Halina** | Vents and secret rooms on the map | Cleaning robots that patrol the vents | Her map shows their rounds as well |
+| **Femi** | The Carrier | Armed Shells on the company's side | They're Shells, so you can jump into one |
+| **Marchetti, twice** | Two dash variants | The original Marchetti, a hunter who uses whichever dash you didn't pick | You know the move before it's used on you |
+| **Kit's copy** | The first hunter squad each run lets you go | A stricter captain, once Kit changes sides, who hides one hunter among the staff | One squad fewer, and Headcount marks impostors |
+| **Joan** | Overheard tips | An automatic switchboard: a wall phone rings to call for backup, and you have a few seconds to stop it | Her tips stay complete, and she says which phone |
+| **Percival** | Fake announcements | An automatic announcer that sends guards to your room | It says out loud where it's sending them |
+
+After the true ending the other fifty-one share the Heat steps in section 7.
 
 ### Headcount, the almanac
 
@@ -286,6 +310,13 @@ rescuing Oona. The name and the entries are in `STORY.md`. How it fills:
   while the van's board stays the map for leads.
 - **A full page gives information, never power,** such as exact health and what
   a thing is weak to. Collecting is for its own sake, so nobody has to grind it.
+- **Tidbits (Kev's idea):** interesting characters have three blanked-out lines
+  on their page. One clears when you meet them, one from something you find, one
+  from something you do. About 20 characters makes 60 small unlocks, or two a
+  run up to the true ending.
+- **Tidbits work before Oona too.** Until she arrives they're scraps pinned to
+  the van's board, and she files them. Otherwise the early runs, which need small
+  rewards most, would have none you can read.
 - **Blank silhouettes** show what's still out there, which is a hint in itself.
 
 ### First-time boss rewards
@@ -313,8 +344,11 @@ pool is small and solid, blueprints replace weak items where they can, and
 | ~13 | First win for an average player |
 | ~32 | Tree full, and the true ending |
 
-**The promise:** every run ends with at least one of an upgrade, a lead step or
-a new conversation.
+**The promise:** every run ends with something new, big or small.
+
+- **Big:** an upgrade, a lead step, a rescue or a new conversation.
+- **Small:** a tidbit. Every floor has at least one you could still earn, so even
+  a run that dies in Freight can find one.
 
 **Where the numbers come from.** I ran a rough simulation (4,000 players per skill
 level, 7 floors, guessed pay per floor and chance of clearing each one).
@@ -327,6 +361,11 @@ level, 7 floors, guessed pay per floor and chance of clearing each one).
 
 A second pass added rescues, assuming the person you need turns up in 70% of the
 runs that get far enough. That's where the finishing lines in section 7 come from.
+
+**Vacancies are the number to watch.** Those finishing lines assume each rescue
+helps as much as its replacement hurts. If each vacancy instead cuts the chance of
+clearing a floor by just one percentage point, the true ending slips from run 32
+to run 41, and the full list from run 54 to run 69. So err on the generous side.
 
 This only shows the costs hang together. It ignores the parts and station
 unlocks, and real playtests should replace it.
