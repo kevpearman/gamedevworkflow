@@ -236,6 +236,9 @@ watch, so alarms simply feed this one. It goes from 0 to 100.
 It never ends the run by itself. That follows the "hunters, not a fail" idea in
 `PREMISE.md` rather than the line in `GAME-DESIGN.md` where the van flees.
 
+**Why it's slow:** tracing the signal is Dayshift's own job, and he does it as
+slowly as he dares (`STORY.md`).
+
 Worked through for the 7-floor tower in `UPPER-FLOORS.md`: a careful player
 stays at about 25 or below, a typical one reaches Lockdown in zone 3, and a
 messy one meets Hunters by zone 2 or 3. That's the spread we want.
@@ -356,8 +359,7 @@ while you move, not drag the cursor.
 
 **Also found:** scrip, keycards, patches, relay charges and paydata.
 
-**Big things you carry** (a lead item, or a rescued person if Kev picks that
-story) take the **found-weapon slot**. You're down to your sidearm until you bank
+**Big things you carry** (a lead item, or a rescued person) take the **found-weapon slot**. You're down to your sidearm until you bank
 the item at a relay or get the person to an exit. If the body dies, a person
 goes back to their desk, as `STORY.md` says.
 
@@ -374,6 +376,17 @@ What a room asks of you, on top of its layout:
 | **Smash and grab** | Empty the vault before shutters fall in 20 s |
 | **Elite** | Beat one tough enemy for guaranteed salvage |
 | **Quiet carry** | Bring someone or something out, with only a sidearm |
+
+### Overheard calls
+
+Kev's idea, unlocked by rescuing Joan (`STORY.md`). A short guard call plays in a
+small portrait strip while you keep playing, and it holds one true tip.
+
+- **About once a floor**, and only while the room is calm or settled, so it's never
+  lost under gunfire.
+- **The tip is always about something you haven't reached yet:** a patrol route,
+  an ambush next door, or a door code.
+- **It marks the map as well**, so missing the words doesn't lose the tip.
 
 ## 13. First boss: the cargo loader
 
