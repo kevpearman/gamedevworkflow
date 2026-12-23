@@ -212,7 +212,8 @@ mast. Pell was never allowed up there.
 
 ## 6. The villains
 
-**Augusta Crane, founder and chair. Final boss.** In her 80s. She started as a
+**Augusta Crane, founder and chair. Final boss: DECIDED (Kev, 23 Dec).** In her
+80s. She started as a
 crane operator and built the Spire herself. She's blunt, funny and
 hard-working. She believes a building is only as good as the people
 you can't replace, so she stopped letting them leave.
@@ -446,7 +447,6 @@ the only rescue.
 
 ## 12. Open questions
 
-1. Crane as the final boss: yes, or someone else?
-2. Pell's secret: does it make him more interesting, or less likeable?
-3. Which originals to use (section 7).
-4. Names.
+1. Pell's secret: does it make him more interesting, or less likeable?
+2. Which originals to use (section 7).
+3. Names.
