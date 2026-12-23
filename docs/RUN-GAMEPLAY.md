@@ -62,8 +62,10 @@ added after this list. New content changes what a button does, never adds one.
 ## 4. The body
 
 - **Health: 5 pips** on the Courier, as today. Most hits cost 1, heavy hits 2.
-  It doesn't refill by itself. A **repair patch** gives 3 pips back, takes 0.8 s, and
-  you can carry two.
+  It doesn't refill by itself. A **repair patch** gives back half of full health, rounded up
+  (3 of 5, or 6 of 11 with a full van). It takes 0.8 s and you can carry two.
+- **No single hit kills from full health.** It leaves you on 1 instead. Otherwise a
+  heavy hit in the top zones would delete a 3-health Ghost.
 - **Dash:** 2.9 m, untouchable while it lasts, crosses pits, rails and low cover.
   Already built.
 - **Strike:** one button, no combos to learn. It staggers, cancels a shot being
@@ -122,6 +124,37 @@ the room, not for the bigger number. A found gun can hold **one attachment**:
 suppressor (half noise), long magazine, smart link (rounds bend towards
 hacked targets) or shock rounds.
 
+### Getting stronger, and the tower keeping up
+
+**DECIDED (Kev, 23 Dec):** a fully upgraded van makes you four times as tough or
+more. `UPGRADES.md` section 4 doubles gun damage and takes the Courier from 5 to
+11 health. So enemies toughen by zone, and the table above is zone 1 with an
+empty van. The zone numbers below are proposed.
+
+Seconds for a sidearm to kill, then a rifle:
+
+| Zone | Enemy health | Guard, empty van | Guard, full van | Heavy, empty van | Heavy, full van |
+|---|---|---|---|---|---|
+| 1 | Normal | 0.6 / 0.4 | 0.2 / 1 shot | 3.9 / 1.6 | 1.4 / 0.8 |
+| 2 | +25% | 0.8 / 0.4 | 0.4 / 1 shot | 4.7 / 2.0 | 1.8 / 0.8 |
+| 3 | +60% | 1.2 / 0.4 | 0.6 / 1 shot | 6.8 / 2.8 | 3.3 / 1.2 |
+| 4 | Double | 1.4 / 0.8 | 0.6 / 0.4 | 8.0 / 3.6 | 3.9 / 1.6 |
+
+At the top, a full van kills at the pace a new player does in Freight, with more
+than twice the health. Heavy hits cost 3, not 2, in zones 3 and 4.
+
+**A weak van is a harder run, never a hopeless one.** Four things ignore the
+tougher health, so skill can always beat numbers:
+
+- **Takedowns** always kill ordinary enemies.
+- **Hazards and detonating your body** take a share of the target's health, not a
+  fixed amount.
+- **Hacks** last as long in zone 4 as in zone 1, and a turned machine hits as
+  hard as its zone.
+- **Found guns.** A rifle still drops a zone 3 guard in two shots with no upgrades.
+
+This comes from the zone only. Vacancies (section 9) still never add health.
+
 ### Fighting up close
 
 Kev asked for melee versions of the skills (23 Dec). A run can lean on guns, on
@@ -137,7 +170,7 @@ strike button does, so you still have your sidearm on the trigger.
 | Fire axe | 50 | 0.9 s, 0.3 s wind-up | 1 | 2 | 4 | Breaks shields, locks and glass |
 | Arm blade | 25 | 0.4 s | 2 | 3 | 7 | Silent |
 
-Each takes about as long to kill as a gun does. Melee's edge is elsewhere:
+These are zone 1 hits with no upgrades. Each takes about as long to kill as a gun does. Melee's edge is elsewhere:
 
 - **A melee kill gives 2 bandwidth bars, not 1,** and it counts whoever softened them
   up. So "shoot twice, then finish by hand" is the best way to fund hacks,
@@ -402,7 +435,7 @@ offers per floor. Beating the security hub shows which rooms have one.
 | Slot | Examples |
 |---|---|
 | **Head** | Kills show the next enemy through walls / glitched targets can't dodge / hack from 50% further |
-| **Torso** | First hit in each room is free / patches heal 1 more / a stronger, wider last-second blast |
+| **Torso** | First hit in each room is free / patches heal three quarters / a stronger, wider last-second blast |
 | **Arms** | Strike sends people flying / reload by striking / every tenth shot shocks |
 | **Legs** | Dash leaves a decoy / dash through someone glitches them / silent steps |
 
@@ -417,7 +450,7 @@ fault until you settle 3 rooms or clean it at a terminal.
 | Hot core | Dashing three times in a row costs 1 pip |
 | Chatty radio | Trace rises twice as fast |
 | Static | No minimap |
-| Bad weld | Patches heal 1 less |
+| Bad weld | Patches heal a third, not half |
 | Wrong address | A patrol visits every third room |
 
 Faults never make your aim or movement disobey you, for the same reason as the
@@ -474,7 +507,7 @@ You can't jump into the loader. You **can** jump into the forklift and ram it.
 Checked against `TEAM.md`. None of the five clash. Small notes:
 
 - **Move the van:** takes 25 off the trace. "No hacking" includes jumping.
-- **Hot patch:** 3 pips, the same as a patch.
+- **Hot patch:** half of full health, the same as a patch.
 - **False order:** 6 s is strong. It shouldn't work on hunters or bosses.
 - **Let me drive:** your bandwidth pauses too, so it can't refill hacks for free.
 
