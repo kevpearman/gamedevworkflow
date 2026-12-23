@@ -39,10 +39,14 @@ Kev set for bodies.
 | On the line | Passive | Call | The catch |
 |---|---|---|---|
 | Mags | Warns you shortly before the trace reaches its next level | **Move the van:** the trace drops one level | The link goes to static: no hacking or map for 20 seconds |
-| Quill | Shows hidden body faults before they trigger | **Hot patch:** a big repair, mid-fight | One of the body's quirks is swapped for a random one |
+| Quill | One of the body's faults stays quiet until you first take damage | **Hot patch:** a big repair, mid-fight | One of the body's quirks is swapped for a random one |
 | Teo | The first staff member to see you on each floor keeps quiet | **Special delivery:** a crate of supplies arrives in the room | It's loud, and a patrol comes to look |
 | Boyle | Shows weak points on armour and machines | **False order:** human guards lower their weapons for 6 seconds | Afterwards the whole floor knows where you are |
 | Stray | Senses drones, turrets and cameras through walls | **Let me drive:** Stray fights for you for 8 seconds, faster than a person could | The body overheats and is slow for a while |
+
+As you finish a person's story scenes, their help improves: the trust scene
+halves the catch on their call, and the choice scene strengthens their passive
+(see `UPGRADES.md`).
 
 All numbers are starting guesses for playtesting.
 
