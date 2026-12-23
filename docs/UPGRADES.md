@@ -87,7 +87,7 @@ the paydata you collect while using that body, so a wreck pays best.
 | Stiff shoulder | Strikes are 30% slower | +10% |
 | Weak battery | Bandwidth refills 25% slower | +25% |
 | Cracked casing | -2 health | +35% |
-| Empty holster | No sidearm, but strikes do double damage | +35% |
+| Empty holster | No sidearm, but strikes do 10 more damage | +35% |
 | Ownership dispute | One hunter arrives early on each floor | +35% |
 
 Rules: no perk and fault that cancel out (Soft soles with Loud servos), at most one
@@ -172,12 +172,12 @@ tree.
 
 | Tier | Upgrade | What it does | Melee side | Paydata |
 |---|---|---|---|---|
-| 1 | Hot loads I | +12% weapon damage | Heavy hands I: strikes hit for 27, not 20 | 50 |
+| 1 | Hot loads I | +12% weapon damage | Heavy hands I: +7 damage to every strike | 50 |
 | 1 | Off the shelf | Start with a second gun, of any type you've found | Toolbox: start with any melee weapon type you've found | 90 |
-| 2 | Hot loads II | +12% weapon damage | Heavy hands II: strikes hit for 34 | 120 |
+| 2 | Hot loads II | +12% weapon damage | Heavy hands II: +15 in total | 120 |
 | 2 | Leave it out | Remove up to 3 items from the drop pool |  | 100 |
 | 3 | Fitted | Choose 1 of 3 mods before each run | Close work: the 3 mods offered are all melee ones | 220 |
-| 3 | Hot loads III | +12% weapon damage | Heavy hands III: strikes hit for 40, enough to drop a guard | 260 |
+| 3 | Hot loads III | +12% weapon damage | Heavy hands III: +20 in total. A bare strike drops a guard | 260 |
 
 **Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
 
@@ -226,20 +226,23 @@ bandwidth instead of one, makes little noise and needs no ammo. A strike during 
 guard's aim cancels the shot. Dashing is already untouchable, so that's how you
 close the gap.
 
-**Strike damage** starts at 20. Hits needed as the upgrades go in:
+**Strike damage** starts at 20, and Heavy hands adds the same amount to melee
+weapons. Weapon speeds are in `RUN-GAMEPLAY.md`. Bare strikes needed as the
+upgrades go in:
 
 | Enemy | None | I | II | III |
 |---|---|---|---|---|
 | Guard (40) | 2 | 2 | 2 | 1 |
-| Shield guard (70) | 4 | 3 | 3 | 2 |
+| Shield guard (70) | 4 | 3 | 2 | 2 |
 | Heavy (160) | 8 | 6 | 5 | 4 |
 
 **Cost to build.** One new swing animation per body, baked in all eight
 directions, plus a model for each weapon. Test the plain strike with the Courier
 first. If that isn't fun, none of this will be.
 
-This changes `RUN-GAMEPLAY.md`, which has one shove button and no melee weapons.
-It still uses that one button.
+It all uses the one strike button. `RUN-GAMEPLAY.md` sections 4 and 5 cover how it
+plays, including two rules that help you close in: a melee kill readies your dash
+at once, and a strike steps you towards the enemy you face.
 
 **How much stronger does it make you?** A full tree gives +3 health (5 to 8) and
 +36% damage. Together that's a little over twice as tough as on day one. The
