@@ -1,4 +1,4 @@
-# Upgrades and unlocks: second draft (23 Dec 2026)
+# Upgrades and unlocks: third draft (23 Dec 2026)
 
 Everything kept between runs: bodies, the van, and what you unlock by finding
 things in the tower. It builds on `GAME-DESIGN.md` section 4.
@@ -150,12 +150,12 @@ tree.
 
 | Tier | Upgrade | What it does | Melee side | Paydata |
 |---|---|---|---|---|
-| 1 | Plating I | Every body +1 health |  | 50 |
+| 1 | Plating I | Every body +2 health |  | 50 |
 | 1 | Frame | Unlocks the heavy chassis |  | 120 |
-| 2 | Plating II | Every body +1 health |  | 120 |
+| 2 | Plating II | Every body +2 health |  | 120 |
 | 2 | Second look | Swap one body on the rack each run |  | 90 |
 | 3 | Refit | Fix one fault per run (lose its bonus pay) |  | 220 |
-| 3 | Plating III | Every body +1 health |  | 260 |
+| 3 | Plating III | Every body +2 health |  | 260 |
 
 **Mast.** Mags: trace and relays. Tier 3 part: Military transponder (zone 3 boss).
 
@@ -172,12 +172,12 @@ tree.
 
 | Tier | Upgrade | What it does | Melee side | Paydata |
 |---|---|---|---|---|
-| 1 | Hot loads I | +12% weapon damage | Heavy hands I: +7 damage to every strike | 50 |
+| 1 | Hot loads I | +35% gun damage | Heavy hands I: +7 damage to every strike | 50 |
 | 1 | Off the shelf | Start with a second gun, of any type you've found | Toolbox: start with any melee weapon type you've found | 90 |
-| 2 | Hot loads II | +12% weapon damage | Heavy hands II: +15 in total | 120 |
+| 2 | Hot loads II | +70% gun damage in total | Heavy hands II: +15 in total | 120 |
 | 2 | Leave it out | Remove up to 3 items from the drop pool |  | 100 |
 | 3 | Fitted | Choose 1 of 3 mods before each run | Close work: the 3 mods offered are all melee ones | 220 |
-| 3 | Hot loads III | +12% weapon damage | Heavy hands III: +20 in total. A bare strike drops a guard | 260 |
+| 3 | Hot loads III | Double gun damage in total | Heavy hands III: +20 in total. A bare strike drops a guard | 260 |
 
 **Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
 
@@ -227,8 +227,8 @@ guard's aim cancels the shot. Dashing is already untouchable, so that's how you
 close the gap.
 
 **Strike damage** starts at 20, and Heavy hands adds the same amount to melee
-weapons. Weapon speeds are in `RUN-GAMEPLAY.md`. Bare strikes needed as the
-upgrades go in:
+weapons. Weapon speeds are in `RUN-GAMEPLAY.md`. Bare strikes needed in
+zone 1 as the upgrades go in:
 
 | Enemy | None | I | II | III |
 |---|---|---|---|---|
@@ -244,10 +244,31 @@ It all uses the one strike button. `RUN-GAMEPLAY.md` sections 4 and 5 cover how 
 plays, including two rules that help you close in: a melee kill readies your dash
 at once, and a strike steps you towards the enemy you face.
 
-**How much stronger does it make you?** A full tree gives +3 health (5 to 8) and
-+36% damage. Together that's a little over twice as tough as on day one. The
-other upgrades add choice, information or safety. A very good player could still win
-with an empty van.
+### How much stronger it makes you
+
+**DECIDED (Kev, 23 Dec): much stronger, 4x or more,** as in Rogue Legacy.
+
+- **A full tree makes you about 4.4 times as tough.** The Courier goes from 5
+  health to 11, and gun damage doubles. (Perks, mods and the melee side come on
+  top.)
+- **You feel every step.** Sidearm shots needed on a Freight guard go from 4, to 3,
+  to 2.
+- **The upper floors are built for an upgraded van.** Otherwise a full tree would
+  make the whole tower easy.
+
+| Zone | Enemy health | Sidearm shots on a guard: empty van | Full van |
+|---|---|---|---|
+| 1 | Normal | 4 | 2 |
+| 2 | +25% | 5 | 3 |
+| 3 | +60%, heavy hits cost 1 more health | 7 | 4 |
+| 4 | Double, heavy hits cost 1 more health | 8 | 4 |
+
+So early on you hit a wall in zone 2 or 3, buy upgrades and break through it. The
+risk of this choice is early runs feeling hopeless. Three things guard against it:
+
+1. **Zone 1 is always fair with an empty van.** It never gets the tougher numbers.
+2. **The first upgrades are cheap,** so run 1 should buy one.
+3. **Zone shortcuts** skip the floors you've outgrown.
 
 **The crew grow too.** In `TEAM.md` each person has three scenes: meet, trust
 and choice. Each scene should also improve what they do for you:
@@ -397,11 +418,11 @@ pool is small and solid, blueprints replace weak items where they can, and
 |---|---|
 | 1 | Three Couriers with different faults. Die in Freight, buy one upgrade |
 | 2-3 | First lead appears. Second and third upgrades |
-| 4-6 | First zone boss beaten. Boyle and the Locker, elevator shortcut, Frame bought |
-| 7-9 | Teo and the Board, Oona and Headcount, then Ghost or Badge |
-| 10-12 | Zone 3 regularly. Three or four chassis in the rolls |
-| ~13 | First win for an average player |
-| ~32 | Tree full, and the true ending |
+| 3-5 | First zone boss beaten. Boyle and the Locker, elevator shortcut |
+| 6-10 | Frame bought. Teo and the Board, Oona and Headcount, then Ghost or Badge |
+| 11-16 | Zone 3 regularly. Three or four chassis in the rolls |
+| ~19 | First win for an average player |
+| ~35 | Tree full, and the true ending |
 
 **The promise:** every run ends with something new, big or small.
 
@@ -412,19 +433,21 @@ pool is small and solid, blueprints replace weak items where they can, and
 **Where the numbers come from.** I ran a rough simulation (4,000 players per skill
 level, 7 floors, guessed pay per floor and chance of clearing each one).
 
-| Player | First win | Tree full | Upgrades after 10 runs |
-|---|---|---|---|
-| Weaker | run 19 | run 42 | 8 of 30 |
-| Average | run 13 | run 32 | 9 of 30 |
-| Strong | run 7 | run 24 | 13 of 30 |
+| Player | First win | Tree full | Upgrades after 10 runs | First win if they never bought anything |
+|---|---|---|---|---|
+| Weaker | run 27 | run 45 | 6 of 30 | run 82 |
+| Average | run 19 | run 34 | 8 of 30 | run 36 |
+| Strong | run 12 | run 26 | 11 of 30 | run 19 |
+
+The last column shows the upgrades matter a lot more now, but skill still counts.
 
 A second pass added rescues, assuming the person you need turns up in 70% of the
 runs that get far enough. That's where the finishing lines in section 7 come from.
 
 **Vacancies are the number to watch.** Those finishing lines assume each rescue
 helps as much as its replacement hurts. If each vacancy instead cuts the chance of
-clearing a floor by just one percentage point, the true ending slips from run 32
-to run 41, and the full list from run 54 to run 69. So err on the generous side.
+clearing a floor by just one percentage point, the true ending slips from run 35
+to run 42, and the full list from run 54 to run 64. So err on the generous side.
 
 This only shows the costs hang together. It ignores the parts and station
 unlocks, and real playtests should replace it.
@@ -435,8 +458,8 @@ There are three finishing lines, each optional after the one before:
 
 | Finish | What it takes | Average player |
 |---|---|---|
-| **First win** | Beat Crane once | about run 13 |
-| **True ending** | Bring out the other eight, then win again | about run 32 |
+| **First win** | Beat Crane once | about run 19 |
+| **True ending** | Bring out the other eight, then win again | about run 35 |
 | **Everyone out** | Cross all sixty names off | about run 54 |
 
 The true ending lands at about the same time as a full upgrade tree, so money
@@ -479,9 +502,8 @@ in the game:
 
 Two number problems to avoid. Enemy health and damage are small whole numbers now
 (a guard has 4), so both need multiplying by 10, as `RUN-GAMEPLAY.md` proposes.
-Damage upgrades also only count when they save a shot: three at +8% would still
-leave a guard needing four sidearm shots. At +12% each, the full set takes it
-from four to three.
+Damage upgrades also only count when they save a shot, so check each step
+against the shots-to-kill table in section 4.
 
 ## 9. Links to the other designs
 
