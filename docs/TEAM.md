@@ -1,15 +1,17 @@
-# The runner's team: first draft (23 Dec 2026)
+# The runner's team: second draft (23 Dec 2026)
 
 A **draft for Kev to cut, change or approve**. Names are placeholders. It
 replaces the fixer, street doc and arms dealer in `GAME-DESIGN.md` section 4.
 The plot belongs to the story doc and prices belong to the upgrades doc. This
 one covers who the crew are and what each of them changes in play. It's written
-to fit `STORY.md` direction A ("Still at Work"), which isn't approved yet;
-section 4 says what changes if Kev picks another.
+to fit `STORY.md` direction A ("Still at Work"), which Kev picked for now on
+23 Dec. The crew itself hasn't been approved.
 
 ## 1. The line-up
 
-You start with two people in the van. The other three are found in the tower.
+Two people are aboard from the opening. The runner is at home when the first
+call comes, so he phones **Mags** for the van. Once he's wrecked his first
+body, she brings in **Quill**. The other three are found in the tower.
 
 | Who | Job | Joins | In the van | In a run |
 |---|---|---|---|---|
@@ -19,7 +21,8 @@ You start with two people in the van. The other three are found in the tower.
 | **Boyle**, 50s, sacked freight chief | Weapons | Zone 1, by beating him: he's the boss | Weapon unlocks | Gives the guards a false order |
 | **Stray**, a Shell with no pilot | Nobody knows, including Stray | Zone 3, after beating the boss | A playable body unlike the others | Takes over your body for a few seconds |
 
-The runner has a job as well: he writes the **programs**, so hacking
+The runner has a job as well. He was a comms engineer, so he turns old line
+tools into the **programs**, so hacking
 upgrades happen at his own deck. That avoids adding a second hacker.
 
 ## 2. How the crew works in play
@@ -52,6 +55,12 @@ The exact rules for each call (how much it repairs, who it works on, which
 button) are in `RUN-GAMEPLAY.md` section 14. False order doesn't work on
 hunters or bosses.
 
+**Who warns you about what.** Each voice covers one thing, so warnings never
+overlap: Mags the trace, Teo the ordinary staff, Boyle armour and machines,
+Stray drones, turrets and cameras. Overhearing the **guards' plans** belongs to Joan, a
+rescued copy, whose intercepts are in `STORY.md`. She cuts in whoever is on the
+line, and the crew use the same portrait call screen.
+
 All numbers are starting guesses for playtesting.
 
 ### The van fills up
@@ -83,6 +92,8 @@ without a menu:
 - **Line:** "You've got company coming up on the left. I'd be somewhere else."
 
 ### Quill, the body doctor
+- **How they join:** Mags knows them, and calls in a favour after the first
+  body comes to bits.
 - **Who:** a surgeon who lost their licence for fitting implants in people
   the corp wouldn't insure. Now repairs Shells with the same bedside manner.
 - **Manner:** gentle, tired, blunt about bad news. Names every body.
@@ -103,8 +114,9 @@ without a menu:
   through he's left the stash open, with a note.
 - **Hook:** the longer he helps, the more he risks. Around zone 3 he goes
   quiet, and an optional rescue brings him to the van for good.
-- **With the runner:** the runner wrote the shift system that runs Teo's
-  life. Teo doesn't know at first.
+- **With the runner:** every fine on Teo's account went down a line the runner
+  kept working for years. He never asked what it carried. Teo doesn't know at
+  first.
 - **Line:** "Crate on your left. Don't ask what I signed it in as."
 
 ### Boyle, the freight chief
@@ -155,16 +167,18 @@ without a menu:
   Teo opens a lift, Boyle sends up one heavy weapon and Stray fights beside you. You can win without any of them.
 - **Cross-talk:** a few exchanges fire when two of them are aboard. The best
   pairs are Boyle and Teo (the missing stock), Quill and Stray (the wall) and Teo and
-  the runner (the shift system).
+  the runner (the fines).
 
 ### How they fit "Still at Work"
-In that direction the runner hides that he knew the company was copying its
-staff, and the crew hears it from his copy after the R&D boss.
+Years ago the runner connected a room at the staff clinic, heard a copied voice
+ask what time it was, and took the company's money to keep quiet. He didn't
+know they had copied him too. He hides this from the crew until his copy tells
+them, after the R&D boss.
 
-- **Mags takes it worst.** Joan's copy could still be on the switchboard, and
-  the runner knew that was possible. The van, her home, was bought with his
-  hush money. The driver who never leaves anyone behind finds out that he did.
-  This is the crew's main conflict.
+- **Mags takes it worst.** Joan could be in there too, and he had heard enough
+  to guess. The van, her home, was bought with that money. The driver who never
+  leaves anyone behind finds out that he did. This is the crew's main
+  conflict, and it leads straight into fetching Joan.
 - **Quill suspects first**, from the scan marks, and has to decide whether to
   warn Mags.
 - **Teo** learns there's a copy of him, which will keep working his debt off.
@@ -175,9 +189,11 @@ staff, and the crew hears it from his copy after the R&D boss.
 Crew are living people outside the tower or getting out of it (apart from
 Stray). Rescued staff are voices on the van's rack, and `STORY.md` owns them.
 
-**If Kev picks the heist or the anonymous client instead**, everyone still has
-a reason to be there (money, proof, freedom, payback, curiosity). Joan's copy,
-Teo's copy and the hush money drop out, and Stray becomes a plain lab prototype.
+### Tone
+Kev hasn't settled how funny the game is. These people are written for the
+story thread's suggestion: B-movie action played straight, with dry crew banter.
+Nobody in the van knows they're in a comedy. If Kev wants it grittier, only the
+lines change, not the people.
 
 ## 5. What it costs to build
 
