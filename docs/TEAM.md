@@ -48,6 +48,10 @@ As you finish a person's story scenes, their help improves: the trust scene
 halves the catch on their call, and the choice scene strengthens their passive
 (see `UPGRADES.md`).
 
+The exact rules for each call (how much it repairs, who it works on, which
+button) are in `RUN-GAMEPLAY.md` section 14. False order doesn't work on
+hunters or bosses.
+
 All numbers are starting guesses for playtesting.
 
 ### The van fills up
@@ -212,6 +216,6 @@ Use the runner's portrait prompt in `CHARACTERS.md` and swap the person:
   one of them.
 - **Upgrades:** each person is the counter for one branch: Mags the van, Quill
   the bodies, Teo entries and starting gear, Boyle weapons, the runner programs.
-- **In-run play:** the five calls need a button and a small comms portrait.
+- **In-run play:** the five calls share one button and need a small comms portrait.
 - **Floors:** Teo needs staff on the freight floor, Boyle needs the zone 1
   boss, and Stray needs the R&D boss.
