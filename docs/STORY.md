@@ -396,14 +396,17 @@ who to rescue next a real choice.
 | You take out | Their job goes to |
 |---|---|
 | Moss | Automated loaders that don't stop for people |
-| Halina | Cleaning robots that patrol the vents |
+| Oona | An Employee of the Month on each floor, with better kit |
+| Halina | Cleaning robots that patrol the vents. Her map shows their rounds |
 | Femi | A new batch of Shells, armed, on the company's side |
+| Marchetti, twice | The original Marchetti, who uses whichever move you didn't pick |
 | Percival | An automatic announcer. It gives away guards' positions by mistake, then sends more |
-| Kit's copy | A stricter hunter captain, once Kit changes sides |
-| Joan | Guards change their call codes, so her tips get shorter and need working out |
+| Kit's copy | A stricter hunter captain, once Kit changes sides, who hides a hunter among the staff |
+| Joan | An automatic switchboard. A wall phone rings to call for backup, and you have a few seconds to stop it |
 | Every ten unnamed people | One tougher change across the tower. The player picks it (`UPGRADES.md`, "Heat") |
 
-Two rules keep it fair. **A rescue always gives more than it costs,** or players
+Three rules keep it fair. A **job advert** in the van shows the replacement before
+you choose who to fetch. **A rescue always gives more than it costs,** or players
 will learn to leave people behind. And a vacancy brings **something new to
 deal with,** not the same guards with more health.
 
@@ -432,6 +435,7 @@ they need.
 | Radio lines during runs | About 150, one sentence each |
 | Joan's intercepts | About 40, four lines each |
 | Headcount entries | One per enemy and person, under 40 words |
+| Headcount tidbits | About 60, one line each |
 | Phone calls home | 51, two or three lines each |
 
 Nothing stops a run for more than about 10 seconds, and every scene can be
