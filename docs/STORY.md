@@ -48,7 +48,8 @@ Agreed earlier: 50s, former Spire engineer, glasses, datajacks, cardigan.
   copy calls out and how Pell jacks in.
 - **Manner:** dry, patient, polite to machines. On screen the body is
   an action hero. On the radio it's a man in a cardigan apologising to a door.
-- **What he won't say (proposal):** years ago he ran a line into a room at the
+- **What he won't say. DECIDED (Kev, 23 Dec): he's a damaged hero with a secret.**
+  What the secret is gets decided later. This is the working example: years ago he ran a line into a room at the
   staff clinic for a test. He listened in to check it, and heard a voice ask
   what time it was. Nobody answered. He reported the line as working, signed the
   form and took the money. That money bought his half of the van. Mags, who owns
@@ -447,6 +448,7 @@ the only rescue.
 
 ## 12. Open questions
 
-1. Pell's secret: does it make him more interesting, or less likeable?
+1. What Pell's secret is. For later; the example in section 2 stands in until then.
+   Whatever replaces it should still hurt Mags, because act 3 relies on that.
 2. Which originals to use (section 7).
 3. Names.
