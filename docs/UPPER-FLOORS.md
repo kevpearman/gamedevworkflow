@@ -67,7 +67,7 @@ are open on each floor per run, in different corners of the map.
 |---|---|---|---|
 | **Freight lift** | Loud. Hack or keycard, then hold the platform | Service side, enemies already facing the lift | Motor Pool, Concourse, Proxy Works |
 | **Personnel lift** | Staff ID or call-panel hack | Front door: reception or gatehouse | Offices, Labs |
-| **Stairwell** | Nothing needed, but the door alarms | A side corridor, floor starts on alert | Any |
+| **Stairwell** | Nothing needed, but the door alarms | A side corridor. Trace goes up and the first room is awake | Any |
 | **Crawl** (chute, riser, dumbwaiter, duct) | Find it first; cramped, no shooting | Hidden, mid-floor, skips the first room | Plant, Labs |
 
 The call panel shows where each open exit goes, so taking an exit is a choice
