@@ -71,7 +71,7 @@ without a menu:
   never done it.
 - **Hook:** her late wife, Joan, worked the tower's switchboard. Mags thinks the
   building took the best years of both of them, and she still parks where she
-  can see Joan's old window.
+  can see Joan's old window. Joan's copy is a rescue in `STORY.md`.
 - **Line:** "You've got company coming up on the left. I'd be somewhere else."
 
 ### Quill, the body doctor
@@ -116,8 +116,8 @@ without a menu:
 
 ### Stray, the Shell with no pilot
 - **Who:** what's left of the R&D boss, the Model Employee, a prototype body
-  that ran forty copied staff at once. The copies are gone. It gets up anyway,
-  and Quill can't find a pilot's signal.
+  that ran forty copied staff at once. Beating it sends
+  the copies back to their desks unharmed. The empty body gets up anyway, and Quill can't find a pilot's signal.
 - **Manner:** curious, literal, accidentally funny. Asks what happened to the
   other bodies on the wall.
 - **Wants:** to know whether there are more like it.
@@ -204,8 +204,8 @@ Use the runner's portrait prompt in `CHARACTERS.md` and swap the person:
 
 ## 7. Links to the other design docs
 
-- **Story:** owns the runner's secret and the rescued staff. Joan is a
-  suggestion for one of them.
+- **Story:** owns the runner's secret and the rescued staff. Joan is
+  one of them.
 - **Upgrades:** each person is the counter for one branch: Mags the van, Quill
   the bodies, Teo entries and starting gear, Boyle weapons, the runner programs.
 - **In-run play:** the five calls need a button and a small comms portrait.
