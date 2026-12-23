@@ -177,7 +177,7 @@ tree.
 | 2 | Hot loads II | +70% gun damage in total | Heavy hands II: +15 in total | 120 |
 | 2 | Leave it out | Remove up to 3 items from the drop pool |  | 100 |
 | 3 | Fitted | Choose 1 of 3 mods before each run | Close work: the 3 mods offered are all melee ones | 220 |
-| 3 | Hot loads III | Double gun damage in total | Heavy hands III: +20 in total. A bare strike drops a guard | 260 |
+| 3 | Hot loads III | Double gun damage in total | Heavy hands III: +20 in total. One bare strike drops a zone 1 guard | 260 |
 
 **Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
 
@@ -249,10 +249,11 @@ at once, and a strike steps you towards the enemy you face.
 **DECIDED (Kev, 23 Dec): much stronger, 4x or more,** as in Rogue Legacy.
 
 - **A full tree makes you about 4.4 times as tough.** The Courier goes from 5
-  health to 11, and gun damage doubles. (Perks, mods and the melee side come on
-  top.)
-- **You feel every step.** Sidearm shots needed on a Freight guard go from 4, to 3,
-  to 2.
+  health to 11, and gun damage doubles. (Perks and mods come on
+  top. The melee side doubles strike damage instead.)
+- **You feel it early.** A Freight guard takes 4 sidearm shots with an empty van, 3
+  after the first damage upgrade and 2 after the last. The middle one shows on
+  tougher enemies: a shield guard goes from 6 shots to 5.
 - **The upper floors are built for an upgraded van.** Otherwise a full tree would
   make the whole tower easy.
 
