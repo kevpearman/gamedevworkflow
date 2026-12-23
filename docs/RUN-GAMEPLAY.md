@@ -66,25 +66,26 @@ added after this list. New content changes what a button does, never adds one.
   you can carry two.
 - **Dash:** 2.9 m, untouchable while it lasts, crosses pits, rails and low cover.
   Already built.
-- **Strike:** one quick shove-punch, no melee weapons and no combos. It staggers,
-  breaks a shield guard's stance, knocks people into hazards, and is a **silent
-  takedown from behind** on anyone who hasn't noticed you. Predator rooms don't
-  work without it. This answers the "is melee in?" question in
-  `GAME-DESIGN.md` as "one button's worth".
+- **Strike:** one button, no combos to learn. It staggers, cancels a shot being
+  aimed, knocks people into hazards, and is a **silent takedown from behind** on
+  anyone who hasn't noticed you. With the right body, weapon and upgrades, it
+  carries a whole run (section 5, "Fighting up close").
 
 ### Body abilities, one per type
 
 `UPGRADES.md` decides how bodies are unlocked and how much health they have.
-This is what each one's ability button does.
+This is what each one's ability button does. You choose the gun or melee version
+when you pick the body.
 
-| Body | Ability | Why you'd pick it |
-|---|---|---|
-| **Courier** | Second dash straight after the first | Simple and fast. The starter |
-| **Frame** | Brace: 3 s of frontal armour. Its dash is a shoulder charge that can't cross pits | Walks through a fight |
-| **Badge** | Give an order: one guard who hasn't seen through you walks away | Calm rooms, in uniform |
-| **Ghost** | Cloak for 4 s, broken by shooting | Calm rooms and takedowns |
-| **Stray** | Let go: it fights by itself for 4 s | Unpredictable, but quick |
-| **Carrier** (later) | Launches a small drone you can jump into at any time | Always has a machine to ride |
+
+| Body | Gun version | Melee version | Why you'd pick it |
+|---|---|---|---|
+| **Courier** | Second dash straight after the first | **Dash strike:** the second dash hits everyone it passes through | Simple and fast. The starter |
+| **Frame** | Brace: 3 s of frontal armour. Its dash is a shoulder charge that can't cross pits | **Ram:** the charge carries people along and into walls or pits | Walks through a fight |
+| **Badge** | Give an order: one guard who hasn't seen through you walks away | **Arrest:** takedown from the front on anyone still fooled | Calm rooms, in uniform |
+| **Ghost** | Cloak for 4 s, broken by shooting | **Knife work:** a takedown doesn't break the cloak | Calm rooms and takedowns |
+| **Stray** | Let go: it fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone close | Unpredictable, but quick |
+| **Carrier** (later) | Launches a small drone you can jump into at any time | **Tether:** the drone drags one enemy to you | Always has a machine to ride |
 
 ### When a body dies
 
@@ -121,13 +122,53 @@ the room, not for the bigger number. A found gun can hold **one attachment**:
 suppressor (half noise), long magazine, smart link (rounds bend towards
 hacked targets) or shock rounds.
 
+### Fighting up close
+
+Kev asked for melee versions of the skills (23 Dec). A run can lean on guns, on
+melee, or mix them. `UPGRADES.md` section 4 has the upgrades. Not yet approved.
+
+**Melee weapons take the found-weapon slot** and never run out. They change what the
+strike button does, so you still have your sidearm on the trigger.
+
+| Weapon | Damage | Swing | Guard | Shield guard | Heavy | What it adds |
+|---|---|---|---|---|---|---|
+| Bare strike | 20 | 0.45 s | 2 hits | 4 hits | 8 hits | Shove |
+| Shock baton | 20 | 0.35 s | 2 | 4 | 8 | Shocks: can't shoot for 1 s |
+| Fire axe | 50 | 0.9 s, 0.3 s wind-up | 1 | 2 | 4 | Breaks shields, locks and glass |
+| Arm blade | 25 | 0.4 s | 2 | 3 | 7 | Silent |
+
+Each takes about as long to kill as a gun does. Melee's edge is elsewhere:
+
+- **A melee kill gives 2 bandwidth bars, not 1,** and it counts whoever softened them
+  up. So "shoot twice, then finish by hand" is the best way to fund hacks,
+  which makes mixing worth learning.
+- **A melee kill readies your dash at once.** That's how you cross to the next guard.
+- **The strike steps in for you,** up to 1.5 m towards the nearest enemy you're facing.
+  Without this, top-down melee mostly misses and feels bad.
+
+**What keeps it honest:** a swing roots you for its length, though a dash cancels it. Some
+enemies are poor targets up close, so nobody can ignore guns completely:
+
+| Enemy | Up close |
+|---|---|
+| Hover drone | In reach only when it dips to shoot |
+| Spider mine | Strike kicks it away, still ticking |
+| Shield guard | Strike opens the shield for 1 s. The axe breaks it |
+| Heavy | Can't be staggered while firing. Get round the back |
+| Company Shell | Explodes when it dies. Kill it and dash |
+
+**Cost:** a swing animation per body in eight directions, and three weapon models. Test
+the bare strike on the Courier before making any of it. The project notes chose guns
+first (D8) because melee needs a person to judge the feel, so this one needs Kev's
+hands on it early.
+
 ## 6. Hacking in a fight
 
 **Hold the hack button and time drops to about a third.** Everything hackable
 lights up. Point, release, done. The upload then runs for about half a second
 while you keep moving, and breaks if you lose sight of the target.
 
-- **Bandwidth: 4 bars.** One comes back per kill, plus one every 8 s. So
+- **Bandwidth: 4 bars.** One comes back per kill (two by hand), plus one every 8 s. So
   aggression pays for hacking.
 - **Each target has one obvious hack.** No menu in a fight.
 - **Fight hacks don't raise the trace.** They already cost bandwidth, and charging
@@ -440,7 +481,8 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 ## 15. What to build first
 
 1. **Feel pass** (section 2) in the existing Storage room.
-2. **Strike and the fight hack**, on guards and doors only.
+2. **Bare strike and the fight hack**, on guards and doors only. Kev judges whether
+   the strike is good enough to build melee runs on.
 3. **Calm rooms** in the greybox, which already has staff who spot you.
 4. **One jump:** the hover drone. If that isn't fun, rethink section 6 before
    making more machines.
