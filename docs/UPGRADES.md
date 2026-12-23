@@ -70,6 +70,8 @@ the paydata you collect while using that body, so a wreck pays best.
 | Open ports | One of the four mod slots holds two mods |
 | Hot spare | Survives one killing blow on 1 health |
 | Wired | +1 bandwidth |
+| Long arms | Strikes reach 40% further |
+| Live knuckles | Strikes shock whoever they hit |
 
 | Fault | Effect | Bonus pay |
 |---|---|---|
@@ -82,11 +84,14 @@ the paydata you collect while using that body, so a wreck pays best.
 | Bad knee | Dash is 30% shorter | +20% |
 | Known serial | Cameras spot you twice as fast | +20% |
 | Jammed port | One of the four mod slots doesn't work | +20% |
+| Stiff shoulder | Strikes are 30% slower | +10% |
 | Weak battery | Bandwidth refills 25% slower | +25% |
 | Cracked casing | -2 health | +35% |
+| Empty holster | No sidearm, but strikes do double damage | +35% |
 | Ownership dispute | One hunter arrives early on each floor | +35% |
 
-Rules: no perk and fault that cancel out (Soft soles with Loud servos), and
+Rules: no perk and fault that cancel out (Soft soles with Loud servos), at most one
+fault about strikes, and
 nothing that relies on telling colours apart, and nothing that takes aim or
 movement out of the player's hands.
 
@@ -132,58 +137,109 @@ tree.
 
 **Rig.** The runner: hacking. Tier 3 part: Executive deck (zone 3 server room).
 
-| Tier | Upgrade | What it does | Paydata |
-|---|---|---|---|
-| 1 | Bandwidth I | +1 bandwidth | 40 |
-| 1 | Quiet hands | Big hacks add half as much trace | 90 |
-| 2 | Bandwidth II | +1 bandwidth | 110 |
-| 2 | Old login | First hack on each floor is free | 140 |
-| 3 | Second program | Carry two programs, not one | 200 |
-| 3 | Bandwidth III | +1 bandwidth | 240 |
+| Tier | Upgrade | What it does | Melee side | Paydata |
+|---|---|---|---|---|
+| 1 | Bandwidth I | +1 bandwidth |  | 40 |
+| 1 | Quiet hands | Big hacks add half as much trace |  | 90 |
+| 2 | Bandwidth II | +1 bandwidth |  | 110 |
+| 2 | Old login | First hack on each floor is free | Touch login: your first strike in each room also hacks what it hits | 140 |
+| 3 | Second program | Carry two programs, not one |  | 200 |
+| 3 | Bandwidth III | +1 bandwidth |  | 240 |
 
 **Bench.** Quill: bodies. Tier 3 part: Loader arm (zone 1 boss).
 
-| Tier | Upgrade | What it does | Paydata |
-|---|---|---|---|
-| 1 | Plating I | Every body +1 health | 50 |
-| 1 | Frame | Unlocks the heavy chassis | 120 |
-| 2 | Plating II | Every body +1 health | 120 |
-| 2 | Second look | Swap one body on the rack each run | 90 |
-| 3 | Refit | Fix one fault per run (lose its bonus pay) | 220 |
-| 3 | Plating III | Every body +1 health | 260 |
+| Tier | Upgrade | What it does | Melee side | Paydata |
+|---|---|---|---|---|
+| 1 | Plating I | Every body +1 health |  | 50 |
+| 1 | Frame | Unlocks the heavy chassis |  | 120 |
+| 2 | Plating II | Every body +1 health |  | 120 |
+| 2 | Second look | Swap one body on the rack each run |  | 90 |
+| 3 | Refit | Fix one fault per run (lose its bonus pay) |  | 220 |
+| 3 | Plating III | Every body +1 health |  | 260 |
 
 **Mast.** Mags: trace and relays. Tier 3 part: Military transponder (zone 3 boss).
 
-| Tier | Upgrade | What it does | Paydata |
-|---|---|---|---|
-| 1 | Cooling I | Everything adds 10% less trace | 50 |
-| 1 | Burst upload | Keep 75% of unbanked paydata, not 50% | 80 |
-| 2 | Cooling II | Everything adds 10% less trace | 120 |
-| 2 | Spare relay | +1 relay charge | 140 |
-| 3 | Floor plan | Exits and one special room shown on arrival | 200 |
-| 3 | Ghost signal | Drops the trace to zero, once per run | 260 |
+| Tier | Upgrade | What it does | Melee side | Paydata |
+|---|---|---|---|---|
+| 1 | Cooling I | Everything adds 10% less trace |  | 50 |
+| 1 | Burst upload | Keep 75% of unbanked paydata, not 50% |  | 80 |
+| 2 | Cooling II | Everything adds 10% less trace |  | 120 |
+| 2 | Spare relay | +1 relay charge |  | 140 |
+| 3 | Floor plan | Exits and one special room shown on arrival |  | 200 |
+| 3 | Ghost signal | Drops the trace to zero, once per run |  | 260 |
 
 **Locker.** Opens when Boyle joins. Tier 3 part: Twin smartlink (zone 2 boss).
 
-| Tier | Upgrade | What it does | Paydata |
-|---|---|---|---|
-| 1 | Hot loads I | +12% weapon damage | 50 |
-| 1 | Off the shelf | Start with a second gun, of any type you've found | 90 |
-| 2 | Hot loads II | +12% weapon damage | 120 |
-| 2 | Leave it out | Remove up to 3 items from the drop pool | 100 |
-| 3 | Fitted | Choose 1 of 3 mods before each run | 220 |
-| 3 | Hot loads III | +12% weapon damage | 260 |
+| Tier | Upgrade | What it does | Melee side | Paydata |
+|---|---|---|---|---|
+| 1 | Hot loads I | +12% weapon damage | Heavy hands I: strikes hit for 27, not 20 | 50 |
+| 1 | Off the shelf | Start with a second gun, of any type you've found | Toolbox: start with any melee weapon type you've found | 90 |
+| 2 | Hot loads II | +12% weapon damage | Heavy hands II: strikes hit for 34 | 120 |
+| 2 | Leave it out | Remove up to 3 items from the drop pool |  | 100 |
+| 3 | Fitted | Choose 1 of 3 mods before each run | Close work: the 3 mods offered are all melee ones | 220 |
+| 3 | Hot loads III | +12% weapon damage | Heavy hands III: strikes hit for 40, enough to drop a guard | 260 |
 
 **Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
 
-| Tier | Upgrade | What it does | Paydata |
-|---|---|---|---|
-| 1 | Second lead | Follow two leads at once | 50 |
-| 1 | Pick the way in | Choose your entry, if you've used it before | 90 |
-| 2 | Tip-off | A room for your lead always turns up | 120 |
-| 2 | Standing order | Black market 15% cheaper | 110 |
-| 3 | Same again | Keep last run's floor layouts, for 30% less pay | 180 |
-| 3 | Finder's fee | +15% paydata | 240 |
+| Tier | Upgrade | What it does | Melee side | Paydata |
+|---|---|---|---|---|
+| 1 | Second lead | Follow two leads at once |  | 50 |
+| 1 | Pick the way in | Choose your entry, if you've used it before |  | 90 |
+| 2 | Tip-off | A room for your lead always turns up |  | 120 |
+| 2 | Standing order | Black market 15% cheaper |  | 110 |
+| 3 | Same again | Keep last run's floor layouts, for 30% less pay |  | 180 |
+| 3 | Finder's fee | +15% paydata |  | 240 |
+
+### The melee side
+
+**Kev's request (23 Dec):** melee versions of the skills. The proposal is that you
+can build a run around melee, a run around guns, or mix them. Guns stay the
+default.
+
+**Upgrades with two sides.** Six upgrades have a melee side, shown in the tables
+above. You buy the upgrade once and get both sides, then switch for free in the
+van before a run. So trying melee never costs extra or wastes money.
+
+**A melee version of each body's ability.** You choose gun or melee when you pick
+the body:
+
+| Body | As it is now | Melee version |
+|---|---|---|
+| **Courier** | Second dash | **Dash strike:** the second dash hits everyone it passes through |
+| **Frame** | Brace behind frontal armour | **Ram:** the shoulder charge carries people into walls |
+| **Badge** | Order a guard away | **Arrest:** silent takedown from the front on anyone still fooled |
+| **Ghost** | Cloak, broken by shooting | **Knife work:** a takedown doesn't break the cloak |
+| **Stray** | Fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone who gets close |
+| **Carrier** (later) | Launches a drone | **Tether:** the drone drags one enemy to you |
+
+**Melee weapons** go in the found-weapon slot, never run out and make your strike
+stronger:
+
+| Weapon | Good for |
+|---|---|
+| **Shock baton** | Fast. Shocks, so they can't shoot back for a second |
+| **Fire axe** | Slow and heavy. Breaks shields, locks and glass |
+| **Arm blade** | Silent, and leaves the gun hand free |
+
+**Why go close when guards have guns?** A melee kill gives back **two** bars of
+bandwidth instead of one, makes little noise and needs no ammo. A strike during a
+guard's aim cancels the shot. Dashing is already untouchable, so that's how you
+close the gap.
+
+**Strike damage** starts at 20. Hits needed as the upgrades go in:
+
+| Enemy | None | I | II | III |
+|---|---|---|---|---|
+| Guard (40) | 2 | 2 | 2 | 1 |
+| Shield guard (70) | 4 | 3 | 3 | 2 |
+| Heavy (160) | 8 | 6 | 5 | 4 |
+
+**Cost to build.** One new swing animation per body, baked in all eight
+directions, plus a model for each weapon. Test the plain strike with the Courier
+first. If that isn't fun, none of this will be.
+
+This changes `RUN-GAMEPLAY.md`, which has one shove button and no melee weapons.
+It still uses that one button.
 
 **How much stronger does it make you?** A full tree gives +3 health (5 to 8) and
 +36% damage. Together that's a little over twice as tough as on day one. The
