@@ -339,7 +339,9 @@ ending, fifty-one people are still in there. Four things to pull the player on:
 
 1. **It can be finished.** Sixty names on the van wall, and each one gets crossed
    off. "Hundreds" was a chore with no end. With the new relay on the mast, each
-   body can carry three at a time, so it's about 17 good runs.
+   body can carry three at a time, so it's about 22 runs
+   allowing for failed ones (a rough simulation in `UPGRADES.md`, not a playtest).
+   Something opens every ten people.
 2. **Everyone gets one phone call.** Most of the originals are alive. Each person
    you bring out rings theirs, for two or three lines. Some are funny, some
    aren't. This is the real reward, and it's cheap to make: "Hello. You don't know me. Do
