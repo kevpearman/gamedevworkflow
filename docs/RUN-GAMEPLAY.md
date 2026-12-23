@@ -280,15 +280,19 @@ get trickier and not more crowded.
 |---|---|---|---|---|
 | **Moss** | **Driverless loader** (2): follows its lane and never stops | Are you standing in the road? | Lane lights up, horn, 1 s | Ride it, or lure guards into the lane |
 | **Halina** | **Vent sweeper** (1): patrols the crawl routes | Is your secret way still safe? | Brushes heard two turns away | Ride it through the vents, unseen |
-| **Femi** | **Company Shell** (2): an armed body like yours. It dashes, and detonates when it dies | Can you beat your own tricks? | Red optic; 3 s of flicker before the blast | Shove it into its friends as it goes |
+| **Femi** | **Company Shell** (2): an armed body like yours. It dashes, and detonates when it dies | Can you beat your own tricks? | Red optic; 3 s of flicker before the blast | Shove it into its friends as it goes, or jump into it once it's glitched |
 | **Percival** | **Auto-announcer**: calls in one extra patrol per fight | Can you shut it up? | Chime, then it names the door they'll use | It gives away where guards are. Hack it to send the patrol elsewhere |
+| **Joan** | **Auto-switchboard**: once per fight a wall phone rings to call backup | Can you break off? | Loud ringing, a lit phone, 6 s | Shoot it, hack it, or reach it. Joan says which one |
+| **Oona** | **Employee of the Month** (2): one guard per floor with a found weapon and one mod | Is the prize worth it? | Gold badge, and marked in Headcount | Drops what they carry, plus extra paydata |
+| **Kit's copy** | **Undercover hunter** (2): one member of staff per floor isn't | Who is really working? | They never touch their tools, then draw: 0.8 s | Headcount marks them. A takedown before they draw |
 
 Only the floors where they make sense get them: loaders in freight areas, sweepers
 wherever there are vents. Company Shells can turn up from zone 3.
 
 **Marchetti, the rival hunter.** Meets you at most once a run, in place of a
-hunter squad's lead. He has the same two dash moves you can unlock from his copies,
-so fighting him shows you what they do. At a third of his health he leaves, and he
+hunter squad's lead. Once
+you've rescued his copies he uses whichever of their two dash moves you didn't
+pick, so you know the move before it's used on you. At a third of his health he leaves, and he
 remembers: next time he opens with a counter to the weapon that hurt him most.
 
 ### Fair-fight rules
@@ -408,9 +412,7 @@ small portrait strip while you keep playing, and it holds one true tip.
   lost under gunfire.
 - **The tip is always about something you haven't reached yet:** a patrol route,
   an ambush next door, or a door code.
-- **It marks the room on the map**, so missing the words doesn't lose the tip. The
-  exact detail stays in the call, since the guards change their codes once
-  Joan is gone.
+- **It marks the room on the map**, so missing the words doesn't lose the tip. 
 
 ## 13. First boss: the cargo loader
 
