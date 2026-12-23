@@ -13,7 +13,7 @@ You start with two people in the van. The other three are found in the tower.
 
 | Who | Job | Joins | In the van | In a run |
 |---|---|---|---|---|
-| **Mags**, 60s, driver | Owns the van, watches the trace | Start | Van upgrades | Moves the van to shake the trace |
+| **Mags**, 60s, driver | Co-owns the van, watches the trace | Start | Van upgrades | Moves the van to shake the trace |
 | **Quill**, 30s, struck-off doctor | Builds and patches the Shells | Start | The 3 bodies you pick from, body mods | Repairs your body, at a price |
 | **Teo**, 20s, night-shift freight handler | The inside man | Zone 1, by sparing the staff | Entry points, smuggled starting gear | Sends you a crate |
 | **Boyle**, 50s, sacked freight chief | Weapons | Zone 1, by beating him: he's the boss | Weapon unlocks | Gives the guards a false order |
