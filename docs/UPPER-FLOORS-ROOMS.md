@@ -150,8 +150,9 @@ who is easy to flank between cars.
 ## Boss: Lower Lift Lobby (3x2)
 
 Where freight changes lifts for the upper tower. A round turntable for turning
-loads sits in the middle, two huge lift gates north, stacked containers either
-side. **The security chief fights from a cargo loader**, throws containers and
+loads sits in the middle, two huge lift gates north, pallet racking and a feed
+conveyor down each side, a parked forklift by the wall. The fight's phases are
+in `RUN-GAMEPLAY.md` section 13; this is the room they need. **The security chief fights from a cargo loader**, throws containers and
 charges.
 
 - The chief picks up your cover, so the arena empties as the fight goes on.

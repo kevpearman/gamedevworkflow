@@ -210,5 +210,16 @@ on them. If they are approved, these rooms already have a place for their ideas:
 A lead's room must turn up within two runs, so the exit panel should mark which
 floor holds it. Otherwise a player could keep missing it by picking the other lift.
 
-Combat numbers and enemy behaviour belong to the combat design, which wasn't
-available when this was written.
+**Combat** (`RUN-GAMEPLAY.md`) already uses this stack: its enemies and hazards
+are first met on the floors listed here. It also asks for one new machine to jump
+into per floor. Suggested:
+
+| Floor | Machine | Good for |
+|---|---|---|
+| Plant | Overhead grab | Lift cover or guards out of the way |
+| Motor Pool | Parked van | Ram, or block a lane |
+| Concourse | Cleaning robot | Cross the crowd unnoticed |
+| Offices | Mail trolley robot | Goes through every locked office |
+| Labs | Glovebox arms, specimen drone | Work inside a sealed or gassed room |
+| Proxy Works | Dormant body | A second body for a few seconds |
+| Executive | Serving robot | Nobody at the top looks at the staff |
