@@ -554,6 +554,16 @@ Late-stage concern.
   with the character hidden, and diff.
 - **MSAA must be off for any data pass.** It blends values across silhouettes
   and invents surfaces that are not there.
+- **Texture imports must not auto-detect.** By default the editor rewrites a
+  texture's `.import` file the first time the texture is drawn in 3D or used as
+  a normal map, which leaves the tree dirty and blocks `git switch`. Every
+  texture pins `detect_3d/compress_to=0`, `compress/normal_map=2` and
+  `roughness/mode=1`; `[importer_defaults]` in `project.godot` gives new
+  textures the same values. Don't delete that section.
+- **`project.godot` is kept exactly as the editor saves it**, so opening the
+  project doesn't change it. After a hand edit, open and save it once in the
+  editor (or call `ProjectSettings.save()`) and commit the result. Comments and
+  settings equal to the default don't survive.
 
 ---
 
