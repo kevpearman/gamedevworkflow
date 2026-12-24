@@ -23,6 +23,7 @@ extends Node
 ##       --rendering-driver opengl3 res://bake/sprite/sprite_bake.tscn
 
 const DEFAULT_CONFIG := "res://bake/sprite/bake_config.json"
+const GLOW_SHADER := "res://shaders/glow_mask.gdshader"
 const NORMAL_SHADER := "res://shaders/view_normal.gdshader"
 
 var cfg: Dictionary
@@ -94,7 +95,14 @@ func _run() -> void:
 		_face(s["dir"])
 		_pose(s["clip"], s["t"], s.get("pose", {}))
 		normal.append(await _grab())
-	_write(shots, colour, normal, m)
+	var glow := []
+	if cfg.get("glow", false):
+		_swap_to_glow()
+		for s in shots:
+			_face(s["dir"])
+			_pose(s["clip"], s["t"], s.get("pose", {}))
+			glow.append(await _grab())
+	_write(shots, colour, normal, glow, m)
 	get_tree().quit()
 
 # --- scene ----------------------------------------------------------------------
@@ -151,6 +159,12 @@ func _load_model() -> void:
 	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"]))
 	var sk := _model.find_children("*", "Skeleton3D", true, false)
 	var aps := _model.find_children("*", "AnimationPlayer", true, false)
+	if not sk.is_empty() and aps.is_empty() and cfg.has("extra_clips"):
+		# Rigged but exported without clips: they all come from "extra_clips".
+		var ap := AnimationPlayer.new()
+		ap.add_animation_library(&"", AnimationLibrary.new())
+		_model.add_child(ap)
+		aps = [ap]
 	if sk.is_empty() or aps.is_empty():
 		assert(cfg["animations"].is_empty(), "model has no rig/clips but the config lists animations")
 		print("sprite_bake: model %s, static prop" % src)
@@ -373,7 +387,22 @@ func _swap_to_normals() -> void:
 
 # --- output ---------------------------------------------------------------------
 
-func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
+## "glow": true adds a sheet of just the model's lit cyan parts, at half size.
+func _swap_to_glow() -> void:
+	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
+	if _gun != null:
+		meshes += _gun.find_children("*", "MeshInstance3D", true, false)
+	for mi: MeshInstance3D in meshes:
+		mi.material_override = null
+		var from := mi.get_active_material(0) as BaseMaterial3D
+		var mat := ShaderMaterial.new()
+		mat.shader = load(GLOW_SHADER)
+		mat.set_shader_parameter("tint", from.albedo_color)
+		if from.albedo_texture != null:
+			mat.set_shader_parameter("albedo", from.albedo_texture)
+		mi.material_override = mat
+
+func _write(shots: Array, colour: Array, normal: Array, glow: Array, m: Dictionary) -> void:
 	var cell: int = cfg["cell"]
 	var ss: int = cfg["supersample"]
 	var sm: int = cfg["smooth_scale"]
@@ -391,6 +420,9 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 	var grades: Array = cfg.get("smooth_variants", [])
 	for g in grades:
 		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8)
+	var half := cell * sm / 2
+	if not glow.is_empty():
+		sheets["smooth_glow"] = Image.create(half * n, half * rows, false, Image.FORMAT_RGBA8)
 	for k in shots.size():
 		var i := k % n
 		var row := k / n
@@ -406,6 +438,9 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 			Rect2i(0, 0, cell, cell), Vector2i(i * cell, row * cell))
 		sheets["smooth_normal"].blit_rect(SpritePost.normals_down(normal[k], smo),
 			Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+	for k in glow.size():
+		glow[k].resize(half, half, Image.INTERPOLATE_TRILINEAR)
+		sheets["smooth_glow"].blit_rect(glow[k], Rect2i(0, 0, half, half), Vector2i(k % n, k / n) * half)
 	var out_dir: String = cfg["out_dir"]
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var files := {}

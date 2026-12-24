@@ -16,12 +16,13 @@
     "pixel": "sheet_pixel.png",
     "pixel_normal": "sheet_pixel_normal.png",
     "smooth": "sheet_smooth.png",
+    "smooth_glow": "sheet_smooth_glow.png",
     "smooth_grade50": "sheet_smooth_grade50.png",
     "smooth_normal": "sheet_smooth_normal.png"
   },
   "frames": 8,
-  "model": "res://art/characters/courier_tripo/source/courier.glb",
-  "model_height": 0.979980528354645,
+  "model": "res://art/characters/workframe/source/workframe.glb",
+  "model_height": 0.890869140625,
   "palette": "res://art/palette.hex",
   "pivot": [
     64,

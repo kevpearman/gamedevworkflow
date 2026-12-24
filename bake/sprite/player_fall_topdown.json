@@ -1,6 +1,7 @@
 {
   "_doc": "The player's fall in 512 px cells (see guard_fall_topdown.json).",
-  "model": "res://art/characters/courier_tripo/source/courier.glb",
+  "model": "res://art/characters/workframe/source/workframe.glb",
+  "glow": true,
   "facing_yaw_deg": 90.0,
   "camera_elevation_deg": 35.0,
   "directions": 8,

@@ -475,11 +475,13 @@ func _ready() -> void:
 	for id in ["idle", "run", "strafer", "strafel", "fire", "hit", "strike", "dash", "skid"]:
 		all = all and p._clip_first.has(id)
 	check(all, "every action has frames")
+	check(p.glow.visible and p.glow.frame == p.body.frame, "his lights glow, in step with the body")
 	check((p.body.texture as CanvasTexture).normal_texture != null, "the body carries a normal map for 2D lights")
 	var img := (p.body.texture as CanvasTexture).diffuse_texture.get_image()
 	var cell := img.get_width() / p.body.hframes
 	var tall := img.get_region(Rect2i(0, 6 * cell, cell, cell)).get_used_rect().size.y * p.sprite_scale
-	check(tall > 170 and tall < 215, "he draws ~190 px tall at 1080p (%.0f)" % tall)
+	# ~190 px from crown to heel; the aerial and the leading foot add a little
+	check(tall > 170 and tall < 225, "he draws about as tall as the guards (%.0f px)" % tall)
 	await reset(Vector2(300, 400))
 	p.aim_override = Vector2.DOWN
 	Input.action_press(&"move_right")

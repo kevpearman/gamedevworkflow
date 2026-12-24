@@ -132,10 +132,10 @@ func _build_sprite() -> void:
 	_load_sheet(dir)
 	_fall_textures = SliceEnemy.sheet_textures(FALL_DIR)
 
-## Colour and normal textures of a baked sheet; empty if it isn't there.
+## Colour, normal and glow textures of a baked sheet; empty if it isn't there.
 static func sheet_textures(dir: String) -> Array[Texture2D]:
 	var out: Array[Texture2D] = []
-	for f in ["sheet_smooth_grade50.png", "sheet_smooth_normal.png"]:
+	for f in ["sheet_smooth_grade50.png", "sheet_smooth_normal.png", "sheet_smooth_glow.png"]:
 		if ResourceLoader.exists(dir + f):
 			out.append(load(dir + f))
 	return out

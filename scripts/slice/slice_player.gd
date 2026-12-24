@@ -6,7 +6,7 @@ extends CharacterBody2D
 ## and a dash that crosses pits and low barriers. Units are 1080p pixels; the
 ## character is drawn ~190 px tall to match the baked-sprite target.
 ##
-## Visuals: the Tripo courier (a stand-in) baked at 8 facings with the action
+## Visuals: the work-frame Shell (Kev's Tripo model) baked at 8 facings with the action
 ## set in bake/sprite/player_topdown.json. A new model needs only a re-bake.
 ## If the bake is missing, a placeholder is drawn in code instead.
 
@@ -56,6 +56,7 @@ const CLIP_RATE := {
 @export var strike_reach := 125.0      # feet to feet
 
 var body: Sprite2D                 # the sheet, lit by 2D lights
+var glow: Sprite2D                 # his cyan lights, which shine in the dark
 var clip := "idle"
 var _clip_first := {}
 var _clip_count := {}
@@ -139,6 +140,14 @@ func _build_sprite() -> void:
 	body.scale = Vector2.ONE * sprite_scale
 	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(body)
+	glow = Sprite2D.new()              # a child, so it leans and squashes with him
+	glow.centered = false
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	glow.material = m
+	glow.self_modulate = Color(1.8, 1.8, 1.8)
+	body.add_child(glow)
 	_load_sheet(sprite_dir)
 	_fall_textures = SliceEnemy.sheet_textures(fall_dir)
 
@@ -152,6 +161,14 @@ func _load_sheet(dir: String) -> void:
 	body.hframes = int(meta["frames"])
 	body.vframes = int(meta["directions"])
 	body.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * (int(meta["smooth_cell"]) / int(meta["pixel_cell"]))
+	glow.visible = meta["files"].has("smooth_glow")
+	if glow.visible:
+		glow.texture = load(dir + meta["files"]["smooth_glow"])
+		glow.frame = 0
+		glow.hframes = body.hframes
+		glow.vframes = body.vframes
+		glow.scale = Vector2.ONE * 2.0      # baked at half size
+		glow.offset = body.offset / 2.0
 	_clip_first.clear()
 	_clip_count.clear()
 	for a in meta["animations"]:
@@ -204,6 +221,7 @@ func _animate(delta: float) -> void:
 		_anim_t += delta * float(rate[0]) * k
 		i = mini(int(_anim_t), n - 1) if id in ["hit", "death"] else posmod(floori(_anim_t), n)
 	body.frame = facing8() * body.hframes + int(_clip_first[id]) + i
+	glow.frame = body.frame
 
 ## Wound back until contact, then the swing, the follow-through and recovery.
 func _strike_frame() -> int:

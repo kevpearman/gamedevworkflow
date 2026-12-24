@@ -1,7 +1,8 @@
 # Making the player's real body
 
-For Kev, 24 Dec 2026. The courier in the game is a stand-in. This is what to
-generate to replace him. The game side needs one re-bake per model.
+For Kev, 24 Dec 2026. **Done the same day:** Kev's work-frame model is
+in the game (`art/characters/workframe/`). These are the steps, for the next body.
+The game side needs one re-bake per model.
 
 ## 1. The look: C, the work-frame Shell (chosen by Kev, 24 Dec)
 
