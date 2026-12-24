@@ -134,8 +134,8 @@ body part means a full set of baked sheets.
 
 | Chassis | Plays as | How you get it | Art cost |
 |---|---|---|---|
-| **Work-frame** | The gunner. 5 health, second dash. It takes the place of the Courier in earlier drafts | Start | Done: Kev's model is in the game |
-| **Samurai** | The melee body. 5 health, long sword, cuts through people as it dashes | Start | New model, a sword and sword animations |
+| **Work-frame** | The gunner. 5 health, steady, braces behind frontal armour for 3 s while it shoots. It takes the place of the Courier in earlier drafts | Start | Done: Kev's model is in the game |
+| **Samurai** | The melee body. 5 health, long sword, a second dash that cuts everyone it passes through | Start | New model, a sword and sword animations |
 | **Frame** | 8 health, slow, two weapons at once, no dash (shoulder charge) | Bought at the Bench | New model |
 | **Badge** | A body in guard uniform. Guards and staff ignore you until you shoot, hack in view or get scanned. 4 health | Lead 3 | Reuses the guard already in the game |
 | **Ghost** | 3 health, short cloak, quiet hacks | Lead 1 | New model |
@@ -154,7 +154,7 @@ least one Samurai and one gun body, and the third is any chassis you've unlocked
 
 **Service record.** Each chassis has three ranks, earned by using it: bank a
 total amount of paydata with it, then beat a zone boss with it, then clear a
-floor on its last point of health. Each rank adds one small trick (the Work-frame's
+floor on its last point of health. Each rank adds one small trick (the Samurai's
 second dash passes through bullets, for example). It's a reason to try a body
 you'd normally skip.
 
@@ -283,14 +283,15 @@ take either version:
 
 | Body | Normal version | Melee version |
 |---|---|---|
-| **Work-frame** | Second dash | **Dash strike:** the second dash hits everyone it passes through |
-| **Frame** | Brace behind frontal armour | **Ram:** the shoulder charge carries people into walls |
+| **Work-frame** | Brace: 3 s of frontal armour while you shoot | **Counter:** the first hit you take while braced is answered with a cut |
+| **Frame** | Shoulder charge in place of a dash; can't cross pits | **Ram:** the charge carries people into walls or pits |
 | **Badge** | Order a guard away | **Arrest:** silent takedown from the front on anyone still fooled |
 | **Ghost** | Cloak, broken by shooting | **Knife work:** a takedown doesn't break the cloak |
 | **Stray** | Fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone who gets close |
 | **Carrier** (later) | Launches a drone | **Tether:** the drone drags one enemy to you |
 
-The Samurai always has the dash strike.
+The Samurai has one ability, the **dash strike:** a second dash that cuts everyone it
+passes through.
 
 **Heavy hands** adds the same damage to every kind of strike. Long sword cuts needed
 in zone 1 as the upgrades go in:
@@ -404,7 +405,7 @@ Rules:
 | **Oona** | Offices | **Headcount**, the almanac (below) |
 | **Halina** | Offices | Vents and secret rooms on the map |
 | **Femi** | R&D | The Carrier chassis |
-| **Marchetti, twice** | R&D | Two dash variants: pick one per run |
+| **Marchetti, twice** | R&D | Two dash variants: pick one per run. They change the normal dash, so they work on every body except the Frame |
 | **Kit's copy** | R&D | The first hunter squad each run lets you go |
 | **Joan** | Offices, once the zone 3 boss is beaten | **Intercepts:** about once a floor you overhear a guard call with a real tip |
 | **Percival** | Executive | A fake-announcement program that draws guards away |
