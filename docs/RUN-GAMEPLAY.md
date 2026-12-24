@@ -129,7 +129,7 @@ added after this list. New content changes what a button does, never adds one.
 
 `UPGRADES.md` decides how bodies are unlocked and how much health they have.
 This is what each one's ability button does. The build you pick decides the version
-(section 5): Blade gets melee, Gun gets gun, and Blade and gun picks either.
+(section 5): Blade gets melee, Gun gets gun, and Both picks either.
 
 
 | Body | Gun version | Melee version | Why you'd pick it |
@@ -234,20 +234,21 @@ This comes from the zone only. Vacancies (section 9) still never add health.
 direction is his; the details are proposed. All three hack, dash and use the
 same buttons, and none is locked out of the others' weapons.
 
-| | **Blade** (street samurai) | **Gun** | **Blade and gun** |
+| | **Blade** (street samurai) | **Gun** | **Both** |
 |---|---|---|---|
 | In one line | Never stop moving | Own the room from a good spot | Shoot to open, cut to close |
-| Strike button | A forearm blade, from the first run | The plain shove | A forearm blade |
-| Special rule | **Reflexes:** each blade kill slows the world to 70% for 1.5 s, while you stay at full speed | **Steady:** stand still for half a second and shots bend slightly to the target and hit 25% harder | **Opening:** a target you've shot takes 50% more from your next cut, and a cut refills a third of the sidearm |
+| Strike button | **A long sword, from the first run** | The plain shove | A short forearm blade |
+| Sidearm | 6 rounds and no reload. Each melee kill loads 3 | Endless, with a reload | Endless, with a reload |
+| Special rule | **Reflexes:** each blade kill slows the world to 70% for 1.5 s, while you stay at full speed | **Steady:** stand still for half a second and shots bend slightly to the target and hit 25% harder | **Opening:** a target you've shot takes 50% more from your next cut, and a melee kill reloads the sidearm at once |
 | Good at | Crowds, tight rooms, silence | Heavies, drones, long aisles | Single tough guards, funding hacks |
 | Bad at | Drones, open floor, heavies firing | Being rushed, noise | No standout strength |
-| Loot to want | Long blade, legs and arms mods | Rifle, smart link, head mods | SMG or baton, any mix |
+| Loot to want | Legs and arms mods, axe for shields | Rifle, smart link, head mods | SMG, any mix of mods |
 
 - You pick a build when you pick the body. That sets the ability version (section 4),
   the special rule and what you start with. The rest comes from what you find.
-- **Blade has to be playable on run 1.** That's why the forearm blade is free and
-  not a lucky find.
-- `UPGRADES.md` decides how builds unlock and improve.
+- **Blade has to be playable on run 1,** so the sword comes with the build. It
+  doesn't use the found-weapon slot, which stays free for a gun or a rescued person.
+- All three are free from the first run. `UPGRADES.md` covers how each one improves.
 
 ### The street samurai
 
@@ -255,33 +256,31 @@ same buttons, and none is locked out of the others' weapons.
 tabletop games. That means chrome, speed and a sword, not a brawler. The
 details here are proposed.
 
-- **The look.** Bare metal forearms with a blade that folds out, and a long blade
-  carried on the back. The long blade is a separate model, so the body doesn't
-  need remaking.
+- **The look.** Bare metal forearms and a long sword, carried on the back when it isn't
+  in use. The sword is a separate model, so the body doesn't need remaking.
 - **Three cuts on one button.** Tap for left, right, then a harder finishing cut that
   throws the target. No timing to learn, and stopping early is fine.
 - **Draw cut.** Strike during a dash and you end it with a cut through the target.
 - **Cut the bullet.** Strike just as a shot reaches you (0.15 s) and it goes back at
-  whoever fired it. The guard's red laser already tells you when. Missing the moment
+  whoever fired it. Both blades can do it, the sword more easily. The guard's red laser already tells you when. Missing the moment
   means taking the hit. It works on single shots, not on a heavy's stream or a rail gun.
 - **Precise, then violent.** The blade's hits are clean: a short freeze, a bright line, a
   beat of quiet, then the target drops. The axe and the shove are the ones that
   throw people into walls.
 - **Never called that in the game.** The crew need their own word for it.
 
-**Melee weapons take the found-weapon slot** and never run out. They change what the
-strike button does, so you still have your sidearm on the trigger.
+**Found melee weapons** (baton and axe) take the found-weapon slot and never run out.
+Any build can use one, and it replaces what the strike button does.
 
 | Weapon | Damage | Swing | Guard | Shield guard | Heavy | What it adds |
 |---|---|---|---|---|---|---|
 | Shove (Gun build) | 20 | 0.45 s | 2 hits | 4 hits | 8 hits | Throws people |
-| **Forearm blade** (built in) | 20, 20, 30 | 0.4 s | 2 | 3 | 7 | Silent. Always there |
-| **Long blade** | 30, 30, 45 | 0.45 s | 2 | 3 | 5 | Reaches further, and a longer moment to cut bullets (0.25 s) |
+| **Forearm blade** (Both) | 20, 20, 30 | 0.4 s | 2 | 3 | 7 | Silent |
+| **Long sword** (Blade) | 25, 25, 40 | 0.45 s | 2 | 3 | 6 | Silent, reaches further, and a longer moment to cut bullets (0.25 s) |
 | Shock baton | 20 | 0.35 s | 2 | 4 | 8 | Shocks: can't shoot for 1 s |
 | Fire axe | 50 | 0.9 s, 0.3 s wind-up | 1 | 2 | 4 | Breaks shields, locks and glass |
 
-These are zone 1 hits with no upgrades. The forearm blade replaces the arm blade that
-used to be found. Each takes about as long to kill as a gun does. Melee's edge is
+These are zone 1 hits with no upgrades. Each takes about as long to kill as a gun does. Melee's edge is
 elsewhere, and it applies to every build:
 
 - **A melee kill gives 2 bandwidth bars, not 1,** whoever softened the target up.
@@ -301,7 +300,7 @@ enemies are poor targets up close, so even a samurai carries a pistol:
 | Company Shell | Explodes when it dies. Kill it and dash |
 
 **Cost:** two cut animations, a finishing cut and a draw cut for each body in eight
-directions, plus three weapon models. Test the three cuts and cutting bullets on one
+directions, plus four weapon models. Test the three cuts and cutting bullets on one
 body first. The project notes chose guns first (D8) because melee needs a person to
 judge the feel, so this needs Kev's hands on it early.
 
