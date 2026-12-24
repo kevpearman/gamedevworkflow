@@ -5,14 +5,16 @@ extends Node2D
 ## fast shots never tunnel through thin walls. Walls and low cover stop it.
 ## A target that has hit(damage, dir) takes the damage, and one whose
 ## dodges() returns true (a dashing player) lets it pass.
-## It is drawn GUN_H px up the screen (gun height) as an additive tracer.
+## `pos` is the shooter's own position, so a target or wall touching the gun
+## still counts. It is drawn GUN_H px up the screen (gun height) as an additive tracer.
 
 const LAYER_WORLD := 1
 const LAYER_PLAYER := 2
 const LAYER_LOW := 8
 const LAYER_ENEMY := 16
-const GUN_H := 80.0
+const GUN_H := 110.0
 const SPARK_TIME := 0.14
+const MUZZLE := 70.0               # the tracer shows from here on, clear of the shooter
 
 var velocity := Vector2.ZERO
 var damage := 1
@@ -23,6 +25,7 @@ var exclude: Array[RID] = []
 var hit_what: Object = null       # what stopped it (tests read this)
 var _spark := -1.0                # >= 0 once it has hit something
 var _tail := 0.0
+var _flown := 0.0
 
 ## Adds a bullet to the bullet layer (or `parent_hint`'s parent) and returns it.
 static func fire(from: Node2D, pos: Vector2, dir: Vector2, speed: float, team: String, dmg: int = 1) -> SliceBullet:
@@ -63,6 +66,7 @@ func _physics_process(delta: float) -> void:
 	for attempt in 4:
 		var q := PhysicsRayQueryParameters2D.create(global_position, global_position + step, mask, exclude)
 		q.collide_with_areas = true
+		q.hit_from_inside = true       # point blank: the gun is already inside the target
 		var hit := space.intersect_ray(q)
 		if hit.is_empty():
 			break
@@ -74,13 +78,20 @@ func _physics_process(delta: float) -> void:
 			continue
 		global_position = hit.position
 		hit_what = c
+		var dir := velocity.normalized()
 		if c.has_method("hit"):
-			c.hit(damage, velocity.normalized())
+			c.hit(damage, dir)
+		elif c is StaticBody2D:
+			SliceFx.impact(global_position, dir, hit.normal, c.get_meta("surface", "concrete"))
+			if c.get_parent() is SliceRoom:
+				c.get_parent().jolt_prop(c, dir, 1.5)
 		_spark = 0.0
 		queue_redraw()
 		return
 	global_position += step
-	_tail = minf(_tail + step.length(), 70.0)
+	_flown += step.length()
+	# faster shots leave a longer streak
+	_tail = minf(maxf(0.0, _flown - MUZZLE), velocity.length() * 0.047)
 	queue_redraw()
 
 func _draw() -> void:
@@ -91,6 +102,8 @@ func _draw() -> void:
 		for i in 6:
 			var a := velocity.angle() + PI + (i - 2.5) * 0.45
 			draw_line(up, up + Vector2.from_angle(a) * (10.0 + 30.0 * (1.0 - k)), Color(color, k), 2.0)
+		return
+	if _flown < MUZZLE:
 		return
 	var back := -velocity.normalized() * _tail
 	draw_line(up + back, up, Color(color, 0.35), 7.0)
