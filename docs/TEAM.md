@@ -140,20 +140,26 @@ without a menu:
 - **Line:** "That's a riot shield, model four. Hinge is rubbish. Hit the hinge."
 
 ### Stray, the Shell with no pilot
+**Kev, 24 Dec: Stray stays in the game for now.** Whether they're a playable body,
+a voice or something else is decided when we get close to building zone 3, once
+the gameplay is more fleshed out. Nothing before then should depend on them.
+
 - **Who:** what's left of the R&D boss, the Model Employee, a prototype body
-  that ran forty copied staff at once. Beating it sends
-  the copies back to their desks unharmed. The empty body gets up anyway, and Quill can't find a pilot's signal.
-- **Manner:** curious, literal, accidentally funny. Asks what happened to the
-  other bodies on the wall.
-- **Wants:** to know whether there are more like it.
-- **As a body:** you don't fully control it. It dodges some shots by itself,
-  won't fire on staff, and sometimes stops to look at things. If destroyed it
-  comes back from a backup, missing its memory of that run.
-- **What it is:** **not a person in a new body** (Kev rejected sleeves). Nobody
-  is stored in it. Forty people's habits stuck, and the leftovers added up to
-  someone new.
-- **Risk:** the story's rule is that nobody lives in a body, so losing one is
-  never a death. Stray is a deliberate single exception, and Kev may prefer none.
+  that ran forty copied staff at once. Beating it sends the copies back to
+  their desks unharmed. The empty body gets up anyway, and Quill can't find a
+  pilot's signal. The crew settle on "they".
+- **Manner:** curious, literal, accidentally funny. They ask what happened to
+  the other bodies on the wall.
+- **Wants:** to know whether there are more like them.
+- **As a body (idea, not decided):** you don't fully control them. They dodge
+  some shots by themselves, won't fire on staff, and sometimes stop to look at
+  things. If destroyed they come back from a backup, missing their memory of
+  that run.
+- **What they are:** **not a person in a new body** (Kev rejected sleeves).
+  Nobody is stored in there. Forty people's habits stuck, and the leftovers
+  added up to someone new.
+- **The rule they break:** nobody else lives in a body, so losing one is never
+  a death. Stray is the single exception.
 - **Hook:** if Stray is somebody, could the other Shells have been? The wall of
   barcodes starts to feel different.
 - **Line:** "You were in here before me. You left the light on."
@@ -188,8 +194,8 @@ them, after the R&D boss.
   warn Mags.
 - **Teo** learns there's a copy of him, which will keep working his debt off.
 - **Boyle** realises what he was signing for.
-- **Stray** is the opposite of the copies: they were taken from someone, and
-  it came from no one.
+- **Stray** is the opposite of the copies: the copies were taken from
+  someone, and Stray came from no one.
 
 Crew are living people outside the tower or getting out of it (apart from
 Stray). Rescued staff are voices on the van's rack, and `STORY.md` owns them.
