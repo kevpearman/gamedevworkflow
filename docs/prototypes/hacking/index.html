@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hacking minigame test</title>
+<meta name="claude:search" content="A playable test of a hacking minigame for a cyberpunk shooter. You play route cards to push a signal across a grid, past walls, sensors and hunting ICE, while a purge closes in behind and a guard walks up to your body. Five hacks in a row, with a new card to choose after each one. Dark game screen in amber and cyan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink0:#0b0c14;--ink1:#161826;--ink2:#23243a;--ink3:#474a61;--dim:#a9a8b8;--amber:#f2b866;--cream:#ffe9c2;--teal:#1e5a6b;--cyan:#3fc6d6;--ice:#d8fbff;--red:#ff5a6c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink0);color:#e9e6ef;font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:14px 16px 40px}
+h1,h2,h3,button,.num{font-family:'Chakra Petch','Trebuchet MS',sans-serif}
+h1{font-size:26px;line-height:1.1;margin:0}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;color:var(--dim)}
+.stats b{color:var(--cream);font-weight:600}
+.bar{display:inline-block;width:110px;height:10px;background:var(--ink2);vertical-align:middle;margin:0 6px}
+.bar i{display:block;height:100%;background:var(--amber)}
+#hp{letter-spacing:3px;color:var(--cyan)}
+#stage{position:relative;overflow:hidden;background:#000}
+#room{position:relative;overflow:hidden;aspect-ratio:2/1}
+#view{position:absolute;inset:0}
+#view>img{width:100%;height:100%;display:block}
+#guard{position:absolute;width:12.5%;aspect-ratio:1;background:url(guard.png) 0 0/1100% 100%;transform:translate(-50%,-91%);display:none}
+#laser{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hurt{position:absolute;inset:0;box-shadow:inset 0 0 90px var(--red);opacity:0;transition:opacity .35s}
+#panel{position:absolute;inset:0 38% 0 0;padding:14px 18px;background:#0b0c14e8;display:flex;flex-direction:column;gap:8px}
+#top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+#top h2{font-size:19px;margin:0;color:var(--cream)}
+#ports{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--amber)}
+#ports .got{color:var(--cyan)}
+#board{flex:1;width:100%;min-height:0;display:block;touch-action:manipulation}
+#hand{display:flex;gap:8px}
+.card{flex:1 1 0;max-width:150px;background:var(--ink2);border:2px solid var(--ink3);color:inherit;padding:6px 8px;text-align:left;cursor:pointer;font-size:14px;line-height:1.2;min-height:78px}
+.card svg{float:right;width:44px;height:44px}
+.card b{display:block;font-size:15px;color:var(--cream)}
+.card.prog{border-color:var(--amber)}
+.card.on{border-color:var(--ice);background:var(--teal)}
+.card.dead{opacity:.45}
+.card small{display:block;font:13px/1.25 'IBM Plex Sans',sans-serif;color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:6px 16px;background:transparent;border:2px solid var(--ink3);color:#e9e6ef;font-size:15px;cursor:pointer}
+.btn.go{background:var(--amber);border-color:var(--amber);color:#1a1208;font-weight:700;font-size:17px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+#card{position:absolute;inset:0;background:#0b0c14f5;padding:clamp(16px,3vw,34px);overflow:auto;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start}
+#card h2{font-size:28px;line-height:1.1;margin:0;color:var(--cream)}
+#card p{margin:0;max-width:60ch}
+#card[hidden]{display:none}
+.pick{display:flex;flex-wrap:wrap;gap:10px;width:100%}.pick .card{flex:1 1 140px;max-width:210px;min-height:96px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px 0 6px;align-items:center}
+label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--cyan)}
+select{font:16px 'IBM Plex Sans',sans-serif;min-height:44px;background:var(--ink2);color:inherit;border:2px solid var(--ink3);padding:4px 8px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 32px}
+.how h3{margin:12px 0 2px;font-size:18px;color:var(--amber)}.how p{margin:0;color:#cfcddb}
+@media(max-width:1000px){
+ #room{aspect-ratio:2.2}#view{inset:auto;width:150%;aspect-ratio:2/1;right:0;top:-47%;left:auto}
+ #panel{position:static;height:auto;background:var(--ink1);padding:12px}#board{flex:none;height:auto}
+ #card{position:absolute}#wrap{position:relative;min-height:470px;background:var(--ink1)}
+ .how{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1001px){#wrap{position:absolute;inset:0 38% 0 0}#wrap #panel{inset:0}}
+@media(max-width:480px){.card{padding:5px 6px}.card svg{float:none;display:block;width:34px;height:34px}.card:not(.prog) small{display:none}.pick .card small{display:block!important}}
+</style></head><body><main>
+<header><h1>Hacking minigame test</h1>
+<div class="stats"><span>Hack <b id="n">1</b> of 5</span><span>Health <span id="hp">●●●●●</span></span><span>Trace <span class="bar"><i id="tb"></i></span><b id="tr">0</b></span><span>Paydata <b id="pd">0</b></span></div></header>
+<div id="stage">
+ <div id="room"><div id="view"><img src="room.jpg" alt="Storage room seen from above, with your body standing at a terminal on the right"><div id="guard"></div><svg id="laser" viewBox="0 0 1600 800"></svg></div><div id="hurt"></div></div>
+ <div id="wrap"><div id="panel">
+  <div id="top"><h2 id="lv"></h2><div id="ports"></div></div>
+  <svg id="board" role="img" aria-label="Hacking grid"></svg>
+  <div id="hand"></div>
+  <div class="acts"><button class="btn" id="redraw">Redraw (R), +1 trace</button><button class="btn" id="leave">Pull out (Esc)</button></div>
+ </div><div id="card"></div></div>
+</div>
+<div class="opts">
+ <label for="room-s">Room <select id="room-s"><option value="guard">A guard turns up</option><option value="calm">Always calm</option></select></label>
+ <label for="purge-s"><input type="checkbox" id="purge-s" checked> Purge closes in</label>
+ <label for="sound-s"><input type="checkbox" id="sound-s" checked> Sound</label>
+ <button class="btn" id="restart">Start again</button>
+</div>
+<section class="how">
+ <div><h3>Your move</h3><p>Each card is a route. Click a glowing spot on the grid to send the signal there, or pick a card with 1 to 5, press it again to flip it, and press Space to play. Amber cards are looted programs. They're free to play.</p></div>
+ <div><h3>What's in the way</h3><p>Solid blocks stop you. Red crosses are sensors: they add 2 trace. Red diamonds are ICE. It steps towards you on every second card, and if it reaches you, you're thrown out.</p></div>
+ <div><h3>When to stop</h3><p>Any port you reach is yours to keep. Then pull out, or push on for the others before the purge arrives from the left. Being thrown out adds 4 trace and costs you the new card.</p></div>
+</section>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const H = Hack, $ = id => document.getElementById(id), C = 56;
+const FOUND = Object.keys(H.CARDS).filter(k => H.CARDS[k].found || H.CARDS[k].program);
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let run, s = null, sel = null, last = 0, room = null, picks = 0, offer = [], note = '';
+const fresh = () => ({ i: 0, deck: H.STARTER.slice(), trace: 0, hp: 5, data: 0, done: 0, ports: 0, stage: 'start' });
+
+let audio;
+function beep(f, len = .08, type = 'square', to = f) {
+  if (!$('sound-s').checked) return;
+  try {
+    audio ??= new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
+  } catch {}
+}
+
+const px = x => x * C + C / 2;
+function mini(c) {
+  if (!c.path) return '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 36 14v16L22 38 8 30V14z" fill="none" stroke="#f2b866" stroke-width="3"/><circle cx="22" cy="22" r="5" fill="#f2b866"/></svg>';
+  let x = 0, y = 0; const pts = [[0, 0], ...c.path.map(([a, b]) => [x += a, y += b])];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), ox = 22 - (Math.min(...xs) + Math.max(...xs)) * 6, oy = 22 - (Math.min(...ys) + Math.max(...ys)) * 6;
+  const q = pts.map(p => [ox + p[0] * 12, oy + p[1] * 12]), e = q.at(-1), col = c.smash ? '#ff5a6c' : '#3fc6d6';
+  return `<svg viewBox="0 0 44 44" aria-hidden="true"><polyline points="${q.join(' ')}" fill="none" stroke="${col}" stroke-width="4" ${c.name === 'Crawlspace' ? 'stroke-dasharray="3 4"' : ''}/><circle cx="${q[0][0]}" cy="${q[0][1]}" r="3" fill="#a9a8b8"/><circle cx="${e[0]}" cy="${e[1]}" r="5" fill="${col}"/></svg>`;
+}
+const cardHtml = (id, attr, cls = '') => { const c = H.CARDS[id]; return `<button class="card ${c.program ? 'prog' : ''} ${cls}" ${attr}>${mini(c)}<b>${c.name}</b><small>${c.text}</small></button>`; };
+
+// One move per landing spot: the chosen card's, or else the one with least harm.
+function spots() {
+  const by = new Map();
+  for (const m of H.moves(s)) {
+    if (m.program || (sel && m.slot !== sel.slot)) continue;
+    const k = m.path.at(-1).join(), old = by.get(k), val = m.ports * 9 + m.data * 2 - m.trips * 2;
+    if (!old || val > old.val) by.set(k, { m, val });
+  }
+  return [...by.values()].map(v => v.m);
+}
+function chosen() { return sel && H.moves(s).find(m => m.slot === sel.slot && (m.program || m.flip === sel.flip)); }
+
+function drawBoard(hover) {
+  const b = $('board'), W = s.w * C, Ht = s.h * C, show = hover || chosen(), out = [];
+  b.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
+  for (let x = 0; x < s.w; x++) for (let y = 0; y < s.h; y++) {
+    const c = s.cells[x + ',' + y], X = px(x), Y = px(y);
+    if (x < s.w - 1) out.push(`<path d="M${X} ${Y}h${C}" stroke="#2f3044" stroke-width="2"/>`);
+    if (y < s.h - 1) out.push(`<path d="M${X} ${Y}v${C}" stroke="#2f3044" stroke-width="2"/>`);
+    out.push(`<circle cx="${X}" cy="${Y}" r="4" fill="#474a61"/>`);
+    if (c === 'wall') out.push(`<path d="M${X - 23} ${Y - 23}h46v46h-46z" fill="#474a61"/><path d="M${X - 23} ${Y - 23}h46v9h-46z" fill="#6e7088"/><path d="M${X - 23} ${Y + 6}h46M${X} ${Y - 14}v20M${X - 11} ${Y + 6}v17M${X + 11} ${Y + 6}v17" stroke="#23243a" stroke-width="3"/>`);
+    if (c === 'trip') out.push(`<path d="M${X - 13} ${Y - 13}l26 26m0-26l-26 26" stroke="#ff5a6c" stroke-width="${s.spoof > 0 ? 1.5 : 4}"/>`);
+    if (c === 'data') out.push(`<path d="M${X - 11} ${Y - 9}h22v18h-22z" fill="#f2b866"/><path d="M${X - 6} ${Y - 3}h12m-12 6h12" stroke="#3a2a22" stroke-width="2"/>`);
+  }
+  s.ports.forEach((p, i) => out.push(`<circle cx="${px(p.x)}" cy="${px(p.y)}" r="19" fill="${p.got ? '#3fc6d6' : '#0b0c14'}" stroke="${p.got ? '#d8fbff' : '#f2b866'}" stroke-width="4"/><text x="${px(p.x)}" y="${px(p.y) + 7}" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="20" fill="${p.got ? '#0b0c14' : '#ffe9c2'}">${'ABC'[i]}</text>`));
+  if (s.trail.length > 1) out.push(`<polyline points="${s.trail.map(p => p.map(px)).join(' ')}" fill="none" stroke="#1e5a6b" stroke-width="12" stroke-linejoin="round"/><polyline points="${s.trail.map(p => p.map(px)).join(' ')}" fill="none" stroke="#3fc6d6" stroke-width="5" stroke-linejoin="round"/>`);
+  if (show?.path?.length) out.push(`<polyline points="${[s.tip, ...show.path].map(p => p.map(px)).join(' ')}" fill="none" stroke="#d8fbff" stroke-width="5" stroke-dasharray="7 6"/>`);
+  if (s.decoy) out.push(`<circle cx="${px(s.decoy.at[0])}" cy="${px(s.decoy.at[1])}" r="16" fill="none" stroke="#f2b866" stroke-width="3" stroke-dasharray="5 4"/>`);
+  for (const [x, y] of s.ice) out.push(`<path d="M${px(x)} ${px(y) - 21}l21 21-21 21-21-21z" fill="${s.freeze > 0 ? '#474a61' : '#ff5a6c'}"/><path d="M${px(x)} ${px(y) - 9}l9 9-9 9-9-9z" fill="${s.iceReady && s.freeze <= 0 ? '#fff' : '#0b0c14'}"/>`);
+  if ($('purge-s').checked) {
+    if (s.purge >= 0) out.push(`<path d="M0 0h${(s.purge + 1) * C}v${Ht}h-${(s.purge + 1) * C}z" fill="#ff5a6c" opacity=".42"/>`);
+    out.push(`<path id="edge" d="M0 0v${Ht}" stroke="#ff5a6c" stroke-width="4"/>`);
+  }
+  out.push(`<circle cx="${px(s.tip[0])}" cy="${px(s.tip[1])}" r="11" fill="#d8fbff" stroke="#3fc6d6" stroke-width="5"/>`);
+  if (!s.over) spots().forEach(m => { const [x, y] = m.path.at(-1), hot = show && show.path.at(-1)?.join() === [x, y].join();
+    out.push(`<g data-spot="${m.slot},${m.flip}" style="cursor:pointer"><path d="M${x * C} ${y * C}h${C}v${C}h-${C}z" fill="#3fc6d6" opacity="${hot ? .4 : .16}"/><circle cx="${px(x)}" cy="${px(y)}" r="24" fill="none" stroke="${m.trips ? '#ff5a6c' : '#3fc6d6'}" stroke-width="3"/></g>`); });
+  b.innerHTML = out.join('');
+}
+function drawHand() {
+  const ok = new Set(H.moves(s).map(m => m.slot));
+  $('hand').innerHTML = s.hand.map((id, i) => cardHtml(id, `data-slot="${i}" aria-pressed="${sel?.slot === i}"`, (sel?.slot === i ? 'on ' : '') + (ok.has(i) ? '' : 'dead'))).join('');
+}
+function drawStats() {
+  const tr = Math.min(100, run.trace + (s && run.stage === 'play' ? s.trace : 0));
+  $('n').textContent = Math.min(5, run.i + 1); $('hp').textContent = '●'.repeat(Math.max(0, run.hp)) + '○'.repeat(5 - Math.max(0, run.hp));
+  $('tr').textContent = tr; $('tb').style.width = tr + '%'; $('pd').textContent = run.data + (s && run.stage === 'play' ? s.data : 0);
+  if (s) { $('lv').textContent = s.level.name; $('ports').innerHTML = s.ports.map((p, i) => `<span class="${p.got ? 'got' : ''}">${'ABC'[i]} ${p.name}${p.got ? ' ✓' : ''}</span>`).join(''); }
+}
+function draw(hover) { drawBoard(hover); drawHand(); drawStats(); }
+
+function card(html) { $('card').hidden = !html; $('card').innerHTML = html || ''; }
+function menu() {
+  const lv = H.LEVELS[run.i];
+  if (run.stage === 'start') card(`<h2>${lv.name}</h2><p>${lv.place}. Reach ${lv.ports.length === 2 ? 'either port' : 'any port'} on the right: ${lv.ports.map((p, i) => 'ABC'[i] + ' ' + p.toLowerCase()).join(', ')}.${lv.ice ? ' There\'s ICE in this one.' : ''}</p><p>${run.i === 0 ? 'This room is quiet, so take a look round.' : $('room-s').value === 'guard' ? 'Someone is patrolling near your body.' : 'The room is quiet.'}</p><button class="btn go" id="go">Jack in</button>`);
+  if (run.stage === 'pick') card(`<h2>${note}</h2><p>Take a card for your deck${picks > 1 ? ' (two this time)' : ''}. You have ${run.deck.length}.</p><div class="pick">${offer.map(id => cardHtml(id, `data-pick="${id}"`)).join('')}</div><button class="btn" id="skip">Take none</button>`);
+  if (run.stage === 'fail') card(`<h2>${note}</h2><p>The terminal is dead and the alarm went up: 4 more trace, and no new card. In the game you'd still have the other way in.</p><button class="btn go" id="next">Next terminal</button>`);
+  if (run.stage === 'end') card(`<h2>${run.hp > 0 ? `${run.done} of 5 hacked` : 'Your body was shot'}</h2><p>${run.ports} ports, ${run.data} paydata, ${run.trace} trace, and a deck of ${run.deck.length} cards.</p><button class="btn go" id="again">Go again</button>`);
+  if (run.stage === 'play') card('');
+}
+function begin() {
+  s = H.create(run.i, run.deck, Math.random() * 2 ** 32); sel = null; run.stage = 'play';
+  room = { t: 0, shot: 0, hit: false, on: run.i > 0 && $('room-s').value === 'guard' };
+  menu(); draw(); $('stage').scrollIntoView({ block: innerWidth > 1000 ? 'nearest' : 'start' }); last = performance.now(); beep(220, .25, 'sawtooth', 880); requestAnimationFrame(loop);
+}
+function ended() {
+  run.trace = Math.min(100, run.trace + s.trace); run.data += s.data; run.ports += s.got.length;
+  const thrown = s.over === 'ice' || s.over === 'purge', won = s.got.length > 0; if (won) run.done++;
+  $('guard').style.display = 'none'; $('laser').innerHTML = '';
+  note = s.over === 'ice' ? 'The ICE caught you' : s.over === 'purge' ? 'Purged' : won ? 'In and out in ' + s.time.toFixed(1) + ' seconds' : 'You pulled out with nothing';
+  if (thrown && won) note += `, but you keep ${s.got.join(' and ')}`;
+  beep(thrown ? 300 : 500, .3, 'sawtooth', thrown ? 60 : 1200);
+  if (run.hp <= 0) run.stage = 'end';
+  else if (thrown || !won) { run.stage = run.i === 4 ? 'end' : 'fail'; if (!thrown && run.stage === 'fail') { next(); return; } }
+  else if (run.i === 4) run.stage = 'end';
+  else { run.stage = 'pick'; picks = s.got.includes('New card') ? 2 : 1; deal(); }
+  drawStats(); menu();
+}
+function deal() { offer = H.shuffle(FOUND.slice(), Math.random).slice(0, 3); }
+function next() { run.i++; run.stage = 'start'; s = H.create(run.i, run.deck, 1); draw(); menu(); }
+function act(m) {
+  if (!m || s.over || run.stage !== 'play') return;
+  const got = s.got.length, tr = s.trace; H.play(s, m); sel = null;
+  if (s.got.length > got) beep(660, .2, 'square', 1320); else if (s.trace > tr) beep(180, .15, 'sawtooth'); else beep(420 + s.tip[0] * 50, .06);
+  draw(); if (s.over) ended();
+}
+function redo() { if (run.stage !== 'play') return; H.redraw(s); sel = null; beep(260, .06); draw(); if (s.over) ended(); }
+function quit() { if (run.stage !== 'play') return; H.leave(s); ended(); }
+
+// The room carries on while you hack: the guard arrives after 8.5 s, then fires every 2 s.
+function roomTick(dt) {
+  const g = $('guard'); if (!room.on) return;
+  room.t += dt; const walk = Math.min(1, Math.max(0, (room.t - 5) / 3.5)), x = 1560 - 130 * walk, y = 960 - 270 * walk;
+  g.style.display = room.t > 5 ? 'block' : 'none'; g.style.left = x / 16 + '%'; g.style.top = y / 8 + '%';
+  const since = room.t - 9 - room.shot * 2, aiming = walk === 1 && since > -.45 && since < 0;
+  const f = walk < 1 ? Math.floor(room.t * 10) % 8 : since < -1.6 && room.shot ? 9 : 8;
+  g.style.backgroundPosition = f * 10 + '% 0';
+  $('laser').innerHTML = aiming ? `<path d="M${x - 25} ${y - 95}L1355 330" stroke="#ff5a6c" stroke-width="3"/>` : '';
+  if (since >= 0) { room.shot++; run.hp--; beep(120, .2, 'sawtooth', 40); $('hurt').style.opacity = 1; setTimeout(() => $('hurt').style.opacity = 0, 160); drawStats(); if (run.hp <= 0) { H.leave(s); ended(); } }
+}
+function loop(now) {
+  if (run.stage !== 'play' || s.over) return;
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  const was = s.purge, on = $('purge-s').checked; H.tick(s, dt, on);
+  if (s.purge !== was) { beep(90, .1, 'triangle'); draw(); }
+  const e = $('edge');
+  if (e) e.setAttribute('transform', `translate(${Math.min(s.w, Math.max(0, (s.clock - s.level.grace) / s.level.step + 1)) * C} 0)`);
+  if (s.over) { ended(); return; }
+  roomTick(dt);
+  if (run.stage === 'play') requestAnimationFrame(loop);
+}
+
+const spotMove = e => { const g = e.target.closest?.('[data-spot]'); if (!g) return null; const [a, f] = g.dataset.spot.split(',').map(Number); return H.moves(s).find(m => m.slot === a && m.flip === f); };
+let hoverKey = '';
+$('board').addEventListener('pointermove', e => { if (run.stage !== 'play' || e.pointerType === 'touch') return; const m = spotMove(e), k = m ? m.slot + ',' + m.flip : ''; if (k !== hoverKey) { hoverKey = k; drawBoard(m); document.querySelectorAll('#hand .card').forEach((c, i) => c.classList.toggle('on', m ? m.slot === i : sel?.slot === i)); } });
+$('board').addEventListener('pointerdown', e => { if (run.stage === 'play') act(spotMove(e)); });
+function pickCard(i) {
+  if (run.stage !== 'play' || !s.hand[i]) return;
+  const ms = H.moves(s).filter(m => m.slot === i); if (!ms.length) return;
+  if (ms[0].program) { act(ms[0]); return; }
+  const at = sel?.slot === i ? ms.findIndex(m => m.flip === sel.flip) : -1;
+  sel = { slot: i, flip: ms[(at + 1) % ms.length].flip }; draw();
+}
+$('hand').addEventListener('click', e => { const c = e.target.closest('[data-slot]'); if (c) pickCard(+c.dataset.slot); });
+$('card').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'go') begin();
+  if (b.id === 'next' || b.id === 'skip') next();
+  if (b.id === 'again') reset();
+  if (b.dataset.pick) { run.deck.push(b.dataset.pick); if (--picks > 0) { deal(); menu(); } else next(); }
+});
+addEventListener('keydown', e => {
+  if (run.stage !== 'play' || e.target.matches('select,input')) return;
+  if (e.key >= '1' && e.key <= '5') pickCard(+e.key - 1);
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); act(chosen()); }
+  else if (e.key === 'r' || e.key === 'R') redo();
+  else if (e.key === 'Escape') quit();
+});
+$('redraw').onclick = redo; $('leave').onclick = quit; $('restart').onclick = () => reset();
+function reset(from) { run = from || fresh(); if (run.stage !== 'end') run.stage = 'start'; $('guard').style.display = 'none'; $('laser').innerHTML = ''; s = H.create(run.i, run.deck, 1); sel = null; draw(); menu(); }
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ run }));
+if (hot?.ready) hot.ready(d => reset(d?.run)); else reset(hot?.data?.run);
+}
+</script></body></html>
