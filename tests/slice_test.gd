@@ -92,7 +92,7 @@ func _combat(hz: float) -> void:
 	await reset(Vector2(300, 560))
 	var g := await _enemy_at(Vector2(700, 560))
 	check(g.hp == g.max_hp and g.alive(), "a guard spawns with %d HP" % g.max_hp)
-	check(g.body != null and g.has_clip("strafe_l") and g.has_clip("death") and g.body.texture.diffuse_texture.resource_path.contains("guard_topdown"),
+	check(g.body != null and g.has_clip("strafe_l") and g.body.texture.diffuse_texture.resource_path.contains("guard_topdown"),
 		"the guard draws the baked Tripo guard sheet with rifle clips")
 	g.face = Vector2.RIGHT
 	g.velocity = Vector2(0, 200)
@@ -113,7 +113,7 @@ func _combat(hz: float) -> void:
 		if p.fire() != null:
 			fired += 1
 	check(not g.alive(), "the guard dies after %d more hits" % fired)
-	check(g._clip == "death", "a dead guard plays its fall")
+	check(g._clip.begins_with("fall_") and g.has_clip(g._clip), "a dead guard plays a fall (%s)" % g._clip)
 	await frames(int(hz * 2.6))
 	check(not is_instance_valid(g), "the dead guard falls, fades out and is removed")
 	p.aim_override = Vector2.RIGHT
@@ -190,7 +190,7 @@ func _combat(hz: float) -> void:
 	p.hit(1, Vector2.LEFT)
 	await frames(2)
 	check(p.state == SlicePlayer.State.DEAD and main.dead, "losing the last HP destroys the body")
-	check(p.clip == "death", "he falls")
+	check(p.clip.begins_with("fall_") and p._clip_first.has(p.clip), "he falls (%s)" % p.clip)
 	check(main._banner.text.begins_with("BODY DESTROYED"), "the death banner shows")
 	var dpos := p.global_position
 	Input.action_press(&"move_left")
@@ -470,21 +470,24 @@ func _ready() -> void:
 	check(e == 0 and n == 2 and sw == 5, "8-way facing: E=0 N=2 SW=5 (got %d %d %d)" % [e, n, sw])
 
 	print("-- player sprite (8 facings, action set)")
-	check(p.body != null and p.body.vframes == 8, "player uses the baked sheet, 8 facings")
+	check(p.body != null and p.body.vframes == 8 * int(p._per_facing / p.body.hframes), "player uses the baked sheet, 8 facings")
 	var all := true
-	for id in ["idle", "run", "strafer", "strafel", "fire", "hit", "strike", "dash", "skid"]:
+	for id in ["idle", "run", "strafer", "strafel", "fire", "hit", "strike", "dash", "rise", "start", "skid", "settle"]:
 		all = all and p._clip_first.has(id)
 	check(all, "every action has frames")
 	check(p.glow.visible and p.glow.frame == p.body.frame, "his lights glow, in step with the body")
 	check((p.body.texture as CanvasTexture).normal_texture != null, "the body carries a normal map for 2D lights")
 	var img := (p.body.texture as CanvasTexture).diffuse_texture.get_image()
 	var cell := img.get_width() / p.body.hframes
-	var tall := img.get_region(Rect2i(0, 6 * cell, cell, cell)).get_used_rect().size.y * p.sprite_scale
+	var south := 6 * p._per_facing / p.body.hframes * cell      # the row he faces the camera in
+	var tall := img.get_region(Rect2i(0, south, cell, cell)).get_used_rect().size.y * p.sprite_scale
 	# ~190 px from crown to heel; the aerial and the leading foot add a little
 	check(tall > 170 and tall < 225, "he draws about as tall as the guards (%.0f px)" % tall)
 	await reset(Vector2(300, 400))
 	p.aim_override = Vector2.DOWN
 	Input.action_press(&"move_right")
+	await frames(4)
+	check(p.clip == "start" and p.velocity.x > 100.0, "he pushes off into the run, already moving (%s, %.0f px/s)" % [p.clip, p.velocity.x])
 	await frames(int(hz * 0.2))
 	check(p.clip == "run" and p.facing8() == 0, "running right while aiming down faces the run (%s_%d)" % [p.clip, p.facing8()])
 	p.face_aim(0.2)
@@ -493,6 +496,8 @@ func _ready() -> void:
 	Input.action_release(&"move_right")
 	await frames(2)
 	check(p.clip == "skid", "letting go at a run skids (%s)" % p.clip)
+	await frames(int(hz * 0.15))
+	check(p.clip == "settle", "his weight settles (%s)" % p.clip)
 	await frames(int(hz * 0.3))
 	check(p.clip == "idle", "then he stands (%s)" % p.clip)
 	p._fire_left = 0.0
@@ -510,7 +515,13 @@ func _ready() -> void:
 	await reset(Vector2(300, 560))
 	p.start_dash(Vector2.RIGHT)
 	await frames(2)
-	check(p.clip == "dash", "dashing has its own pose")
+	check(p.clip == "dash", "dashing is a dive...")
+	await frames(int(hz * p.dash_time))
+	check(p.clip == "rise", "...and he rolls back to his feet (%s)" % p.clip)
+	p._fire_left = 0.0
+	check(p.fire() != null, "he can fire while rising")
+	await frames(1)
+	check(p.clip != "rise", "and firing cuts the roll short (%s)" % p.clip)
 	await reset(Vector2(300, 560))
 	p.start_strike()
 	var poses := {}
@@ -518,8 +529,22 @@ func _ready() -> void:
 		await frames(1)
 		if p.clip == "strike":
 			poses[p.body.frame] = true
-	check(poses.size() == 5, "a strike shows its five poses in turn (%d)" % poses.size())
+	check(poses.size() == 6, "a strike shows its six poses in turn (%d)" % poses.size())
 	p.aim_override = Vector2.RIGHT
+
+	print("-- falls")
+	check(SliceEnemy.fall_clip(Vector2.LEFT, Vector2.RIGHT, false) == "fall_back" \
+		and SliceEnemy.fall_face("fall_back", Vector2.RIGHT) == Vector2.LEFT, "hit from the front he goes over backwards, along the blow")
+	check(SliceEnemy.fall_clip(Vector2.LEFT, Vector2.RIGHT, true) == "fall_fold", "or folds up")
+	check(SliceEnemy.fall_clip(Vector2.RIGHT, Vector2.RIGHT, true) == "fall_forward" \
+		and SliceEnemy.fall_face("fall_forward", Vector2.RIGHT) == Vector2.RIGHT, "hit from behind he drops on his face, along the blow")
+	var falls_ok := true
+	for dir in [SliceEnemy.FALL_DIR, p.fall_dir]:
+		var fm: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))
+		var ids: Array = fm["animations"].map(func(a: Dictionary) -> String: return a["id"])
+		for id in ["fall_back", "fall_fold", "fall_forward"]:
+			falls_ok = falls_ok and ids.has(id)
+	check(falls_ok, "both fall sheets hold all three deaths")
 
 	print("-- two rooms (Isaac-style doors)")
 	var dock: SliceRoom = main.rooms["dock"]

@@ -408,24 +408,27 @@ func _write(shots: Array, colour: Array, normal: Array, glow: Array, m: Dictiona
 	var sm: int = cfg["smooth_scale"]
 	var post := SpritePost.new(cfg["palette"])
 	var n := shots.size() / _dirs          # frames per facing = sheet columns
-	var rows := _dirs
+	# "sheet_rows": each facing wraps over this many rows, when one would be too wide.
+	var wrap := int(cfg.get("sheet_rows", 1))
+	var cols := ceili(n / float(wrap))
+	var rows := _dirs * wrap
 	var sheets := {
-		"pixel": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
-		"pixel_normal": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
-		"smooth": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
-		"smooth_normal": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
+		"pixel": Image.create(cell * cols, cell * rows, false, Image.FORMAT_RGBA8),
+		"pixel_normal": Image.create(cell * cols, cell * rows, false, Image.FORMAT_RGBA8),
+		"smooth": Image.create(cell * sm * cols, cell * sm * rows, false, Image.FORMAT_RGBA8),
+		"smooth_normal": Image.create(cell * sm * cols, cell * sm * rows, false, Image.FORMAT_RGBA8),
 	}
 	# Review variants of the smooth sheet: palette-graded and ungraded colour.
 	# Not checked by the test; they exist to compare against the full snap.
 	var grades: Array = cfg.get("smooth_variants", [])
 	for g in grades:
-		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8)
+		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * cols, cell * sm * rows, false, Image.FORMAT_RGBA8)
 	var half := cell * sm / 2
 	if not glow.is_empty():
-		sheets["smooth_glow"] = Image.create(half * n, half * rows, false, Image.FORMAT_RGBA8)
+		sheets["smooth_glow"] = Image.create(half * cols, half * rows, false, Image.FORMAT_RGBA8)
 	for k in shots.size():
-		var i := k % n
-		var row := k / n
+		var i := (k % n) % cols
+		var row := (k / n) * wrap + (k % n) / cols
 		var px := post.to_pixel(colour[k], ss, float(cfg["pixel_coverage"]))
 		var smo := post.to_smooth(colour[k], ss / sm)
 		for g in grades:
@@ -440,7 +443,7 @@ func _write(shots: Array, colour: Array, normal: Array, glow: Array, m: Dictiona
 			Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
 	for k in glow.size():
 		glow[k].resize(half, half, Image.INTERPOLATE_TRILINEAR)
-		sheets["smooth_glow"].blit_rect(glow[k], Rect2i(0, 0, half, half), Vector2i(k % n, k / n) * half)
+		sheets["smooth_glow"].blit_rect(glow[k], Rect2i(0, 0, half, half), Vector2i((k % n) % cols, (k / n) * wrap + (k % n) / cols) * half)
 	var out_dir: String = cfg["out_dir"]
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var files := {}
@@ -462,6 +465,8 @@ func _write(shots: Array, colour: Array, normal: Array, glow: Array, m: Dictiona
 		"model": cfg["model"],
 		"config": config_path(),
 		"frames": n,
+		"columns": cols,
+		"sheet_rows": wrap,
 		"directions": _dirs,
 		"camera_elevation_deg": cfg["camera_elevation_deg"],
 		"animations": ranges,

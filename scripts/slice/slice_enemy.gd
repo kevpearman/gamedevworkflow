@@ -107,9 +107,11 @@ func _ready() -> void:
 const CLIP_RATE := {
 	"idle": [2.0, 0.0], "walk": [5.85, 101.0], "fire": [11.0, 0.0],
 	"strafe_r": [12.0, 333.0], "strafe_l": [15.0, 284.0],
-	"hit": [5.0, 0.0], "death": [6.0, 0.0],
+	"hit": [5.0, 0.0],
+	"fall_back": [9.0, 0.0], "fall_fold": [8.0, 0.0], "fall_forward": [9.0, 0.0],
 }
-const ONE_SHOT := ["fire", "hit", "death"]
+const ONE_SHOT := ["fire", "hit", "fall_back", "fall_fold", "fall_forward"]
+const DOWN_FRAME := 4.0                 # of a fall: the body is on the floor
 
 var _clip := "idle"
 var _clip_hold := 0.0        # seconds a one-shot clip keeps the body
@@ -148,7 +150,7 @@ func _load_sheet(dir: String) -> void:
 		ct.normal_texture = load(dir + _meta["files"]["smooth_normal"])
 	body.texture = ct
 	body.frame = 0                    # sheets differ in size: keep it in range
-	body.hframes = int(_meta["frames"])
+	body.hframes = int(_meta.get("columns", _meta["frames"]))
 	body.vframes = int(_meta.get("directions", 1))
 	var s: int = int(_meta["smooth_cell"]) / int(_meta["pixel_cell"])
 	body.offset = -Vector2(_meta["pivot"][0], _meta["pivot"][1]) * s
@@ -254,6 +256,18 @@ func _use_fall_sheet() -> void:
 		return
 	_load_sheet(FALL_DIR)
 
+## Which death fits a blow along `dir` on a figure facing `facing`. Hit from
+## behind he drops on his face. From the front he goes over backwards, or, if
+## `crumple`, folds up on the spot.
+static func fall_clip(facing: Vector2, dir: Vector2, crumple: bool) -> String:
+	if facing.dot(dir) > 0.0:
+		return "fall_forward"
+	return "fall_fold" if crumple else "fall_back"
+
+## The way to turn him so that the fall carries on along the blow.
+static func fall_face(id: String, dir: Vector2) -> Vector2:
+	return dir if id == "fall_forward" else -dir
+
 func _die(dir: Vector2, throw: float) -> void:
 	state = State.DEAD
 	_use_fall_sheet()
@@ -261,17 +275,18 @@ func _die(dir: Vector2, throw: float) -> void:
 	collision_layer = 0
 	collision_mask = LAYER_WORLD | LAYER_LOW        # a thrown body stops at walls
 	velocity = Vector2.ZERO
-	_play_once("death", 99.0)
+	# A blow throws him over; only a shot, or a slam that ends it, folds him up.
+	var fall := fall_clip(face, dir, throw < SliceFeel.v("strike_throw") and _rng.randf() < 0.4)
+	face = fall_face(fall, dir)
+	_play_once(fall, 99.0)
 	_knock = dir * throw
 	_thrown = throw > 0.0
 	if SliceFeel.v("corpses") > 0.0:
-		face = dir.rotated(PI / 2.0)     # the clip falls to his left: that's now along the blow
-		_anim_t = 3.0                    # already off balance; skip the slow start
 		died.emit(self)
 		return                           # the body stays where it lands
 	died.emit(self)
 	var tw := create_tween()
-	tw.tween_interval(1.6 if has_clip("death") else 0.0)   # let the fall play
+	tw.tween_interval(1.6)   # let the fall play
 	tw.tween_property(self, ^"modulate", Color(0.3, 0.3, 0.3, 0.0), 0.6)
 	tw.tween_callback(queue_free)
 
@@ -281,7 +296,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		_animate(delta)
 		_fly(delta)
-		if not _landed and _anim_t >= 6.0:
+		if not _landed and _anim_t >= DOWN_FRAME:
 			_landed = true
 			SliceFx.sound("fall", global_position)
 			SliceFx.dust(global_position, _knock.normalized(), 3.0)
