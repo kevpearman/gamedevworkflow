@@ -1,4 +1,4 @@
-# Upgrades and unlocks: fourth draft (24 Dec 2026)
+# Upgrades and unlocks: fifth draft (24 Dec 2026)
 
 Everything kept between runs: bodies, the van, and what you unlock by finding
 things in the tower. It builds on `GAME-DESIGN.md` section 4.
@@ -98,6 +98,7 @@ the paydata you collect while using that body, so a wreck pays best.
 | Open ports | One of the four mod slots holds two mods |
 | Hot spare | The last-second restart works twice a run, not once |
 | Wired | +1 bandwidth |
+| Quick nerves | Time slows for half a second when someone starts aiming at you |
 | Long arms | Strikes reach 40% further |
 | Live knuckles | Strikes shock whoever they hit |
 
@@ -110,6 +111,7 @@ the paydata you collect while using that body, so a wreck pays best.
 | Loud servos | Footsteps make noise | +15% |
 | Faulty gyro | Shots spread wider while moving | +20% |
 | Bad knee | Dash is 30% shorter | +20% |
+| Honour chip | Refuses to do takedowns from behind | +20% |
 | Known serial | Cameras spot you twice as fast | +20% |
 | Jammed port | One of the four mod slots doesn't work | +20% |
 | Stiff shoulder | Strikes are 30% slower | +10% |
@@ -119,7 +121,7 @@ the paydata you collect while using that body, so a wreck pays best.
 | Ownership dispute | One hunter arrives early on each floor | +35% |
 
 Rules: no perk and fault that cancel out (Soft soles with Loud servos), at most one
-fault about strikes, and
+fault about strikes or takedowns, and
 nothing that relies on telling colours apart, and nothing that takes aim or
 movement out of the player's hands.
 
@@ -213,7 +215,7 @@ tree.
 | 2 | Hot loads II | +70% gun damage in total | Heavy hands II: +15 in total | 120 |
 | 2 | Leave it out | Remove up to 3 items from the drop pool |  | 100 |
 | 3 | Fitted | Choose 1 of 3 mods before each run | Close work: the 3 mods offered are all melee ones | 220 |
-| 3 | Hot loads III | Double gun damage in total | Heavy hands III: +20 in total. One bare strike drops a zone 1 guard | 260 |
+| 3 | Hot loads III | Double gun damage in total | Heavy hands III: +20 in total. One cut drops a zone 1 guard | 260 |
 
 **Board.** Opens when Teo joins. Tier 3 part: Teo's debt file (Offices).
 
@@ -240,18 +242,40 @@ upgrade, as an option to test. It's two steps at the Rig:
 with a body nobody saw being shot, make Corner eye free from the start. If Tripwire
 takes away the tension, cut it.
 
-### The melee side
+### Three styles: Blade, Gun, and Blade and gun
 
-**Kev's request (23 Dec):** melee versions of the skills. The proposal is that you
-can build a run around melee, a run around guns, or mix them. Guns stay the
-default.
+**Kev (24 Dec):** melee should feel like a street samurai from cyberpunk and
+Shadowrun tabletop games. He wants a melee build, a ranged build, and maybe one in
+between. The details below are proposed.
 
-**Upgrades with two sides.** Six upgrades have a melee side, shown in the tables
-above. You buy the upgrade once and get both sides, then switch for free in the
-van before a run. So trying melee never costs extra or wastes money.
+**You pick a style when you pick your body.** It's free, it's there from run 1, and
+you can change it every run. That one choice sets everything else:
 
-**A melee version of each body's ability.** You choose gun or melee when you pick
-the body:
+| | **Blade** (the street samurai) | **Gun** | **Blade and gun** |
+|---|---|---|---|
+| **Strike button** | A blade that folds out of the forearm | A plain shove | The forearm blade |
+| **Special rule** | Blade kills slow the world for a moment | Standing still steadies your aim | Shots set up a harder cut, and cuts reload the gun |
+| **Body ability** | Melee version | Gun version | Either one |
+| **Hot loads / Heavy hands, all bought** | +20 strike damage | Double gun damage | +13 strike damage and +67% gun damage |
+| **Other two-sided upgrades** | Melee side | Gun side | Pick a side for each |
+| **How it plays** | Never stop moving | Own the room from a good spot | Shoot to open, cut to close |
+
+- **Every style keeps the sidearm,** and none is locked out of the others' weapons.
+- **The forearm blade is part of the body,** so Blade works from run 1, even while
+  you carry a rescued person or a lead item.
+- **The long blade is the samurai's prize.** It's a found weapon worn on the back,
+  and the first one is always in Freight's Quarantine Cage. After that, *Off the
+  shelf* lets you start every run with it.
+- **Blade and gun gets two thirds of each side's damage.** It earns that back with
+  its special rule. If it still beats the other two in playtests, cut this first.
+- **Upgrades are never wasted.** Six have two sides, shown in the tables above. You
+  buy each once and own both sides.
+- **The rack helps your style.** Each body's card shows which styles suit its perk
+  and faults, and at least one of the three always suits the style you used last.
+- **"Street samurai" describes the feel.** The game should call the style Blade, or
+  another name of ours.
+
+**A melee version of each body's ability.** Your style decides which one you get:
 
 | Body | As it is now | Melee version |
 |---|---|---|
@@ -262,37 +286,22 @@ the body:
 | **Stray** | Fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone who gets close |
 | **Carrier** (later) | Launches a drone | **Tether:** the drone drags one enemy to you |
 
-**Melee weapons** go in the found-weapon slot, never run out and make your strike
-stronger:
+**Found melee weapons** are the long blade, the shock baton and the fire axe. They
+take the found-weapon slot and never run out.
 
-| Weapon | Good for |
-|---|---|
-| **Shock baton** | Fast. Shocks, so they can't shoot back for a second |
-| **Fire axe** | Slow and heavy. Breaks shields, locks and glass |
-| **Arm blade** | Silent, and leaves the gun hand free |
-
-**Why go close when guards have guns?** A melee kill gives back **two** bars of
-bandwidth instead of one, makes little noise and needs no ammo. A strike during a
-guard's aim cancels the shot. Dashing is already untouchable, so that's how you
-close the gap.
-
-**Strike damage** starts at 20, and Heavy hands adds the same amount to melee
-weapons. Weapon speeds are in `RUN-GAMEPLAY.md`. Bare strikes needed in
-zone 1 as the upgrades go in:
+**Heavy hands** adds the same damage to every kind of strike. Forearm blade cuts
+needed in zone 1 as the upgrades go in:
 
 | Enemy | None | I | II | III |
 |---|---|---|---|---|
 | Guard (40) | 2 | 2 | 2 | 1 |
-| Shield guard (70) | 4 | 3 | 2 | 2 |
-| Heavy (160) | 8 | 6 | 5 | 4 |
+| Shield guard (70) | 3 | 3 | 2 | 2 |
+| Heavy (160) | 7 | 6 | 5 | 4 |
 
-**Cost to build.** One new swing animation per body, baked in all eight
-directions, plus a model for each weapon. Test the plain strike with the Courier
-first. If that isn't fun, none of this will be.
-
-It all uses the one strike button. `RUN-GAMEPLAY.md` sections 4 and 5 cover how it
-plays, including two rules that help you close in: a melee kill readies your dash
-at once, and a strike steps you towards the enemy you face.
+**How it plays** is in `RUN-GAMEPLAY.md` section 5: three cuts on one button, a cut
+out of a dash, cutting bullets back at whoever fired them, weapon numbers, and why
+it's worth getting close. The cost of the animations is there too. Test it on one
+body first. If that isn't fun, none of this will be.
 
 ### How much stronger it makes you
 
@@ -300,7 +309,7 @@ at once, and a strike steps you towards the enemy you face.
 
 - **A full tree makes you about 4.4 times as tough.** The Courier goes from 5
   health to 11, and gun damage doubles. (Perks and mods come on
-  top. The melee side doubles strike damage instead.)
+  top. The Blade style adds 20 to every strike instead.)
 - **You feel it early.** A Freight guard takes 4 sidearm shots with an empty van, 3
   after the first damage upgrade and 2 after the last. The middle one shows on
   tougher enemies: a shield guard goes from 6 shots to 5.
