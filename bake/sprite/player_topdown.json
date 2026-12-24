@@ -1,0 +1,282 @@
+{
+  "_doc": "The player's action set: the courier with the guard's Mixamo clips, plus a strike, dash and skid composed from them (\"poses\"). 384 px cells, so no pose is cut off.",
+  "model": "res://art/characters/courier_tripo/source/courier.glb",
+  "facing_yaw_deg": 90.0,
+  "camera_elevation_deg": 35.0,
+  "directions": 8,
+  "register": "pivot",
+  "root_bone": "Hips",
+  "lock_root_xz": true,
+  "cell": 96,
+  "figure_px": 63,
+  "ground_row": 76,
+  "supersample": 8,
+  "smooth_scale": 4,
+  "pixel_coverage": 0.45,
+  "smooth_variants": [
+    0.5
+  ],
+  "animations": [
+    {
+      "id": "idle",
+      "clip": "aim",
+      "frames": 4
+    },
+    {
+      "id": "run",
+      "clip": "run",
+      "frames": 8
+    },
+    {
+      "id": "strafer",
+      "clip": "strafe_r",
+      "frames": 8
+    },
+    {
+      "id": "strafel",
+      "clip": "strafe_l",
+      "frames": 8
+    },
+    {
+      "id": "fire",
+      "clip": "fire",
+      "frames": 3
+    },
+    {
+      "id": "hit",
+      "clip": "hit",
+      "frames": 2,
+      "start": 0.15,
+      "span": 0.5
+    },
+    {
+      "id": "strike",
+      "poses": [
+        {
+          "clip": "run",
+          "t": 0.09,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              -2.0,
+              -14.0,
+              0
+            ],
+            "Chest": [
+              -2.0,
+              -12.25,
+              0
+            ],
+            "UpperChest": [
+              0,
+              -8.75,
+              0
+            ]
+          }
+        },
+        {
+          "clip": "run",
+          "t": 0.09,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              -5.0,
+              -24.0,
+              0
+            ],
+            "Chest": [
+              -5.0,
+              -21.0,
+              0
+            ],
+            "UpperChest": [
+              0,
+              -15.0,
+              0
+            ]
+          }
+        },
+        {
+          "clip": "run",
+          "t": 0.18,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              11.0,
+              16.0,
+              0
+            ],
+            "Chest": [
+              11.0,
+              14.0,
+              0
+            ],
+            "UpperChest": [
+              0,
+              10.0,
+              0
+            ]
+          }
+        },
+        {
+          "clip": "run",
+          "t": 0.18,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              13.0,
+              24.0,
+              0
+            ],
+            "Chest": [
+              13.0,
+              21.0,
+              0
+            ],
+            "UpperChest": [
+              0,
+              15.0,
+              0
+            ]
+          }
+        },
+        {
+          "clip": "run",
+          "t": 0.27,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              5.0,
+              10.0,
+              0
+            ],
+            "Chest": [
+              5.0,
+              8.75,
+              0
+            ],
+            "UpperChest": [
+              0,
+              6.25,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dash",
+      "poses": [
+        {
+          "clip": "run",
+          "t": 0.18,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              11.0,
+              0.0,
+              0
+            ],
+            "Chest": [
+              11.0,
+              0.0,
+              0
+            ],
+            "UpperChest": [
+              0,
+              0.0,
+              0
+            ]
+          }
+        },
+        {
+          "clip": "run",
+          "t": 0.55,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              11.0,
+              0.0,
+              0
+            ],
+            "Chest": [
+              11.0,
+              0.0,
+              0
+            ],
+            "UpperChest": [
+              0,
+              0.0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "skid",
+      "poses": [
+        {
+          "clip": "run",
+          "t": 0.18,
+          "upper": {
+            "clip": "aim",
+            "t": 0.0
+          },
+          "bend": {
+            "Spine": [
+              -11.0,
+              0.0,
+              0
+            ],
+            "Chest": [
+              -11.0,
+              0.0,
+              0
+            ],
+            "UpperChest": [
+              0,
+              0.0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/characters/player_topdown/",
+  "extra_clips": {
+    "aim": "res://art/characters/guard/anims/rifle_aim_idle.fbx",
+    "run": "res://art/characters/guard/anims/rifle_run.fbx",
+    "fire": "res://art/characters/guard/anims/firing_rifle.fbx",
+    "strafe_r": "res://art/characters/guard/anims/strafe_a.fbx",
+    "strafe_l": "res://art/characters/guard/anims/strafe_b.fbx",
+    "hit": "res://art/characters/guard/source/guard.glb#hit_to_body_01"
+  },
+  "attach": {
+    "model": "placeholder_smg",
+    "level": 0.7
+  }
+}

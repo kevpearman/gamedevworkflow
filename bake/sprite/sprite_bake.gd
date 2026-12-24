@@ -71,6 +71,12 @@ func _run() -> void:
 			colour.append(await _grab())
 			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
 		for anim in cfg["animations"]:
+			if anim.has("poses"):
+				for pose in anim["poses"]:
+					_pose(pose["clip"], pose["t"], pose)
+					colour.append(await _grab())
+					shots.append({"id": anim["id"], "clip": pose["clip"], "t": pose["t"], "dir": d, "pose": pose})
+				continue
 			var clip: String = anim["clip"]
 			assert(_ap.has_animation(clip), "model has no clip '%s'; has %s" % [clip, _ap.get_animation_list()])
 			# Optional window into the clip: "start" and "span" in seconds. Frames
@@ -86,7 +92,7 @@ func _run() -> void:
 	var normal := []
 	for s in shots:
 		_face(s["dir"])
-		_pose(s["clip"], s["t"])
+		_pose(s["clip"], s["t"], s.get("pose", {}))
 		normal.append(await _grab())
 	_write(shots, colour, normal, m)
 	get_tree().quit()
@@ -160,7 +166,7 @@ func _load_model() -> void:
 	print("sprite_bake: model %s, %d bones, clips %s" % [src, _skel.get_bone_count(), _ap.get_animation_list()])
 
 ## "extra_clips": {"name": "res://clip.fbx"} adds the first animation of each
-## file to the model's player. Both sides must be imported with the same
+## file ("res://model.glb#clip" names one of several) to the model's player. Both sides must be imported with the same
 ## humanoid BoneMap (art/characters/mixamo_bone_map.tres) so their tracks
 ## read %GeneralSkeleton:<ProfileBone> and the rests are normalised: then a
 ## Mixamo clip plays on a Tripo rig with no further retargeting.
@@ -170,9 +176,10 @@ func _add_extra_clips() -> void:
 		return
 	var lib := _ap.get_animation_library(&"")
 	for name in extra:
-		var src := (load(extra[name]) as PackedScene).instantiate()
+		var src := (load(String(extra[name]).get_slice("#", 0)) as PackedScene).instantiate()
 		var ap: AnimationPlayer = src.find_children("*", "AnimationPlayer", true, false)[0]
-		var anim: Animation = ap.get_animation(ap.get_animation_list()[0]).duplicate(true)
+		var which: String = extra[name].get_slice("#", 1) if "#" in extra[name] else ap.get_animation_list()[0]
+		var anim: Animation = ap.get_animation(which).duplicate(true)
 		anim.loop_mode = Animation.LOOP_LINEAR
 		lib.add_animation(StringName(name), anim)
 		src.free()
@@ -231,6 +238,8 @@ func _place_gun() -> void:
 	var r := g * _skel.get_bone_global_pose(_hand_r).origin
 	var l := g * _skel.get_bone_global_pose(_hand_l).origin
 	var dir := (l - r)
+	# "level" 0..1 flattens a barrel that the hands would point up or down
+	dir.y *= 1.0 - float(cfg["attach"].get("level", 0.0))
 	if dir.length() < 0.001:
 		return
 	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
@@ -301,16 +310,44 @@ func _place_camera(m: Dictionary, px: int) -> void:
 func _face(d: int) -> void:
 	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"])) + TAU * d / float(_dirs)
 
-func _pose(clip: String, t: float) -> void:
+## `extra` is an entry of an animation's "poses" list: stills composed by hand
+## where no clip exists. "upper": {"clip", "t"} takes everything from the spine
+## up from another clip, and "bend": {bone: [x, y, z]} turns bones by degrees in
+## the figure's own frame (x + leans forward, y + turns to its left).
+func _pose(clip: String, t: float, extra := {}) -> void:
 	if _ap == null or clip == "":
 		return
+	var upper := {}
+	if extra.has("upper"):
+		_ap.play(extra["upper"]["clip"])
+		_ap.seek(extra["upper"]["t"], true)
+		var spine := _skel.find_bone("Spine")
+		for b in _skel.get_bone_count():
+			if _below(b, spine):
+				upper[b] = _skel.get_bone_pose_rotation(b)
 	_ap.play(clip)
 	_ap.seek(t, true)
+	for b in upper:
+		_skel.set_bone_pose_rotation(b, upper[b])
+	var bend: Dictionary = extra.get("bend", {})
+	for bone in bend:
+		var b := _skel.find_bone(bone)
+		var turn := Quaternion.from_euler(Vector3(bend[bone][0], bend[bone][1], bend[bone][2]) * (PI / 180.0))
+		var parent := _skel.get_bone_global_pose(_skel.get_bone_parent(b)).basis.get_rotation_quaternion() \
+			if _skel.get_bone_parent(b) >= 0 else Quaternion.IDENTITY
+		_skel.set_bone_pose_rotation(b, parent.inverse() * turn * parent * _skel.get_bone_pose_rotation(b))
 	if cfg["lock_root_xz"] and _root_bone >= 0:
 		# Walk in place: strip root motion so the pivot never drifts.
 		var p := _skel.get_bone_pose_position(_root_bone)
 		_skel.set_bone_pose_position(_root_bone, Vector3(_root_rest.x, p.y, _root_rest.z))
 	_place_gun()
+
+func _below(bone: int, ancestor: int) -> bool:
+	while bone >= 0:
+		if bone == ancestor:
+			return true
+		bone = _skel.get_bone_parent(bone)
+	return false
 
 func _grab() -> Image:
 	await _frames(2)
@@ -382,8 +419,9 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 	if cfg["animations"].is_empty():
 		ranges.append({"id": "still", "clip": "", "first": 0, "count": 1})
 	for anim in cfg["animations"]:
-		ranges.append({"id": anim["id"], "clip": anim["clip"], "first": at, "count": int(anim["frames"])})
-		at += int(anim["frames"])
+		var count: int = anim["poses"].size() if anim.has("poses") else int(anim["frames"])
+		ranges.append({"id": anim["id"], "clip": anim.get("clip", "composed"), "first": at, "count": count})
+		at += count
 	var meta := {
 		"_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
 		"model": cfg["model"],
