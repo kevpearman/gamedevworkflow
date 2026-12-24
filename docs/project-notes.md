@@ -351,7 +351,18 @@ code from each room's `atmos` data: additive light cones and dust under wall
 lamps, steam from floor grates, puddles with a specular CanvasTexture, seeded
 grime, painted markings (squashed by sin 35 for the 3/4 view), one flickering
 lamp per room, and a vignette + grain screen layer.
-`tests/slice_test.tscn` (50 checks) and `tests/slice_capture.tscn` (frames).
+**Feel (24 Dec):** `scripts/slice/slice_feel.gd` holds every weight number in
+three presets, switched in game with Tab (today, heavy, very heavy). The bug
+fixes apply to all three. `slice_fx.gd` plays the reactions: camera, freeze
+frames, muzzle light, sparks, litter, sound (`assets/sfx/`, SFX bus). A freeze
+slows `Engine.time_scale` and is timed in physics ticks, which keep their real
+rate. Presses are buffered 0.15 s. The player's
+action set is `bake/sprite/player_topdown.json`: the guard's Mixamo clips on the
+courier's rig (both import with the same BoneMap), plus strike, dash and skid
+stills composed in the config ("poses"). Clip speed follows ground speed, so
+feet don't slide. New body: `docs/PLAYER-MODEL.md`. `tests/feel_demo.tscn`
+plays one scripted fight in a chosen preset, to film or grab frames.
+`tests/slice_test.tscn` (127 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 
