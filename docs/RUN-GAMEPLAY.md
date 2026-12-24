@@ -87,7 +87,7 @@ Shake and flash each get a slider in the settings.
 
 **What it needs:** about 20 sounds, and Mixamo clips for the player: run, strafe left
 and right, stop, shoot, shove, axe swing, hit and fall. The guard already has most
-of its own. The test courier uses the same kind of rig, so clips can be tried
+of its own. The test body uses the same kind of rig, so clips can be tried
 before the real Shell model exists.
 
 Do this pass before adding anything below. Every later system sits on it.
@@ -113,7 +113,7 @@ added after this list. New content changes what a button does, never adds one.
 
 ## 4. The body
 
-- **Health: 5 pips** on the Courier, as today. Most hits cost 1, heavy hits 2.
+- **Health: 5 pips** on both starting bodies, as today. Most hits cost 1, heavy hits 2.
   It doesn't refill by itself. A **repair patch** gives back half of full health, rounded up
   (3 of 5, or 6 of 11 with a full van). It takes 0.8 s and you can carry two.
 - **No single hit kills from full health.** It leaves you on 1 instead. Otherwise a
@@ -128,14 +128,15 @@ added after this list. New content changes what a button does, never adds one.
 ### Body abilities, one per type
 
 `UPGRADES.md` decides how bodies are unlocked and how much health they have.
-This is what each one's ability button does. The build you pick decides the version
-(section 5): Blade gets melee, Gun gets gun, and Both picks either.
-
+This is what each one's ability button does. Gun bodies use the gun version. A body
+carrying a forearm blade can use either. The Work-frame replaces the Courier, which
+was only ever a test character.
 
 | Body | Gun version | Melee version | Why you'd pick it |
 |---|---|---|---|
-| **Courier** | Second dash straight after the first | **Dash strike:** the second dash hits everyone it passes through | Simple and fast. The starter |
-| **Frame** | Brace: 3 s of frontal armour. Its dash is a shoulder charge that can't cross pits | **Ram:** the charge carries people along and into walls or pits | Walks through a fight |
+| **Work-frame** (starter) | Brace: 3 s of frontal armour while you shoot | **Counter:** the first hit you take while braced is answered with a cut | Steady, tough to rush |
+| **Samurai** (starter) | None. It's a blade body | **Dash strike:** a second dash that cuts everyone it passes through | Fast and up close |
+| **Frame** | Charge: its dash is a shoulder charge that can't cross pits | **Ram:** the charge carries people along and into walls or pits | The heavy one. Walks through a fight |
 | **Badge** | Give an order: one guard who hasn't seen through you walks away | **Arrest:** takedown from the front on anyone still fooled | Calm rooms, in uniform |
 | **Ghost** | Cloak for 4 s, broken by shooting | **Knife work:** a takedown doesn't break the cloak | Calm rooms and takedowns |
 | **Stray** | Let go: it fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone close | Unpredictable, but quick |
@@ -163,7 +164,7 @@ decides the run:
 | Planting the floor's relay | Half |
 | Beating a zone boss | All of it |
 
-For a Courier with an empty van that allows roughly **one hit a minute** over a full
+For a starting body with an empty van that allows roughly **one hit a minute** over a full
 climb. If playtests feel stingy, change the patch rate first.
 
 **With Spare body.** The second body arrives at your last relay on half health, and
@@ -200,8 +201,8 @@ hacked targets) or shock rounds.
 ### Getting stronger, and the tower keeping up
 
 **DECIDED (Kev, 23 Dec):** a fully upgraded van makes you four times as tough or
-more. `UPGRADES.md` section 4 doubles gun damage and takes the Courier from 5 to
-11 health. So enemies toughen by zone, and the table above is zone 1 with an
+more. `UPGRADES.md` section 4 doubles gun damage and takes a starting body from 5
+to 11 health. So enemies toughen by zone, and the table above is zone 1 with an
 empty van. The zone numbers below are proposed.
 
 Seconds for a sidearm to kill, then a rifle:
@@ -230,25 +231,28 @@ This comes from the zone only. Vacancies (section 9) still never add health.
 
 ### Three ways to build a body
 
-**Kev, 24 Dec:** a melee build, a ranged build, "and maybe even one in between". The
-direction is his; the details are proposed. All three hack, dash and use the
-same buttons, and none is locked out of the others' weapons.
+**DECIDED (Kev, 24 Dec):** a melee build, a ranged build and one in between. The
+street samurai is **its own body**, and other bodies can still use a blade. The
+rules and numbers are proposed. All three hack, dash and use the same buttons.
 
-| | **Blade** (street samurai) | **Gun** | **Both** |
+| | **Blade** | **Gun** | **Both** |
 |---|---|---|---|
+| Which body | The Samurai | Work-frame and other gun bodies | Any gun body that finds a forearm blade |
 | In one line | Never stop moving | Own the room from a good spot | Shoot to open, cut to close |
 | Strike button | **A long sword, from the first run** | The plain shove | A short forearm blade |
 | Sidearm | 6 rounds and no reload. Each melee kill loads 3 | Endless, with a reload | Endless, with a reload |
 | Special rule | **Reflexes:** each blade kill slows the world to 70% for 1.5 s, while you stay at full speed | **Steady:** stand still for half a second and shots bend slightly to the target and hit 25% harder | **Opening:** a target you've shot takes 50% more from your next cut, and a melee kill reloads the sidearm at once |
 | Good at | Crowds, tight rooms, silence | Heavies, drones, long aisles | Single tough guards, funding hacks |
 | Bad at | Drones, open floor, heavies firing | Being rushed, noise | No standout strength |
-| Loot to want | Legs and arms mods, axe for shields | Rifle, smart link, head mods | SMG, any mix of mods |
+| Loot to want | Legs and arms mods, axe for shields | Rifle, smart link, head mods | Forearm blade, any mix of mods |
 
-- You pick a build when you pick the body. That sets the ability version (section 4),
-  the special rule and what you start with. The rest comes from what you find.
-- **Blade has to be playable on run 1,** so the sword comes with the build. It
-  doesn't use the found-weapon slot, which stays free for a gun or a rescued person.
-- All three are free from the first run. `UPGRADES.md` covers how each one improves.
+- **The body decides the build.** Both starting bodies are free from run 1, and the three
+  on offer always include at least one Samurai and one gun body.
+- **The sword comes with the Samurai.** It doesn't use the found-weapon slot, which stays
+  free for a gun or a rescued person.
+- **Both starts with a find.** A forearm blade takes the found-weapon slot, so you fight
+  with it and your sidearm. A later upgrade lets you start with one.
+- `UPGRADES.md` covers how each one improves.
 
 ### The street samurai
 
@@ -257,7 +261,8 @@ tabletop games. That means chrome, speed and a sword, not a brawler. The
 details here are proposed.
 
 - **The look.** Bare metal forearms and a long sword, carried on the back when it isn't
-  in use. The sword is a separate model, so the body doesn't need remaking.
+  in use. The sword is a separate model. The Samurai
+  needs a body model of its own.
 - **Three cuts on one button.** Tap for left, right, then a harder finishing cut that
   throws the target. No timing to learn, and stopping early is fine.
 - **Draw cut.** Strike during a dash and you end it with a cut through the target.
@@ -269,14 +274,14 @@ details here are proposed.
   throw people into walls.
 - **Never called that in the game.** The crew need their own word for it.
 
-**Found melee weapons** (baton and axe) take the found-weapon slot and never run out.
-Any build can use one, and it replaces what the strike button does.
+**Found melee weapons** (forearm blade, baton and axe) take the found-weapon slot and
+never run out. Any body can use one, and it replaces what the strike button does.
 
 | Weapon | Damage | Swing | Guard | Shield guard | Heavy | What it adds |
 |---|---|---|---|---|---|---|
-| Shove (Gun build) | 20 | 0.45 s | 2 hits | 4 hits | 8 hits | Throws people |
-| **Forearm blade** (Both) | 20, 20, 30 | 0.4 s | 2 | 3 | 7 | Silent |
-| **Long sword** (Blade) | 25, 25, 40 | 0.45 s | 2 | 3 | 6 | Silent, reaches further, and a longer moment to cut bullets (0.25 s) |
+| Shove (gun bodies) | 20 | 0.45 s | 2 hits | 4 hits | 8 hits | Throws people |
+| **Forearm blade** (found) | 20, 20, 30 | 0.4 s | 2 | 3 | 7 | Silent |
+| **Long sword** (Samurai) | 25, 25, 40 | 0.45 s | 2 | 3 | 6 | Silent, reaches further, and a longer moment to cut bullets (0.25 s) |
 | Shock baton | 20 | 0.35 s | 2 | 4 | 8 | Shocks: can't shoot for 1 s |
 | Fire axe | 50 | 0.9 s, 0.3 s wind-up | 1 | 2 | 4 | Breaks shields, locks and glass |
 
