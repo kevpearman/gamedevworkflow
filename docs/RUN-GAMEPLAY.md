@@ -25,8 +25,13 @@ crew to `TEAM.md` and plot to `STORY.md`. All of those are also drafts.
 
 ## 2. Fix the feel first
 
-Kev called the current play janky. These causes are in the code on `main`
-today, and none of them needs new art except the last.
+**Kev, 24 Dec:** *"Both shoot and moving feel too light, there's no oomph behind
+anything."* Melee must feel "more solid and visceral" too. So this pass has two
+jobs: remove the faults, then add weight.
+
+### Faults
+
+These are in the code on `main` today. Only the last needs new animation.
 
 | Problem | What happens now | Fix |
 |---|---|---|
@@ -37,6 +42,53 @@ today, and none of them needs new art except the last.
 | **Dash presses get lost** | Pressing dash slightly early is ignored | Remember the press for 0.15 s |
 | **Guards can shoot from off-screen** | They fire from up to ~810 px away, and the top of the screen is ~540 px from you | Off-screen enemies may move but not shoot |
 | **The body slides** | It has only idle and walk clips, played at 1.7x speed to keep up, with no sideways step | Run and strafe clips from Mixamo, as the guard already has |
+
+### Weight
+
+**The rule: the world reacts, the controls don't slow down.** Heaviness comes from
+what everything else does when you act. Delay between pressing and acting
+only ever feels sluggish, so there is none.
+
+**Shooting.** Every shot does all of this at once:
+
+| What | Start with |
+|---|---|
+| Sound | A crack with a deep thump under it, plus the room's echo |
+| Muzzle flash | One bright frame that **lights the room**. The 2D lights and normal maps are already there |
+| Recoil | Body rocks back 4 px, gun kicks up, camera jolts 3 px away from the shot (10 px for a shotgun) |
+| Your movement | 20% slower while firing, so you plant your feet |
+| The hit | Guard is knocked back about three times as far as now, with a stagger. Chips and sparks fly off metal and concrete |
+| The kill | 50 ms freeze, body thrown the way the shot went. **It stays on the floor** (today it fades after 1.6 s) |
+| Afterwards | Casings, bullet holes and smoke stay in the room |
+
+**Moving.**
+
+| What | Start with |
+|---|---|
+| Top speed | 480, down from 560. That's still about 4.6 m/s, a run and not a sprint |
+| Stopping | A short skid step of about 0.1 s, so the body has mass. Starting stays instant |
+| Footsteps | Heard and different on concrete, metal and carpet. Small dust puffs |
+| Dash | Push-off burst, a landing thud, 6 px camera drop. Light props get knocked aside |
+| Animation | Run, strafe and stop clips to replace the sped-up walk |
+
+**Melee.** The heaviest thing in the game, because you're closest to it:
+
+| What | Start with |
+|---|---|
+| Wind-up | 60 ms, just enough to read |
+| Contact | 80 ms freeze (120 ms for the axe), 8 px camera jolt, a meaty sound with metal in it |
+| The victim | Thrown 1.5 m. **Hitting a wall, rack or railing hurts them again** and knocks the prop about |
+| Follow-through | Your body carries on a step, so it never looks like a tap |
+| Finishing blow | Slightly slower and closer. About 0.3 s, never a cutscene |
+
+**How we'll choose.** One key in the test room switches between three presets while you
+play: **today**, **heavy** and **very heavy**. Kev picks by feel, not from numbers.
+Shake and flash each get a slider in the settings.
+
+**What it needs:** about 20 sounds, and Mixamo clips for the player: run, strafe left
+and right, stop, shoot, shove, axe swing, hit and fall. The guard already has most
+of its own. The test courier uses the same kind of rig, so clips can be tried
+before the real Shell model exists.
 
 Do this pass before adding anything below. Every later system sits on it.
 
@@ -241,25 +293,65 @@ while you keep moving, and breaks if you lose sight of the target.
 
 ### Jumping into a machine
 
-The signature move, and the thing I'd put in the trailer. **Keep holding** on a
-machine and your signal moves into it.
+**Kev likes the concept (24 Dec)** and wants options to choose from. **Keep holding**
+hack on a machine and your signal moves into it. The body stays behind, and
+**it can be hurt the whole time**. Kev's addition: it's scarier when the machine is
+somewhere you can't see your body.
 
-- Costs 3 bars. Lasts up to 10 s, or until it's destroyed or you jump back.
-- **Your body kneels where you left it, defenceless.** Any hit on it snaps you
-  back. So the skill is finding somewhere safe to leave yourself.
-- Guards who haven't noticed you treat a ridden machine as normal.
+#### The choices
 
-| Machine | What riding it gives you |
-|---|---|
-| Hover drone | Fly over pits and through ducts, shoot from above |
-| Turret | Heavy fire from one spot |
-| Forklift | Ram, or move a crate to make cover or block a door |
-| Cleaning robot | Trundle past everyone, open a lock from inside |
-| Camera | Look around the next room before entering |
-| Dormant proxy (Proxy Works) | A second body for 10 s |
+| Question | A (recommended) | B | C |
+|---|---|---|---|
+| **1. How far can you drive?** | Into neighbouring rooms, with the signal weakening | Same room only | Anywhere on the floor |
+| **2. What happens when a guard finds your body?** | About 3 s to get back before he shoots | The first hit throws you back into it | Nothing tells you. You find out when it dies |
+| **3. What ends the ride?** | Bandwidth drains, and kills top it up | A fixed 10 s | Only the machine breaking |
+| **4. Can you hide the body first?** | Yes: lockers, crates, under desks | It always kneels where you stood | It's hidden automatically |
+| **5. What happens to the machine after?** | It burns out, so each one is used once | You can jump back in | You choose: leave it, or blow it up |
 
-One new rideable machine per floor gives every floor its own toy. It costs little:
-these are props and enemies we already plan, given player controls.
+#### How the recommended set plays
+
+1. You stuff the body in a locker in the Scanning room and jump into a drone.
+2. The drone flies through a duct into the Sorting Hall, where your body
+   can't be seen. A **small picture in the corner shows what your body sees**: slats of
+   light, and boots going past.
+3. Your bandwidth drains, one bar every 4 s. Each kill puts one back, so
+   playing well buys time.
+4. The corner picture shakes. A guard has opened the locker. *"Who left this here?"*
+   You have 3 s: finish the job, or go back and hit him from inside the locker.
+
+- **Hidden is not safe.** Guards search lockers once they're suspicious. A hidden
+  body takes 1 s longer to get out.
+- **The further, the shakier.** One room away the picture gets static and bandwidth
+  drains faster. Two rooms away, the link drops. Your aim is never affected.
+- **It starts by sight.** You jump into a machine you can see, then drive it
+  out. No picking machines from a map.
+- **Costs one bar to enter,** and the usual slow refill pauses while you ride.
+- **Locked doors stop machines too,** but a duct or conveyor may not.
+- **You can always leave instantly.** Being stuck in a machine while the body dies would
+  feel unfair.
+- **A calm room stays calm.** Guards ignore a ridden machine until it does something odd.
+
+With one life per run, the body matters more than any machine. That is why
+option 2C is there but not recommended.
+
+#### The machines
+
+Each one needs a use in a fight and a use outside one:
+
+| Machine | In a fight | Outside a fight | Floor |
+|---|---|---|---|
+| **Hover drone** | Shoots from above | Crosses pits, fits through ducts | Freight |
+| **Forklift** | Rams, or lifts a crate as a moving shield | Clears a blocked door, lifts you to a catwalk | Freight |
+| **Turret** | Heavy fire from one spot | Watches a corridor | Plant |
+| **Parked car** | One big charge | Alarm draws everyone to it | Motor Pool |
+| **Serving robot** | Explodes among guards | Goes unnoticed through crowds, carries a keycard back | Concourse |
+| **Cleaning robot** | Trips people, slicks the floor | Vents, and under desks to unlock from inside | Offices |
+| **Lab arm** | Grabs and throws | Works a sealed room from outside | Labs |
+| **Dormant Shell** | A second body with a gun | Walks in the factory line, unseen | Proxy Works |
+| **Camera** | None. Marks everyone it sees | Look before you enter | Any |
+
+**First test:** the hover drone, with choices 1A and 2A, between two rooms. If leaving
+your body behind isn't tense there, the idea needs rethinking.
 
 ### Programs
 
@@ -546,9 +638,13 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 
 Everything else waits until those five are fun with grey boxes.
 
+**Look into later (Kev, 24 Dec), once the feel is better:** more natural, casual
+guards until an alarm sounds. Chatting, leaning, smoking, wandering off their
+route, and slouching rather than marching with the gun up.
+
 ## 16. Open for Kev
 
-1. Which part of the current play feels worst?
-2. Is jumping into machines the signature move?
-3. With *Spare body*, can you recover some things from the wreck, or is everything lost?
-4. Should winning the room with your last second bring you back, once per run?
+1. Machines: how far can you drive from your body, and what happens when it's found?
+   (Section 6 has all five choices.)
+2. With *Spare body*, can you recover some things from the wreck, or is everything lost?
+3. Should winning the room with your last second bring you back, once per run?
