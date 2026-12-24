@@ -59,7 +59,7 @@ func _run() -> void:
 	_load_model()
 	await _frames(3)
 	var m := _measure()
-	_attach_gun(m)
+	_attach_held(m)
 	_place_camera(m, cell * ss)
 	await _frames(2)
 
@@ -215,33 +215,36 @@ func _add_extra_clips() -> void:
 ## in the weapon's own space) sits at "at" (metres, in the bone's space), its
 ## "tip" direction points along "along", and its "edge" towards "edge_to".
 ## "hide" shrinks bones away, for a weapon that brings its own hand.
-var _gun: Node3D
-var _hand_r := -1
-var _hand_l := -1
+##
+## A list of these holds several things at once, such as a sword and a pistol.
+var _held: Array[Dictionary] = []      # {"at": its block, "node": Node3D}
 var _metre := 1.0            # model units per metre
 
-func _attach_gun(m: Dictionary) -> void:
-	var at: Dictionary = cfg.get("attach", {})
-	if at.is_empty() or _skel == null:
+func _attach_held(m: Dictionary) -> void:
+	var blocks: Variant = cfg.get("attach", {})
+	if blocks.is_empty() or _skel == null:
 		return
-	for b in at.get("hide", []):
-		_skel.set_bone_pose_scale(_skel.find_bone(b), Vector3.ONE * 0.001)
 	_metre = float(m["height"]) / 1.8
-	_hand_r = _skel.find_bone(at.get("bone_r", "RightHand"))
-	_hand_l = _skel.find_bone(at.get("bone_l", "LeftHand"))
-	var k := float(m["height"]) / 1.8          # metres -> model units
-	if at.get("model", "placeholder_smg") == "placeholder_smg":
-		_gun = _placeholder_smg()
-	elif at["model"] == "placeholder_box":
-		_gun = _placeholder_box()
-	else:
-		_gun = (load(at["model"]) as PackedScene).instantiate()
-	_gun.scale = Vector3.ONE * k * float(at.get("scale", 1.0))
-	_vp.add_child(_gun)
+	for at: Dictionary in (blocks if blocks is Array else [blocks]):
+		for b in at.get("hide", []):
+			_skel.set_bone_pose_scale(_skel.find_bone(b), Vector3.ONE * 0.001)
+		var node: Node3D
+		match at.get("model", "placeholder_smg"):
+			"placeholder_smg":
+				node = _placeholder_smg()
+			"placeholder_pistol":
+				node = _placeholder_pistol()
+			"placeholder_box":
+				node = _placeholder_box()
+			_:
+				node = (load(at["model"]) as PackedScene).instantiate()
+		node.scale = Vector3.ONE * _metre * float(at.get("scale", 1.0))
+		_vp.add_child(node)
+		_held.append({"at": at, "node": node})
 
 func _show_held(id: String) -> void:
-	if _gun != null:
-		_gun.visible = id in cfg["attach"].get("only", [id])
+	for h in _held:
+		h["node"].visible = id in h["at"].get("only", [id])
 
 static func _placeholder_box() -> Node3D:
 	var root := Node3D.new()
@@ -259,7 +262,22 @@ static func _placeholder_box() -> Node3D:
 		root.add_child(mi)
 	return root
 
+## -Z is the barrel (look_at convention); grip at the origin.
 static func _placeholder_smg() -> Node3D:
+	return _gun_of_boxes([[Vector3(0.07, 0.11, 0.36), Vector3(0, 0.03, -0.12)],    # receiver
+			[Vector3(0.035, 0.035, 0.18), Vector3(0, 0.05, -0.38)],         # barrel
+			[Vector3(0.05, 0.16, 0.06), Vector3(0, -0.07, -0.16)],          # magazine
+			[Vector3(0.05, 0.12, 0.05), Vector3(0, -0.05, 0.0)],            # grip
+			[Vector3(0.05, 0.07, 0.16), Vector3(0, 0.02, 0.13)]],           # stock
+			[Vector3(0.072, 0.015, 0.06), Vector3(0, 0.09, -0.2)])          # indicator
+
+static func _placeholder_pistol() -> Node3D:
+	return _gun_of_boxes([[Vector3(0.05, 0.07, 0.26), Vector3(0, 0.05, -0.1)],     # slide
+			[Vector3(0.045, 0.13, 0.06), Vector3(0, -0.03, 0.0)]],          # grip
+			[Vector3(0.052, 0.015, 0.1), Vector3(0, 0.075, -0.12)])         # indicator
+
+## Dark metal boxes ([size, centre]) and one lit in cyan.
+static func _gun_of_boxes(boxes: Array, lit: Array) -> Node3D:
 	var root := Node3D.new()
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color("2b2d33")
@@ -269,47 +287,47 @@ static func _placeholder_smg() -> Node3D:
 	light.albedo_color = Color("3fc6d6")
 	light.emission_enabled = true
 	light.emission = Color("3fc6d6")
-	# -Z is the barrel (look_at convention); grip at the origin.
-	for b in [[Vector3(0.07, 0.11, 0.36), Vector3(0, 0.03, -0.12), mat],    # receiver
-			[Vector3(0.035, 0.035, 0.18), Vector3(0, 0.05, -0.38), mat],   # barrel
-			[Vector3(0.05, 0.16, 0.06), Vector3(0, -0.07, -0.16), mat],    # magazine
-			[Vector3(0.05, 0.12, 0.05), Vector3(0, -0.05, 0.0), mat],      # grip
-			[Vector3(0.05, 0.07, 0.16), Vector3(0, 0.02, 0.13), mat],      # stock
-			[Vector3(0.072, 0.015, 0.06), Vector3(0, 0.09, -0.2), light]]: # indicator
+	for b in boxes + [lit]:
 		var mi := MeshInstance3D.new()
 		var bm := BoxMesh.new()
 		bm.size = b[0]
-		bm.material = b[2]
+		bm.material = light if b == lit else mat
 		mi.mesh = bm
 		mi.position = b[1]
 		root.add_child(mi)
 	return root
 
-func _place_gun() -> void:
-	if _gun != null and cfg["attach"].has("bone"):
-		_place_on_bone(cfg["attach"])
-		return
-	if _gun == null or _hand_r < 0 or _hand_l < 0:
+func _place_held() -> void:
+	for h in _held:
+		if h["at"].has("bone"):
+			_place_on_bone(h["node"], h["at"])
+		else:
+			_place_between_hands(h["node"], h["at"])
+
+func _place_between_hands(node: Node3D, at: Dictionary) -> void:
+	var hand_r := _skel.find_bone(at.get("bone_r", "RightHand"))
+	var hand_l := _skel.find_bone(at.get("bone_l", "LeftHand"))
+	if hand_r < 0 or hand_l < 0:
 		return
 	var g := _skel.global_transform
-	var r := g * _skel.get_bone_global_pose(_hand_r).origin
-	var l := g * _skel.get_bone_global_pose(_hand_l).origin
+	var r := g * _skel.get_bone_global_pose(hand_r).origin
+	var l := g * _skel.get_bone_global_pose(hand_l).origin
 	var dir := (l - r)
 	# "level" 0..1 flattens a barrel that the hands would point up or down
-	dir.y *= 1.0 - float(cfg["attach"].get("level", 0.0))
+	dir.y *= 1.0 - float(at.get("level", 0.0))
 	if dir.length() < 0.001:
 		return
 	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
-	var at := (r + l) / 2.0 if cfg["attach"]["model"] == "placeholder_box" else r
-	_gun.global_position = at
-	_gun.look_at(at + dir, up)
+	var pos := (r + l) / 2.0 if at.get("model", "") == "placeholder_box" else r
+	node.global_position = pos
+	node.look_at(pos + dir, up)
 
-func _place_on_bone(at: Dictionary) -> void:
+func _place_on_bone(node: Node3D, at: Dictionary) -> void:
 	var bone := _skel.global_transform * _skel.get_bone_global_pose(_skel.find_bone(at["bone"]))
 	var b := bone.basis.orthonormalized()
 	var turn := b * _frame(at["along"], at["edge_to"]) * _frame(at["tip"], at["edge"]).inverse()
 	var size := _metre * float(at.get("scale", 1.0))
-	_gun.global_transform = Transform3D(turn.scaled_local(Vector3.ONE * size),
+	node.global_transform = Transform3D(turn.scaled_local(Vector3.ONE * size),
 		bone.origin + b * (_vec(at["at"]) * _metre) - turn * (_vec(at["grip"]) * size))
 
 static func _vec(a: Array) -> Vector3:
@@ -415,7 +433,7 @@ func _pose(clip: String, t: float, extra := {}) -> void:
 		# Walk in place: strip root motion so the pivot never drifts.
 		var p := _skel.get_bone_pose_position(_root_bone)
 		_skel.set_bone_pose_position(_root_bone, Vector3(_root_rest.x, p.y, _root_rest.z))
-	_place_gun()
+	_place_held()
 
 func _below(bone: int, ancestor: int) -> bool:
 	while bone >= 0:
@@ -441,19 +459,23 @@ func _swap_to_normals() -> void:
 	# Top-down bakes write normals in the 2D game's frame (see the shader).
 	mat.set_shader_parameter("topdown", _dirs > 1)
 	mat.set_shader_parameter("elev_deg", float(cfg["camera_elevation_deg"]))
-	for mi in _model.find_children("*", "MeshInstance3D", true, false):
+	for mi in _all_meshes():
 		(mi as MeshInstance3D).material_override = mat
 	# Blended normals at silhouettes are meaningless; keep the pass hard-edged.
 	_vp.msaa_3d = Viewport.MSAA_DISABLED
+
+## The model's meshes and those of whatever it holds.
+func _all_meshes() -> Array[Node]:
+	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
+	for h in _held:
+		meshes += h["node"].find_children("*", "MeshInstance3D", true, false)
+	return meshes
 
 # --- output ---------------------------------------------------------------------
 
 ## "glow": true adds a sheet of just the model's lit cyan parts, at half size.
 func _swap_to_glow() -> void:
-	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
-	if _gun != null:
-		meshes += _gun.find_children("*", "MeshInstance3D", true, false)
-	for mi: MeshInstance3D in meshes:
+	for mi: MeshInstance3D in _all_meshes():
 		mi.material_override = null
 		var from := mi.get_active_material(0) as BaseMaterial3D
 		var mat := ShaderMaterial.new()

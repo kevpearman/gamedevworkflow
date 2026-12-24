@@ -324,7 +324,7 @@ func _feel(hz: float, preset: int) -> void:
 	g._t = 0.0
 	await _press(&"strike")
 	await frames(int(hz * 0.16))
-	check(g.hp == g.max_hp - p.strike_damage, "a strike steps in and lands (hp %d)" % g.hp)
+	check(g.hp == g.max_hp - int(p.kit["blows"][0]["damage"]), "a strike steps in and lands (hp %d)" % g.hp)
 	check(g.state == SliceEnemy.State.MOVE and g.shots == 0, "it spoils his aim")
 	await frames(int(hz * 0.4))
 	check(g.global_position.x - x > 130.0, "and throws him (%.0f px)" % (g.global_position.x - x))
@@ -335,7 +335,7 @@ func _feel(hz: float, preset: int) -> void:
 	g = await _enemy_at(Vector2(1330, 430))          # back to the crate
 	await _press(&"strike")
 	await frames(int(hz * 0.4))
-	check(g.hp == g.max_hp - p.strike_damage - int(SliceFeel.v("slam_damage")), "thrown into a crate, he's hurt again (hp %d)" % g.hp)
+	check(g.hp == g.max_hp - int(p.kit["blows"][0]["damage"]) - int(SliceFeel.v("slam_damage")), "thrown into a crate, he's hurt again (hp %d)" % g.hp)
 	await _press(&"strike")
 	await frames(int(hz * 0.4))
 	check(not g.alive(), "a second strike finishes him")
@@ -346,6 +346,106 @@ func _feel(hz: float, preset: int) -> void:
 	p.start_dash(Vector2.UP)
 	check(p.state == SlicePlayer.State.DASH, "a dash cancels a strike")
 	await frames(int(hz * 0.5))
+
+func _samurai(hz: float) -> void:
+	print("-- the samurai")
+	await _fresh()
+	await reset(Vector2(300, 600))
+	Input.parse_input_event(_key_event(KEY_Q))
+	await frames(3)
+	Input.parse_input_event(_key_event(KEY_Q, false))
+	check(p.kit["name"] == "SAMURAI" and p.body.texture.diffuse_texture.resource_path.contains("samurai_topdown"),
+		"the body key changes into the samurai")
+	var missing: Array[String] = []
+	for blow in p.kit["blows"] + [p.kit["dash_blow"]]:
+		if p._clip_count.get(blow["clip"], 0) != 6:
+			missing.append(blow["clip"])
+	check(missing.is_empty() and p._clip_count.has("parry"), "every blow has its six frames %s" % [missing])
+
+	# the row of three
+	var g := await _enemy_at(Vector2(520, 600))
+	g.max_hp = 20
+	g.hp = 20
+	var clips: Array[String] = []
+	var took: Array[int] = []
+	for i in 4:
+		var had := g.hp
+		p.aim_override = g.global_position - p.global_position
+		await _press(&"strike")
+		await frames(4)
+		clips.append(p.clip)
+		await frames(int(hz * (0.6 if i == 2 else 0.4)))
+		took.append(had - g.hp)
+	check(clips == (["strike", "strike2", "strike3", "strike"] as Array[String]), "strikes go left, right, finisher, and round again %s" % [clips])
+	check(took[2] > took[0] and took[0] == took[1] and took[0] > 0, "the finisher hits hardest %s" % [took])
+	g.queue_free()
+	await reset(Vector2(300, 600))
+	p.aim_override = Vector2.RIGHT
+	await _press(&"strike")
+	await frames(int(hz * 1.0))
+	await _press(&"strike")
+	await frames(3)
+	check(p.clip == "strike", "after a pause the row starts over")
+
+	# the dash cut
+	await reset(Vector2(300, 600))
+	g = await _enemy_at(Vector2(450, 600))
+	var beyond := await _enemy_at(Vector2(700, 600))
+	var aside := await _enemy_at(Vector2(450, 820))
+	p.rounds = 0
+	p.start_dash(Vector2.RIGHT)
+	await frames(3)
+	await _press(&"strike")
+	await frames(int(hz * p.dash_time) + 6)
+	check(p.clip == "draw_cut", "strike in a dash ends it with a cut")
+	check(not g.alive() and not beyond.alive() and aside.hp == aside.max_hp, "it cuts everyone he went through or reached, and nobody else")
+	check(p._cooldown_left == 0.0, "a kill up close readies the dash")
+	check(p.rounds == p.kit["rounds"], "and two kills load six rounds (%d)" % p.rounds)
+	for e in [g, beyond, aside]:
+		e.queue_free()
+
+	# the pistol
+	await reset(Vector2(300, 600))
+	var shot := 0
+	for i in int(hz * 2.0):
+		await frames(1)
+		if p.fire() != null:
+			shot += 1
+	check(shot == 6 and p.rounds == 0, "the pistol holds six and there's no reload (%d)" % shot)
+
+	# cutting bullets
+	await reset(Vector2(300, 600))
+	g = await _enemy_at(Vector2(900, 600))
+	p.aim_override = Vector2.RIGHT
+	var hp0 := p.hp
+	var b := SliceBullet.fire(g, Vector2(440, 600), Vector2.LEFT, 720.0, "enemy")
+	await _press(&"strike")
+	await frames(int(hz * 0.5))
+	check(p.hp == hp0 and not g.alive(), "a strike just before a shot lands sends it back at the shooter")
+	check(not is_instance_valid(b) or b.hit_what == g, "and the same bullet hits him")
+	g.queue_free()
+	await reset(Vector2(300, 600))
+	g = await _enemy_at(Vector2(900, 600))
+	await _press(&"strike")
+	await frames(int(hz * 0.27))
+	SliceBullet.fire(g, Vector2(400, 600), Vector2.LEFT, 1400.0, "enemy")
+	await frames(int(hz * 0.3))
+	check(p.hp == hp0 - 1, "too early and the shot hits")
+	await reset(Vector2(300, 600))
+	p._invuln = 0.0
+	hp0 = p.hp
+	SliceBullet.fire(g, Vector2(180, 600), Vector2.RIGHT, 1400.0, "enemy")
+	await _press(&"strike")
+	await frames(int(hz * 0.3))
+	check(p.hp == hp0 - 1, "a shot from behind can't be cut")
+	g.queue_free()
+
+	p._invuln = 0.0
+	p.hp = 1
+	p.hit(1, Vector2.LEFT)
+	check(p.body.texture.diffuse_texture.resource_path.contains("samurai_fall"), "he has his own falls")
+	SliceKit.current = 0
+	await _fresh()
 
 func _key_event(code: Key, down := true) -> InputEventKey:
 	var e := InputEventKey.new()
@@ -525,7 +625,7 @@ func _ready() -> void:
 	await reset(Vector2(300, 560))
 	p.start_strike()
 	var poses := {}
-	for i in int(hz * p.strike_time) + 4:
+	for i in int(hz * p.kit["blows"][0]["time"]) + 4:
 		await frames(1)
 		if p.clip == "strike":
 			poses[p.body.frame] = true
@@ -539,7 +639,7 @@ func _ready() -> void:
 	check(SliceEnemy.fall_clip(Vector2.RIGHT, Vector2.RIGHT, true) == "fall_forward" \
 		and SliceEnemy.fall_face("fall_forward", Vector2.RIGHT) == Vector2.RIGHT, "hit from behind he drops on his face, along the blow")
 	var falls_ok := true
-	for dir in [SliceEnemy.FALL_DIR, p.fall_dir]:
+	for dir in [SliceEnemy.FALL_DIR, p.kit["fall"]]:
 		var fm: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))
 		var ids: Array = fm["animations"].map(func(a: Dictionary) -> String: return a["id"])
 		for id in ["fall_back", "fall_fold", "fall_forward"]:
@@ -624,6 +724,9 @@ func _ready() -> void:
 	await _faults(hz)
 	for preset in [1, 2]:
 		await _feel(hz, preset)
+
+	SliceFeel.level = 1
+	await _samurai(hz)
 
 	print("\n%d/%d checks passed" % [_pass, _pass + _fail])
 	get_tree().quit(1 if _fail > 0 else 0)

@@ -1,0 +1,119 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "idle",
+      "count": 4,
+      "first": 0,
+      "id": "idle"
+    },
+    {
+      "clip": "run",
+      "count": 8,
+      "first": 4,
+      "id": "run"
+    },
+    {
+      "clip": "strafe_r",
+      "count": 8,
+      "first": 12,
+      "id": "strafer"
+    },
+    {
+      "clip": "strafe_l",
+      "count": 8,
+      "first": 20,
+      "id": "strafel"
+    },
+    {
+      "clip": "composed",
+      "count": 3,
+      "first": 28,
+      "id": "fire"
+    },
+    {
+      "clip": "composed",
+      "count": 2,
+      "first": 31,
+      "id": "hit"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 33,
+      "id": "strike"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 39,
+      "id": "strike2"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 45,
+      "id": "strike3"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 51,
+      "id": "draw_cut"
+    },
+    {
+      "clip": "composed",
+      "count": 4,
+      "first": 57,
+      "id": "dash"
+    },
+    {
+      "clip": "composed",
+      "count": 3,
+      "first": 61,
+      "id": "rise"
+    },
+    {
+      "clip": "composed",
+      "count": 2,
+      "first": 64,
+      "id": "parry"
+    },
+    {
+      "clip": "composed",
+      "count": 2,
+      "first": 66,
+      "id": "skid"
+    },
+    {
+      "clip": "composed",
+      "count": 3,
+      "first": 68,
+      "id": "settle"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "columns": 36,
+  "config": "res://bake/sprite/samurai_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_glow": "sheet_smooth_glow.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 71,
+  "model": "res://art/characters/samurai/source/samurai.glb",
+  "model_height": 0.98126220703125,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    62,
+    99
+  ],
+  "pixel_cell": 124,
+  "sheet_rows": 2,
+  "smooth_cell": 372
+}

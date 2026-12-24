@@ -351,6 +351,11 @@ code from each room's `atmos` data: additive light cones and dust under wall
 lamps, steam from floor grates, puddles with a specular CanvasTexture, seeded
 grime, painted markings (squashed by sin 35 for the 3/4 view), one flickering
 lamp per room, and a vignette + grain screen layer.
+**Bodies (24 Dec):** `scripts/slice/slice_kit.gd` lists the playable bodies (Q switches): sheets,
+the row of blows on the strike button, rounds and the bullet-cutting window. A new body or blade
+is a new entry there plus a bake. Not built yet from the samurai's design: slowed time after a
+kill, the second dash as an ability, and takedowns.
+
 **Feel (24 Dec):** `scripts/slice/slice_feel.gd` holds every weight number in
 three presets, switched in game with Tab (today, heavy, very heavy). The bug
 fixes apply to all three. `slice_fx.gd` plays the reactions: camera, freeze

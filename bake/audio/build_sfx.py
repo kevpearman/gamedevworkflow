@@ -172,6 +172,26 @@ def main():
             (0.6, noise(0.5, 300, 3000) * env(0.5, 0.03)),
             (0.35, ring(0.5, (610, 640, 1270), 0.18)))
     save("hurt", room(drive(x, 2.5), 0.3), 0.8)
+    # The sword: a thin, fast whistle
+    for i in range(2):
+        sweep = np.sin(np.pi * np.clip(t(0.2) / 0.16, 0, 1)) ** 3
+        save(f"slash_{i}", mix(0.3, (1.0, noise(0.2, 1500, 7000) * sweep),
+                               (0.12, ring(0.3, (2900, 4350, 6100), 0.12))), 0.4)
+    # The sword through armour: a sharp edge, then a low, short body
+    for i in range(3):
+        x = mix(0.45,
+                (1.0, noise(0.45, 2600, 11000) * env(0.45, 0.022)),
+                (0.45, noise(0.3, 900, 5000) * env(0.3, 0.05, 0.01), 0.015),
+                (0.9, thump(0.45, 165, 48, 0.03, 0.08)),
+                (0.22, ring(0.45, (1870, 3010, 4730), 0.16)))
+        save(f"cut_{i}", room(drive(x, 2.2), 0.3), 0.85)
+    # A shot cut out of the air
+    x = mix(0.9,
+            (0.7, noise(0.2, 3000, 11000) * env(0.2, 0.01)),
+            (1.0, ring(0.9, (1240, 2090, 3320, 4870, 6650), 0.32)))
+    save("parry", room(x, 0.35), 0.75)
+    save("empty", mix(0.09, (1.0, ring(0.08, (2100, 3400), 0.012)),
+                      (0.6, noise(0.08, 1500, 6000) * env(0.08, 0.008), 0.02)), 0.3)
 
 
 if __name__ == "__main__":

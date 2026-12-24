@@ -22,6 +22,7 @@ var mask := LAYER_WORLD | LAYER_LOW
 var life := 1.6
 var color := Color(3.2, 2.4, 1.0)
 var exclude: Array[RID] = []
+var shooter: Node2D
 var hit_what: Object = null       # what stopped it (tests read this)
 var _spark := -1.0                # >= 0 once it has hit something
 var _tail := 0.0
@@ -32,6 +33,7 @@ static func fire(from: Node2D, pos: Vector2, dir: Vector2, speed: float, team: S
 	var b := SliceBullet.new()
 	b.velocity = dir.normalized() * speed
 	b.damage = dmg
+	b.shooter = from
 	if team == "player":
 		b.mask = LAYER_WORLD | LAYER_LOW | LAYER_ENEMY
 	else:
@@ -77,6 +79,9 @@ func _physics_process(delta: float) -> void:
 			exclude.append(hit.rid)       # pass through a dashing body
 			continue
 		global_position = hit.position
+		if c.has_method("parries") and c.parries(velocity.normalized()):
+			_send_back(hit.rid)
+			return
 		hit_what = c
 		var dir := velocity.normalized()
 		if c.has_method("hit"):
@@ -93,6 +98,19 @@ func _physics_process(delta: float) -> void:
 	# faster shots leave a longer streak
 	_tail = minf(maxf(0.0, _flown - MUZZLE), velocity.length() * 0.047)
 	queue_redraw()
+
+## Cut out of the air: it flies back at whoever fired it, faster and harder.
+func _send_back(by: RID) -> void:
+	var back := -velocity.normalized()
+	if is_instance_valid(shooter):
+		back = (shooter.global_position - global_position).normalized()
+	velocity = back * velocity.length() * SliceKit.PARRY_SPEED
+	damage = SliceKit.PARRY_DAMAGE
+	mask = LAYER_WORLD | LAYER_LOW | LAYER_ENEMY
+	color = Color(1.4, 3.2, 3.4)
+	exclude = [by]
+	life = 1.6
+	_flown = 0.0
 
 func _draw() -> void:
 	var up := Vector2(0, -GUN_H)

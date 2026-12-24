@@ -17,6 +17,7 @@ static func ensure() -> void:
 	_action(&"dash", [_key(KEY_SPACE), _key(KEY_SHIFT), _mouse(MOUSE_BUTTON_RIGHT), _joy(JOY_BUTTON_A)])
 	_action(&"strike", [_key(KEY_F), _joy(JOY_BUTTON_RIGHT_SHOULDER)])
 	_action(&"feel", [_key(KEY_TAB), _joy(JOY_BUTTON_BACK)])
+	_action(&"body", [_key(KEY_Q), _joy(JOY_BUTTON_Y)])
 
 static func _action(name: StringName, events: Array) -> void:
 	if not InputMap.has_action(name):

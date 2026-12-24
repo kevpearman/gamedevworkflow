@@ -217,6 +217,26 @@ static func swing(pos: Vector2, dir: Vector2) -> void:
 	if it != null:
 		it._glow.arc(pos + Vector2(0, -85), dir)
 
+## A blade's sweep: a thin bright crescent across `dir`, `way` 1 or -1.
+static func slash(pos: Vector2, dir: Vector2, way: int, reach: float, arc: float) -> void:
+	if it != null:
+		it._glow.crescent(pos + Vector2(0, -85), dir, way, reach, arc)
+
+## The line a blade leaves through a body: there, still, then gone.
+static func cut(pos: Vector2, dir: Vector2) -> void:
+	if it != null:
+		it._glow.line(pos + Vector2(0, -SliceBullet.GUN_H + 10.0), dir)
+
+## A shot met by a blade.
+static func parry(pos: Vector2, dir: Vector2) -> void:
+	if it == null:
+		return
+	sound("parry", pos)
+	kick(-dir * SliceFeel.v("strike_kick") * 0.6)
+	var at := pos + dir * 50.0 + Vector2(0, -SliceBullet.GUN_H)
+	it._glow.star(at, dir, Color(0.7, 1.4, 1.5), 0.1)
+	it._glow.burst(at, dir, 14, 700.0, Color(1.6, 2.8, 3.0))
+
 # --- drawn layers --------------------------------------------------------------
 
 ## A bullet hole on a face turned to the camera.
@@ -329,6 +349,14 @@ class Sparks extends Node2D:
 		bits.append({"kind": "arc", "pos": pos, "vel": Vector2.ZERO, "dir": dir, "t": 0.0, "life": ARC_TIME,
 			"color": Color(0.9, 1.0, 1.1)})
 
+	func crescent(pos: Vector2, dir: Vector2, way: int, reach: float, arc: float) -> void:
+		bits.append({"kind": "crescent", "pos": pos, "vel": Vector2.ZERO, "dir": dir, "t": 0.0, "life": 0.17,
+			"way": way, "reach": reach, "arc": arc, "color": Color(0.75, 1.5, 1.6)})
+
+	func line(pos: Vector2, dir: Vector2) -> void:
+		bits.append({"kind": "line", "pos": pos, "vel": Vector2.ZERO, "dir": dir, "t": 0.0, "life": 0.16,
+			"color": Color(2.4, 3.2, 3.4)})
+
 	func _process(delta: float) -> void:
 		if bits.is_empty():
 			return
@@ -361,3 +389,28 @@ class Sparks extends Node2D:
 					var head := a + lerpf(1.0, 0.1, k)
 					draw_arc(Vector2.ZERO, 96.0, head - 1.3, head, 14, Color(b.color, 0.75 * k), 16.0 * k + 2.0)
 					draw_set_transform(Vector2.ZERO)
+				"crescent":
+					# the blade is across in the first third, then its trail thins out
+					draw_set_transform(b.pos, 0.0, Vector2(1.0, 0.7))
+					var mid: float = (b.dir / Vector2(1.0, 0.7)).angle()
+					var across := minf(1.0, (1.0 - k) * 3.0 + 0.35)
+					var from: float = mid - b.way * b.arc
+					var to: float = from + b.way * 2.0 * b.arc * across
+					var outer := PackedVector2Array()
+					var inner := PackedVector2Array()
+					for i in 17:
+						var f := i / 16.0
+						var ray := Vector2.from_angle(lerpf(from, to, f))
+						outer.append(ray * b.reach)
+						inner.append(ray * (b.reach - 74.0 * k * f * sqrt(1.0 - f * f * 0.98)))
+					inner.reverse()
+					draw_polyline(outer, Color(b.color, 0.9 * k), 5.0 * k + 1.0)
+					for i in 16:              # quads, as the whole ring can't be triangulated once it's thin
+						draw_primitive(PackedVector2Array([outer[i], outer[i + 1], inner[15 - i], inner[16 - i]]),
+							PackedColorArray([Color(b.color, 0.7 * k * i / 16.0), Color(b.color, 0.7 * k * (i + 1) / 16.0),
+								Color(b.color, 0.0), Color(b.color, 0.0)]), PackedVector2Array())
+					draw_set_transform(Vector2.ZERO)
+				"line":
+					var half: Vector2 = b.dir * lerpf(150.0, 90.0, k)
+					var thick: Vector2 = b.dir.orthogonal() * 7.0 * k
+					draw_colored_polygon(PackedVector2Array([b.pos - half, b.pos + thick, b.pos + half, b.pos - thick]), b.color)

@@ -5,4 +5,11 @@
   `../mixamo_bone_map.tres`: every clip tried so far fits.
 - Use `"metal": 0.35` in the bake config, or the chrome arms bake black, and `"glow": true`
   for the visor and chest lights.
-- Not in the game yet: it's waiting for sword clips.
+- In the game: press Q in the slice to change into it (`scripts/slice/slice_kit.gd`).
+
+## Clips and sheets
+
+`anims/` holds the clips in use from Mixamo's Great Sword pack (Kev, 24 Dec 2026; 14 of 51).
+`bake/sprite/samurai_topdown.json` and `samurai_fall_topdown.json` list which moments of each
+become which move, and bake to `art/characters/samurai_topdown/` and `samurai_fall_topdown/`.
+The pack covers every move planned so far. The pistol is a placeholder made of boxes.

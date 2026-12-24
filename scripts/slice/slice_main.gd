@@ -155,9 +155,11 @@ func _process(_delta: float) -> void:
 	if left > 0:
 		state += "   HOSTILES %d" % left
 	var pips := "■".repeat(player.hp) + "□".repeat(player.max_hp - player.hp)
+	if player.kit["rounds"] > 0:
+		pips += "   ROUNDS " + "▮".repeat(player.rounds) + "▯".repeat(player.kit["rounds"] - player.rounds)
 	_hud.text = "BODY %s   %s%s   WASD move · LMB fire · F strike · Space dash · E use" % [
 		pips, room.data.title, state]
-	_feel.text = "[Tab] FEEL %d/%d: %s" % [SliceFeel.level + 1, SliceFeel.PRESETS.size(), SliceFeel.title()]
+	_feel.text = "[Q] %s   [Tab] FEEL %d/%d: %s" % [player.kit["name"], SliceFeel.level + 1, SliceFeel.PRESETS.size(), SliceFeel.title()]
 	var t := near_terminal()
 	_prompt.text = "[E] Hack terminal: open the doors" if t else ""
 
@@ -167,6 +169,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"feel"):
 		SliceFeel.next()
 		player.apply_feel()
+	if event.is_action_pressed(&"body") and player.state == SlicePlayer.State.FREE:
+		SliceKit.next()
+		player.change_body()
 	if event.is_action_pressed(&"use") and not dead:
 		var t := near_terminal()
 		if t:
