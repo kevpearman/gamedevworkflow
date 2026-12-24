@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://klom0falh65l"
+uid="uid://cm6rl2t44ngji"
 path="res://.godot/imported/courier.glb-fb31ac451933c71ded7d18bc6055e60f.scn"
 
 [deps]
@@ -39,7 +39,14 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:Armature/Skeleton3D": {
+"retarget/bone_map": Resource("res://art/characters/mixamo_bone_map.tres"),
+"retarget/rest_fixer/fix_silhouette/enable": true
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+gltf/texture_map_mode=0
