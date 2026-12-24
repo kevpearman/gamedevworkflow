@@ -240,7 +240,7 @@ piece I can build in code (like the walls), so it needn't cost credits.
 | Shrink-wrapped box load (no pallet) | Loading Bay, Storage | 1 |
 | Empty pallet stack | Loading Bay, Storage | Kit (stacked kit pallets) |
 | Conveyor chute / diverter | Sorting, Scanning | 2 |
-| Roll cage | Sorting | 1 |
+| Roll cage | Sorting | Kit (wire mesh) |
 | Packing station | Sorting | 2 |
 | Carton pile | Sorting, Storage | 2 |
 | Rotating warning beacon | Sorting, everywhere | 2 |

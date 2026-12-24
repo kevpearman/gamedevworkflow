@@ -9,15 +9,15 @@ Tripo ignores metres, so proportions are in the words.
 
 **Style ending for every prop prompt:**
 > Retro-futuristic 1982 vision of the future, worn and grimy, scratched paint,
-> repaired with tape and cable ties, matte surfaces, realistic proportions,
-> single object, centred, plain grey background, game asset, no people.
+> chunky solid shapes with no thin or loose parts, matte surfaces, realistic
+> proportions, single object, centred, plain grey background, game asset, no people.
 
 ## Props (in priority order)
 
 | # | Prop | Size (m) | Prompt |
 |---|---|---|---|
-| 1 | Pallet racking, full | 2.7 x 1.1 x 4.0 | One bay of tall industrial pallet racking, two orange steel upright frames with blue cross beams, three levels each holding a wooden pallet of boxes and drums, a bay code plate on the frame, scuffed paint, taller than it is wide |
-| 2 | Shrink-wrapped pallet | 1.2 x 1.0 x 1.4 | A wooden pallet stacked with cardboard boxes, wrapped tight in cloudy plastic stretch film, a shipping label and a corporate barcode sticker on the side, one corner of the film torn |
+| 1 | ~~Pallet racking~~ | | Dropped (24 Dec): Tripo hangs on it. Built as a kit piece in code. |
+| 2 | Shrink-wrapped box load | 1.2 x 1.0 x 1.2 | A cube-shaped stack of cardboard boxes wrapped tight in cloudy plastic stretch film, a shipping label and barcode sticker, one corner of the film torn, no pallet |
 | 3 | X-ray scan tunnel | 3.0 x 1.6 x 2.0 | An industrial X-ray baggage scanner tunnel for pallets, a long boxy beige-grey metal housing with a rectangular opening at each end, lead rubber strip curtains hanging in the openings, a warning radiation symbol, a small control panel with buttons, longer than it is tall, no conveyor sticking out |
 | 4 | Wall CRT monitor bank | 2.0 x 0.5 x 1.4 | A wall-mounted bank of six chunky CRT security monitors in a steel rack, two rows of three, screens glowing cyan with static, cables bundled underneath, a small keyboard shelf below, wider than it is tall |
 | 5 | Walk-through scanner arch | 1.2 x 0.6 x 2.3 | An airport-style walk-through security scanner arch, two thick beige side panels joined by a top beam, a row of small indicator lights on top, a cable to the floor, scuffed at the base |
@@ -28,7 +28,7 @@ Tripo ignores metres, so proportions are in the words.
 | 10 | Wall alarm panel | 0.4 x 0.12 x 0.5 | A wall-mounted alarm panel, red metal box with a big mushroom push button under a hinged clear cover, a warning label, a small siren horn on top |
 | 11 | Ceiling security camera | 0.3 x 0.5 x 0.3 | A bulky security camera on a short wall bracket, boxy beige housing with a sun hood, a red recording light, a cable running into the bracket |
 | 12 | Dock bumper and leveller | 2.2 x 2.5 x 0.6 | A loading dock leveller plate, a steel ramp plate with a diamond tread surface set into a concrete dock edge, two thick black rubber bumper blocks either side, yellow and black hazard stripes along the edge, seen from above at an angle |
-| 13 | Roll cage | 0.8 x 0.7 x 1.7 | A wheeled steel mesh roll cage trolley for parcels, galvanised wire sides, four small castors, half full of cardboard boxes, a department tag hanging on the side |
+| 13 | ~~Roll cage~~ | | Dropped (24 Dec): all wire mesh, likely to hang like the racking. Built as a kit piece in code. |
 
 ## Character: dock worker (rigged)
 
