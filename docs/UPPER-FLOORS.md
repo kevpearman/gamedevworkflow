@@ -1,12 +1,13 @@
 # The tower above Freight Receiving (draft, 23 Dec 2026)
 
-**Everything here is PROPOSED** unless marked DECIDED. Kev has not reviewed it
-yet. Names and floor numbers are placeholders.
+**DECIDED (Kev, 24 Dec): a run is 7 floors, and the exit you take picks the next
+one.** Everything else is PROPOSED unless marked DECIDED. Names and floor numbers are placeholders.
 
 - This doc: the whole tower at a glance, how floors connect, run length, assets.
 - Room by room: [UPPER-FLOORS-ROOMS.md](UPPER-FLOORS-ROOMS.md).
 - The first floor is designed separately in `FREIGHT-FLOOR-DESIGN.md`.
-- This replaces the zone table in `GAME-DESIGN.md` section 2 if approved.
+- This replaces the zone table in `GAME-DESIGN.md` section 2.
+- Prompts for the essential models: [UPPER-FLOORS-TRIPO.md](UPPER-FLOORS-TRIPO.md).
 
 ![The tower at a glance](upper-floors/tower-stack.png)
 
@@ -194,9 +195,8 @@ car first. If it fails, Motor Pool drops back to parked cars under dust covers.
 
 ## Open questions for Kev
 
-1. Is 7 floors a run right, chosen by which exit you take?
-2. Does the tower building the bodies you pilot (Proxy Works) fit the story?
-3. Final boss: the arena is built for the story draft's founder in the Topping
+1. Does the tower building the bodies you pilot (Proxy Works) fit the story?
+2. Final boss: the arena is built for the story draft's founder in the Topping
    Rig, which Kev hasn't confirmed. It would suit another boss too.
 
 ## Fit with the other drafts
