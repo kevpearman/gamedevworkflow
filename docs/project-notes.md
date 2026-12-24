@@ -362,7 +362,7 @@ courier's rig (both import with the same BoneMap), plus strike, dash and skid
 stills composed in the config ("poses"). Clip speed follows ground speed, so
 feet don't slide. New body: `docs/PLAYER-MODEL.md`. `tests/feel_demo.tscn`
 plays one scripted fight in a chosen preset, to film or grab frames.
-`tests/slice_test.tscn` (127 checks) and `tests/slice_capture.tscn` (frames).
+`tests/slice_test.tscn` (130 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

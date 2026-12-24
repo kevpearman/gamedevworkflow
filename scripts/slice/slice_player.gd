@@ -60,6 +60,9 @@ var clip := "idle"
 var _clip_first := {}
 var _clip_count := {}
 var _anim_t := 0.0                 # frames into the clip
+## The fall sheet's textures, loaded up front and held. Loading them at the
+## moment of death stalled the game for several frames, right on the kill.
+var _fall_textures: Array[Texture2D] = []
 
 var state: State = State.FREE
 var aim := Vector2.RIGHT
@@ -137,6 +140,7 @@ func _build_sprite() -> void:
 	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(body)
 	_load_sheet(sprite_dir)
+	_fall_textures = SliceEnemy.sheet_textures(fall_dir)
 
 func _load_sheet(dir: String) -> void:
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))

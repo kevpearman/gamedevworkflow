@@ -302,8 +302,10 @@ func _feel(hz: float, preset: int) -> void:
 	g.hit(1, Vector2.RIGHT)
 	await frames(1)
 	check(Engine.time_scale == 1.0, "an ordinary hit doesn't stop the game")
+	var before := Time.get_ticks_usec()
 	g.hit(9, Vector2.RIGHT)
 	check(Engine.time_scale < 1.0, "a kill freezes the game")
+	check(Time.get_ticks_usec() - before < 30000, "and doesn't stall it (%.1f ms)" % ((Time.get_ticks_usec() - before) / 1000.0))
 	Input.parse_input_event(_key_event(KEY_F))        # pressed during the freeze
 	await frames(int(hz * 0.1))
 	check(p.strikes == 1, "a strike pressed during the freeze isn't lost")
@@ -541,6 +543,7 @@ func _ready() -> void:
 	check(main.cam.position.is_equal_approx(storage.origin() + SliceRoom.SIZE / 2.0), "camera slid to the storage bay")
 	check(storage.rect().grow(-SliceRoom.WALL).has_point(p.global_position), "player lands inside the new room, clear of the wall")
 	check(storage.locked and storage.door_shut("west"), "uncleared combat room locks its doors behind you")
+	check(storage._guard_textures.size() == 4, "the guards' art is loaded before the fight, not during it")
 	check(storage.enemies.size() == 3, "locking the storage bay brings in its 3 guards")
 	_freeze(storage)      # the door checks below don't want a gunfight
 	await hold(&"move_left", int(hz * 1.0))
