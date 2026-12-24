@@ -15,8 +15,8 @@ belong to `STORY.md`.
    drums arrive when the doors lock.
 3. **Anything that can hurt you has its own sound**, heard before it acts.
 4. **Effects come from free libraries** that allow commercial games. They cost nothing.
-5. **Music starts as rough sketches.** Before release, a composer records the two or three
-   pieces people will remember.
+5. **Kev is trying an AI generator for the music** (24 Dec). Prompts are in
+   [MUSIC-PROMPTS.md](MUSIC-PROMPTS.md).
 
 ## 2. The tune
 
@@ -24,7 +24,12 @@ belong to `STORY.md`.
 cheesy late 80s action-movie music. `STORY.md` proposed that the hold music and the
 action theme be the same tune.
 
-There is now a first version of that tune. The trick is that the melody stays
+**Kev, 24 Dec:** the first sketches are too *Stardew Valley*. So that tune and its cosy sound
+are out, and he's looking for a better one with an AI generator. The one-tune idea
+below still stands as a proposal. Lean on dark analog synths, with acoustic
+instruments only where a scene needs to feel ordinary.
+
+The trick is that the melody stays
 the same and only the chords under it change, from major to mostly minor. Both versions run at the
 same speed, so one can turn into the other in the middle of a scene.
 
@@ -33,8 +38,8 @@ same speed, so one can turn into the other in the middle of a scene.
 | On hold, in the opening call | Flute and vibraphone, down a phone line | The company is cheerful and doesn't care |
 | Title, and the first big fight | Lead guitar, brass, huge drums | Pell is going in |
 | Lift doors, Steward's announcements | Only the first three notes, as a chime | The company is about to speak |
-| Calm rooms | Half speed, on a distant electric piano | You're inside its building |
-| The van | Slow, on an acoustic guitar | Home, and off the clock |
+| Calm rooms | Half speed, on a deep brass-like synth | You're inside its building |
+| The van | Slow, on worn synths and a sleepy saxophone | Home, and off the clock |
 | Someone you've rescued, on the phone | A few bars, on one instrument | The tune belongs to them now |
 | Crane's fight | Full orchestra and guitars | It was hers all along |
 | The last scene | One voice humming it, then nothing | Nobody is on hold any more |
@@ -42,16 +47,16 @@ same speed, so one can turn into the other in the middle of a scene.
 **Don't wear it out.** Play the whole tune only in the opening, at the title, at bosses and in the
 endings. Everywhere else, use a phrase or less.
 
-### Sketches to listen to
+### The first sketches (rejected, kept for the structure)
 
-Made from code with a free set of sampled instruments. They're for judging the
-**idea and the tune**. The guitars in particular sound like a computer.
+Made from code with a free set of sampled instruments. Still useful for hearing how the
+scenes and layers change.
 
 | File | What to listen for |
 |---|---|
 | `1-opening-call.mp3` (90 s) | The opening without its words. Radio, line hum, one low note, hold music, then the dryers become the beat |
-| `2-hold-music.mp3` (32 s) | Would you know this tune if you heard it again? |
-| `3-action-theme.mp3` (36 s) | Is it the right kind of cheese? |
+| `2-hold-music.mp3` (32 s) | The tune with cheerful chords |
+| `3-action-theme.mp3` (36 s) | The same tune with darker chords |
 | `4-freight-calm-to-fight.mp3` (72 s) | Calm, then suspicious at 0:16, fight at 0:24, settled at 0:56 |
 
 They're in the project files under `audio/sketches`. To remake them, run
@@ -85,7 +90,7 @@ same length play together and are turned up or down.
 | 2. Public Face | Shop pop heard through walls, slap bass | Rain on glass, crowds, phones, photocopiers |
 | 3. What They Make | Cold, precise electronics with gaps | Air handling, pumps, bodies being tested |
 | 4. The Top | A string quartet, politely. Guitars crash in when you're seen | Clocks, carpet, wind |
-| The van | Acoustic guitar, rain on the roof | Kettle, cooling fans, the rescued chatting |
+| The van | Warm synths and saxophone, rain on the roof | Kettle, cooling fans, the rescued chatting |
 
 **Bosses:** Boyle gets a work song with a forklift reversing beep in time with
 the drums. The Auditors get two instruments that finish each other's lines. The
@@ -165,7 +170,7 @@ that. So:
 
 | Route | Cost | Rights | My view |
 |---|---|---|---|
-| **Our own sketches** | Free | Written by an AI model, so our copyright in them may be weak. The instruments are MIT licensed | Good enough to build with |
+| **Our own sketches** | Free | Written by an AI model, so our copyright in them may be weak. The instruments are MIT licensed | Rejected on feel |
 | **AI: Suno, paid plan** | Subscription | Suno says you own the song and keep commercial rights after you cancel. Its free plan is non-commercial | Fine for background tracks |
 | **AI: ElevenLabs Music** | Subscription | Allowed in games that have earned under $500,000. Above that you need an Enterprise plan | Fine, but success changes the deal |
 | **Library music** | Free to tens of dollars a track | Usually fine, but not exclusive | Kitchen radio, shops |
@@ -179,9 +184,9 @@ that. So:
 - itch.io's disclosure rule, as reported, is aimed at people selling assets. I
   didn't find a published GOG policy, so ask them before submitting.
 
-**Recommendation:** build with the sketches. Once a run is fun, pay a composer for
-the hold tune, action theme and one fight loop, about 4 minutes. At the rates
-above that's very roughly $200-$2,000. Decide on background tracks then.
+**Now:** Kev tries an AI generator, starting with Suno. **Later, if a tune sticks:** a
+composer could re-record it properly, which also gives us firmer rights. About 4
+minutes would be very roughly $200-$2,000 at the rates above.
 
 ### Keeping records
 
@@ -197,6 +202,9 @@ Agreed with the feel pass on 24 Dec:
 - **Combat and movement files** live in `assets/sfx/`, named by event (`shot`,
   `hit_metal`, `step`, `dash` and so on), with `_0`, `_1`, `_2` for versions. A better
   file with the same name replaces the old one with no code change.
+- **Menus, doors, hacking and pickups** are in `assets/ui/` and `assets/world/`, named the same
+  way. The first 41 files (21 sounds) are CC0, from Kenney. Nothing plays them yet. To swap one,
+  change the list in `tools/audio/import_library.py`.
 - **Music** uses Godot's own tools: `AudioStreamSynchronized` for the layers and
   `AudioStreamInteractive` for moving between pieces on a beat or bar. **Music has to be
   OGG or MP3**, because WAV can't store the tempo those need.
@@ -231,8 +239,8 @@ About 45 sounds and three pieces of music in all.
 
 ## 9. Open for Kev
 
-1. **Is this the right tune?** Listen to sketch 1 first. Everything else builds on it.
-2. Later: a composer for the main tune, or AI music throughout?
+1. Which AI-made action theme do you want to build on?
+2. Later: have a composer re-record the main tune, or keep the AI version?
 3. Later: public or private repo, before we use anything from Sonniss?
 
 ## Sources
