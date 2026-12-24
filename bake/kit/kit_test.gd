@@ -10,7 +10,7 @@ extends Node
 const ELEV_DEG := 35.0
 const RENDER := Vector2i(2560, 1440)
 const VIEW_H_M := 1080.0 / 128.0      # game: 1080 px tall view, 128 px per metre
-const H_M := {"drums_bare": 0.86, "crate": 1.1, "crate_stack": 1.8, "drums": 1.0, "forklift": 2.2, "rack": 3.0, "pallet": 0.144, "junk_pile": 0.5}
+const H_M := {"drums_bare": 0.86, "box_load": 1.1, "crate": 1.1, "crate_stack": 1.8, "drums": 1.0, "forklift": 2.2, "rack": 3.0, "pallet": 0.144, "junk_pile": 0.5}
 
 var _cache := {}
 var _vp: SubViewport
@@ -78,7 +78,7 @@ func _ready() -> void:
 	for lv in [0.14, 1.55]:
 		for px in [-0.66, 0.66]:
 			_put("pallet", Vector3(rx + px, lv, -1.3), 90.0)
-	_put("crate", Vector3(rx - 0.66, 0.14 + 0.144, -1.3), 0.0, 0.92)
+	_put("box_load", Vector3(rx - 0.66, 0.14 + 0.144, -1.3))
 	_put("drums_bare", Vector3(rx + 0.66, 0.14 + 0.144, -1.3), 0.0)
 	_put("crate_stack", Vector3(rx - 0.66, 1.55 + 0.144, -1.3), 0.0, 0.62)
 	_put("crate", Vector3(rx + 0.66, 1.55 + 0.144, -1.3), 0.0, 0.92)
@@ -91,7 +91,7 @@ func _ready() -> void:
 			if i == 0 or pz < 0:
 				_put("pallet", Vector3(1.6, 0.14, z + pz), 90.0)
 		_put("drums_bare", Vector3(1.6, 1.55 + 0.144, z - 0.66), 90.0)
-		_put("crate", Vector3(1.6, 1.55 + 0.144, z + 0.66), 90.0, 0.85)
+		_put("box_load", Vector3(1.6, 1.55 + 0.144, z + 0.66), 90.0)
 	_put("crate", Vector3(1.6, 0.14 + 0.144, -1.66), 90.0, 0.85)
 	_put("junk_pile", Vector3(1.6, 0.14 + 0.144, -0.34), 0.0, 0.8)
 	_put("drums_bare", Vector3(1.6, 0.14 + 0.144, 1.09), 90.0)
@@ -99,6 +99,7 @@ func _ready() -> void:
 	_put("crate_stack", Vector3(3.6, 0, -1.0))
 	_put("forklift", Vector3(5.6, 0, 0.6), 90.0)
 	_put("pallet", Vector3(3.4, 0, 1.6), 15.0)
+	_put("box_load", Vector3(3.4, 0.144, 1.6), 15.0)
 	_put("drums", Vector3(4.6, 0, -1.2))
 	await get_tree().process_frame
 	for i in 6:

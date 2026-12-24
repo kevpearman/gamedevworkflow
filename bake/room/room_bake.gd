@@ -59,6 +59,7 @@ const MODELS := {
 	"forklift": {"h_m": 2.2},
 	"junk_pile": {"h_m": 0.5},
 	"drums": {"h_m": 1.0},
+	"box_load": {"h_m": 1.1},
 	"rack": {"h_m": 3.0},          # kit prop (bake/kit), not Tripo
 	"pallet": {"h_m": 0.144},      # kit prop (bake/kit), not Tripo
 }
