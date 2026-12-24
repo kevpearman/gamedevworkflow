@@ -114,8 +114,8 @@ final boss waits at the top. That's sized for a first game.
   - Antenna: more relay charges, longer range.
   - Fabricator: more spare bodies per run, or better starting gear.
   - Decoy: resets the trace once per run.
-- **Contacts (later):** a fixer, a street doc and an arms dealer unlock hub
-  services and deliver story between runs.
+- **The crew:** the team in the van unlock hub services, help during runs and
+  deliver story between runs. Draft line-up in `TEAM.md`.
 
 ## 5. Enemies
 
