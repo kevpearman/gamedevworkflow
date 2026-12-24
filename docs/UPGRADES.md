@@ -1,4 +1,4 @@
-# Upgrades and unlocks: third draft (23 Dec 2026)
+# Upgrades and unlocks: fourth draft (24 Dec 2026)
 
 Everything kept between runs: bodies, the van, and what you unlock by finding
 things in the tower. It builds on `GAME-DESIGN.md` section 4.
@@ -11,8 +11,8 @@ Everything else is a proposal, and names and numbers are placeholders.
 1. **Paydata makes you stronger. Finds give you new options.** You buy steady
    upgrades in the van. New bodies, people, weapons and ways in come from
    things you do in the tower.
-2. **Your three bodies are your three lives.** The van's rack holds three
-   flawed bodies. You choose which goes first, and which follows when it dies.
+2. **One body, one life.** You pick 1 of 3 flawed bodies for each run, and the
+   choice is new every time. A second life is something you earn.
 3. **The van is the upgrade tree.** Five stations, each run by a crew member.
    Three are there from the start, and two open when their owner joins.
 4. **You always have a lead.** A pinboard in the van says what to look for next,
@@ -23,12 +23,12 @@ Everything else is a proposal, and names and numbers are placeholders.
 | Thing | Where it's from | If the body dies | When the run ends |
 |---|---|---|---|
 | Scrip | Enemies, lockers | Lost | Lost |
-| Weapons, mods, programs | Rooms, black market | Left on the wreck* | Lost |
-| Paydata | Terminals, vaults, bosses | Half of what isn't banked, left on the wreck* | Kept |
+| Weapons, mods, programs | Rooms, black market | Lost* | Lost |
+| Paydata | Terminals, vaults, bosses | Half of what isn't banked is lost* | Kept |
 | Finds (blueprints, parts, lead items) | Special rooms, leads, bosses | Lost if not banked | Kept |
 | Lead progress, people met | Leads | Kept | Kept |
 
-*`RUN-GAMEPLAY.md` proposes that your next body can reach the wreck and take
+*With the *Spare body* upgrade, `RUN-GAMEPLAY.md` proposes that your second body can reach the wreck and take
 back the carried weapon, one mod and the lost paydata, until you leave the floor.
 
 **Banking.** Planting a relay uploads your paydata and finds, and from then on
@@ -41,17 +41,41 @@ already at risk, and two penalties on the same currency would feel mean.
 
 ## 3. Bodies
 
-**AGREED:** pick 1 of 3 bodies, and every body has an upside and a downside.
+**DECIDED (Kev, 24 Dec):** pick 1 of 3 bodies each run. All three are rolled fresh
+every run, and you can't keep one for later unless an upgrade lets you. Every
+body has an upside and a downside.
 
 ### The rack
 
-- Before a run the van holds **three rolled bodies**. Pick one to send in.
-- When it dies, choose from the remaining two, and it deploys at your last
-  relay. When all three are gone, the run is over.
-- So the 1-of-3 choice becomes a plan. Send the wreck in first for the bonus
-  pay, or save the good one for the boss?
-- This replaces the draft's separate "2-3 spare bodies" stock. The number of
-  lives stays at three, which makes difficulty much easier to balance.
+- Before a run the van holds **three rolled bodies**. Pick one. If it dies, the
+  run is over and the other two are gone.
+- **The tower is balanced to be beaten on one life.**
+- Two upgrades at the Bench bend those rules. Both are **Kev's ideas (24 Dec)**:
+
+| Upgrade | What it does | The catch |
+|---|---|---|
+| **Hold that one** | Keep one body you didn't use for the next run | It takes one of the next run's three places |
+| **Spare body** | A second life: when your body dies, send in one of the other two at your last relay | It arrives on half health and earns no bonus pay |
+
+### Does a second life make it too easy?
+
+**No, if the tower is built for one life.** It mostly helps the players who need it.
+Rough simulation, using the same guesses as section 6:
+
+| Player | First win on one life | With the spare | Chance of winning with a full van: one life | With the spare |
+|---|---|---|---|---|
+| Weaker | run 28 | run 23 | 35% | 56% |
+| Average | run 20 | run 16 | 58% | 79% |
+| Strong | run 13 | run 11 | 79% | 93% |
+
+Three things keep it fair and fun:
+
+1. **It comes early, but not free.** It's tier 2 and needs no boss part, so someone
+   who's stuck can reach it by about run 10.
+2. **The spare is weaker.** A full-strength one would push a strong player with a
+   full van to 97%, and the boss would stop being a threat.
+3. **You can leave it in the van for 20% more pay.** Good players get a reason to
+   skip it, and nobody has to pick "easy" from a menu.
 
 ### Rolling a body
 
@@ -129,7 +153,7 @@ you'd normally skip.
 
 ![The van upgrade tree](van-upgrade-tree.png)
 
-Five stations, six upgrades each. Owners follow the `TEAM.md` draft. You start
+Five stations and 32 upgrades. Owners follow the `TEAM.md` draft. You start
 with the Rig, Bench and Mast. Beating the zone 1 boss brings Boyle and the
 Locker. Sparing the freight staff brings Teo and the Board. Two tier 1 upgrades
 at a station open its tier 2. Tier 3 also needs a **part** found in the tower, so money alone can't finish the
@@ -154,6 +178,8 @@ tree.
 | 1 | Frame | Unlocks the heavy chassis |  | 120 |
 | 2 | Plating II | Every body +2 health |  | 120 |
 | 2 | Second look | Swap one body on the rack each run |  | 90 |
+| 2 | Hold that one | Keep one body you didn't use for the next run |  | 110 |
+| 2 | Spare body | A second life, on half health. Leave it behind for 20% more pay |  | 180 |
 | 3 | Refit | Fix one fault per run (lose its bonus pay) |  | 220 |
 | 3 | Plating III | Every body +2 health |  | 260 |
 
@@ -422,8 +448,8 @@ pool is small and solid, blueprints replace weak items where they can, and
 | 3-5 | First zone boss beaten. Boyle and the Locker, elevator shortcut |
 | 6-10 | Frame bought. Teo and the Board, Oona and Headcount, then Ghost or Badge |
 | 11-16 | Zone 3 regularly. Three or four chassis in the rolls |
-| ~19 | First win for an average player |
-| ~35 | Tree full, and the true ending |
+| ~20 | First win for an average player |
+| ~36 | Tree full, and the true ending |
 
 **The promise:** every run ends with something new, big or small.
 
@@ -434,21 +460,22 @@ pool is small and solid, blueprints replace weak items where they can, and
 **Where the numbers come from.** I ran a rough simulation (4,000 players per skill
 level, 7 floors, guessed pay per floor and chance of clearing each one).
 
-| Player | First win | Tree full | Upgrades after 10 runs | First win if they never bought anything |
-|---|---|---|---|---|
-| Weaker | run 27 | run 45 | 6 of 30 | run 82 |
-| Average | run 19 | run 34 | 8 of 30 | run 36 |
-| Strong | run 12 | run 26 | 11 of 30 | run 19 |
+| Player | First win | Tree full | Upgrades after 10 runs |
+|---|---|---|---|
+| Weaker | run 28 | run 46 | 6 of 32 |
+| Average | run 20 | run 35 | 8 of 32 |
+| Strong | run 13 | run 27 | 10 of 32 |
 
-The last column shows the upgrades matter a lot more now, but skill still counts.
+These are for one life. Buying *Spare body* early brings an average player's
+first win forward to about run 16.
 
 A second pass added rescues, assuming the person you need turns up in 70% of the
 runs that get far enough. That's where the finishing lines in section 7 come from.
 
 **Vacancies are the number to watch.** Those finishing lines assume each rescue
 helps as much as its replacement hurts. If each vacancy instead cuts the chance of
-clearing a floor by just one percentage point, the true ending slips from run 35
-to run 42, and the full list from run 54 to run 64. So err on the generous side.
+clearing a floor by just one percentage point, the true ending slips by
+about 7 runs and the full list by about 10. So err on the generous side.
 
 This only shows the costs hang together. It ignores the parts and station
 unlocks, and real playtests should replace it.
@@ -459,9 +486,9 @@ There are three finishing lines, each optional after the one before:
 
 | Finish | What it takes | Average player |
 |---|---|---|
-| **First win** | Beat Crane once | about run 19 |
-| **True ending** | Bring out the other eight, then win again | about run 35 |
-| **Everyone out** | Cross all sixty names off | about run 54 |
+| **First win** | Beat Crane once | about run 20 (16 with the spare) |
+| **True ending** | Bring out the other eight, then win again | about run 36 (29) |
+| **Everyone out** | Cross all sixty names off | about run 55 (46) |
 
 The true ending lands at about the same time as a full upgrade tree, so money
 and story run out together. After that the list takes over as the reason to play.
@@ -495,7 +522,7 @@ The smallest version that shows whether the loop is fun, using what's already
 in the game:
 
 1. Paydata drops, and banking at one relay.
-2. The rack: three Couriers, 4 perks and 6 faults.
+2. The rack: pick 1 of 3 Couriers, with 4 perks and 6 faults between them.
 3. A plain menu with six upgrades: Plating I, Hot loads I, Cooling I,
    Bandwidth I, Second look, Burst upload.
 4. Moss as the only rescue, matching the first playable in `STORY.md`.
