@@ -122,8 +122,9 @@ jobs, rooms bigger than a screen. In addition:
 7. **Being spotted locks the room** (DECIDED by Kev, 24 Dec; details in
    `RUN-GAMEPLAY.md` section 7). Rooms start calm, with staff at work and doors
    open. Only ambush, elite and boss rooms lock as you enter. On these floors
-   that means the four boss arenas, the Boot Hall (ambush) and the Boardroom
-   (elite guards), which are PROPOSED. Any other room can be crossed unseen.
+   that means the four boss arenas and the Boardroom (elite guards), plus any
+   room that rolls an ambush that run. That list is PROPOSED. Any other room can
+   be crossed unseen, including the Boot Hall.
 
 ## Floor cards
 
