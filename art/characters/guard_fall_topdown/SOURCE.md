@@ -1,6 +1,6 @@
 # Guard, falling
 
-The Tripo guard's `fall` clip in 512 px cells, because a body lying down was
+The Tripo guard's three deaths (`../anims/SOURCE.md`) in 416 px cells, because a body lying down was
 cut off by the 320 px cells in `../guard_topdown/`. Same camera and scale.
 Source model and licence: `../guard/SOURCE.md`. Re-bake (about a minute):
 
