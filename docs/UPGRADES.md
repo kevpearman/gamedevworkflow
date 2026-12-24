@@ -68,6 +68,10 @@ Rough simulation, using the same guesses as section 6:
 | Average | run 20 | run 16 | 58% | 79% |
 | Strong | run 13 | run 11 | 79% | 93% |
 
+These rates don't include the last-second restart proposed in `RUN-GAMEPLAY.md`
+(clear the room as your body fails and it restarts on 1 health), which would raise
+them all a little.
+
 Three things keep it fair and fun:
 
 1. **It comes early, but not free.** It's tier 2 and needs no boss part, so someone
@@ -92,7 +96,7 @@ the paydata you collect while using that body, so a wreck pays best.
 | Deep pockets | Carries a second found weapon |
 | Good hands | Reloads 30% faster |
 | Open ports | One of the four mod slots holds two mods |
-| Hot spare | Survives one killing blow on 1 health |
+| Hot spare | The last-second restart works twice a run, not once |
 | Wired | +1 bandwidth |
 | Long arms | Strikes reach 40% further |
 | Live knuckles | Strikes shock whoever they hit |
