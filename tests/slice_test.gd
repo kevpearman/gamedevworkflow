@@ -302,8 +302,10 @@ func _feel(hz: float, preset: int) -> void:
 	g.hit(1, Vector2.RIGHT)
 	await frames(1)
 	check(Engine.time_scale == 1.0, "an ordinary hit doesn't stop the game")
+	var before := Time.get_ticks_usec()
 	g.hit(9, Vector2.RIGHT)
 	check(Engine.time_scale < 1.0, "a kill freezes the game")
+	check(Time.get_ticks_usec() - before < 30000, "and doesn't stall it (%.1f ms)" % ((Time.get_ticks_usec() - before) / 1000.0))
 	Input.parse_input_event(_key_event(KEY_F))        # pressed during the freeze
 	await frames(int(hz * 0.1))
 	check(p.strikes == 1, "a strike pressed during the freeze isn't lost")
@@ -473,11 +475,13 @@ func _ready() -> void:
 	for id in ["idle", "run", "strafer", "strafel", "fire", "hit", "strike", "dash", "skid"]:
 		all = all and p._clip_first.has(id)
 	check(all, "every action has frames")
+	check(p.glow.visible and p.glow.frame == p.body.frame, "his lights glow, in step with the body")
 	check((p.body.texture as CanvasTexture).normal_texture != null, "the body carries a normal map for 2D lights")
 	var img := (p.body.texture as CanvasTexture).diffuse_texture.get_image()
 	var cell := img.get_width() / p.body.hframes
 	var tall := img.get_region(Rect2i(0, 6 * cell, cell, cell)).get_used_rect().size.y * p.sprite_scale
-	check(tall > 170 and tall < 215, "he draws ~190 px tall at 1080p (%.0f)" % tall)
+	# ~190 px from crown to heel; the aerial and the leading foot add a little
+	check(tall > 170 and tall < 225, "he draws about as tall as the guards (%.0f px)" % tall)
 	await reset(Vector2(300, 400))
 	p.aim_override = Vector2.DOWN
 	Input.action_press(&"move_right")
@@ -541,6 +545,7 @@ func _ready() -> void:
 	check(main.cam.position.is_equal_approx(storage.origin() + SliceRoom.SIZE / 2.0), "camera slid to the storage bay")
 	check(storage.rect().grow(-SliceRoom.WALL).has_point(p.global_position), "player lands inside the new room, clear of the wall")
 	check(storage.locked and storage.door_shut("west"), "uncleared combat room locks its doors behind you")
+	check(storage._guard_textures.size() == 4, "the guards' art is loaded before the fight, not during it")
 	check(storage.enemies.size() == 3, "locking the storage bay brings in its 3 guards")
 	_freeze(storage)      # the door checks below don't want a gunfight
 	await hold(&"move_left", int(hz * 1.0))

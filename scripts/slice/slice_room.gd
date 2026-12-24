@@ -50,6 +50,9 @@ var _alarm: Array[PointLight2D] = []
 var _t := 0.0
 var enemies: Array[SliceEnemy] = []
 var spawned := false
+## Held from the start: loading the guards' sheets when they spawn stalled the
+## game just as the doors shut.
+var _guard_textures: Array[Texture2D] = []
 
 func _init(room_id: String = "", d: Dictionary = {}) -> void:
 	id = room_id
@@ -108,6 +111,8 @@ func _ready() -> void:
 		_shutters[d.side] = sh
 	_build_art()
 	_build_lights()
+	if not data.get("enemies", []).is_empty():
+		_guard_textures = SliceEnemy.sheet_textures(SliceEnemy.SHEET_DIR) + SliceEnemy.sheet_textures(SliceEnemy.FALL_DIR)
 	if art:
 		add_child(SliceAtmosphere.new(self))
 	if data.has("terminal"):

@@ -358,11 +358,13 @@ frames, muzzle light, sparks, litter, sound (`assets/sfx/`, SFX bus). A freeze
 slows `Engine.time_scale` and is timed in physics ticks, which keep their real
 rate. Presses are buffered 0.15 s. The player's
 action set is `bake/sprite/player_topdown.json`: the guard's Mixamo clips on the
-courier's rig (both import with the same BoneMap), plus strike, dash and skid
+player's rig (both import with the same BoneMap), plus strike, dash and skid
 stills composed in the config ("poses"). Clip speed follows ground speed, so
-feet don't slide. New body: `docs/PLAYER-MODEL.md`. `tests/feel_demo.tscn`
+feet don't slide. His body is the work-frame Shell
+(`art/characters/workframe/`, how it was made: `docs/PLAYER-MODEL.md`), with a
+"glow" sheet that keeps his cyan lights bright in the dark. `tests/feel_demo.tscn`
 plays one scripted fight in a chosen preset, to film or grab frames.
-`tests/slice_test.tscn` (127 checks) and `tests/slice_capture.tscn` (frames).
+`tests/slice_test.tscn` (131 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

@@ -25,6 +25,7 @@ const FLINCH_DAMAGE := 2                # this much while it aims spoils the sho
 const BODY_SIZE := Vector2(92, 195)      # the figure as drawn, feet at the bottom
 const KNOCK_DRAG := 2400.0
 const SLAM_SPEED := 300.0               # thrown into scenery faster than this hurts
+const SHEET_DIR := "res://art/characters/guard_topdown/"
 const FALL_DIR := "res://art/characters/guard_fall_topdown/"
 
 @export var max_hp := 4
@@ -59,6 +60,9 @@ var body: Sprite2D
 var _meta := {}
 var _clip_first := {}
 var _clip_count := {}
+## The fall sheet's textures, loaded up front and held. Loading them at the
+## moment of death stalled the game for several frames, right on the kill.
+var _fall_textures: Array[Texture2D] = []
 var _anim_t := 0.0
 
 func _ready() -> void:
@@ -111,7 +115,7 @@ var _clip := "idle"
 var _clip_hold := 0.0        # seconds a one-shot clip keeps the body
 
 func _build_sprite() -> void:
-	var dir := "res://art/characters/guard_topdown/"
+	var dir := SHEET_DIR
 	var tinted := false
 	if not FileAccess.file_exists(dir + "sheet_meta.json"):
 		dir = "res://art/characters/courier_topdown/"       # old placeholder
@@ -126,6 +130,15 @@ func _build_sprite() -> void:
 	body.self_modulate = tint
 	add_child(body)
 	_load_sheet(dir)
+	_fall_textures = SliceEnemy.sheet_textures(FALL_DIR)
+
+## Colour, normal and glow textures of a baked sheet; empty if it isn't there.
+static func sheet_textures(dir: String) -> Array[Texture2D]:
+	var out: Array[Texture2D] = []
+	for f in ["sheet_smooth_grade50.png", "sheet_smooth_normal.png", "sheet_smooth_glow.png"]:
+		if ResourceLoader.exists(dir + f):
+			out.append(load(dir + f))
+	return out
 
 func _load_sheet(dir: String) -> void:
 	_meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))
