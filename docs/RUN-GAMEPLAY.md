@@ -300,15 +300,17 @@ somewhere you can't see your body.
 
 #### The choices
 
+**DECIDED (Kev, 24 Dec):** a machine can go anywhere on the floor (1C).
+
 | Question | A (recommended) | B | C |
 |---|---|---|---|
-| **1. How far can you drive?** | Into neighbouring rooms, with the signal weakening | Same room only | Anywhere on the floor |
+| **1. How far can you drive?** | Into neighbouring rooms, with the signal weakening | Same room only | **Anywhere on the floor (chosen)** |
 | **2. What happens when a guard finds your body?** | About 3 s to get back before he shoots | The first hit throws you back into it | Nothing tells you. You find out when it dies |
 | **3. What ends the ride?** | Bandwidth drains, and kills top it up | A fixed 10 s | Only the machine breaking |
 | **4. Can you hide the body first?** | Yes: lockers, crates, under desks | It always kneels where you stood | It's hidden automatically |
 | **5. What happens to the machine after?** | It burns out, so each one is used once | You can jump back in | You choose: leave it, or blow it up |
 
-#### How the recommended set plays
+#### How it plays
 
 1. You stuff the body in a locker in the Scanning room and jump into a drone.
 2. The drone flies through a duct into the Sorting Hall, where your body
@@ -321,8 +323,12 @@ somewhere you can't see your body.
 
 - **Hidden is not safe.** Guards search lockers once they're suspicious. A hidden
   body takes 1 s longer to get out.
-- **The further, the shakier.** One room away the picture gets static and bandwidth
-  drains faster. Two rooms away, the link drops. Your aim is never affected.
+- **Anywhere on the floor, but distance costs.** The corner picture gets more static
+  the further you go. Your aim is never affected.
+- **So a drone can't clear the floor for you** while the body hides: kills only top
+  up your bandwidth in the body's room or the one next to it. Further out you
+  have what you brought, about 12-16 s, or more with van upgrades. Machines also
+  can't pick up salvage, so the body still has to go there.
 - **It starts by sight.** You jump into a machine you can see, then drive it
   out. No picking machines from a map.
 - **Costs one bar to enter,** and the usual slow refill pauses while you ride.
@@ -350,7 +356,7 @@ Each one needs a use in a fight and a use outside one:
 | **Dormant Shell** | A second body with a gun | Walks in the factory line, unseen | Proxy Works |
 | **Camera** | None. Marks everyone it sees | Look before you enter | Any |
 
-**First test:** the hover drone, with choices 1A and 2A, between two rooms. If leaving
+**First test:** the hover drone, with the chosen range and choice 2A, across three rooms. If leaving
 your body behind isn't tense there, the idea needs rethinking.
 
 ### Programs
@@ -644,7 +650,7 @@ route, and slouching rather than marching with the gun up.
 
 ## 16. Open for Kev
 
-1. Machines: how far can you drive from your body, and what happens when it's found?
-   (Section 6 has all five choices.)
+1. Machines: what happens when a guard finds your body? (Section 6 has the other
+   choices.)
 2. With *Spare body*, can you recover some things from the wreck, or is everything lost?
 3. Should winning the room with your last second bring you back, once per run?
