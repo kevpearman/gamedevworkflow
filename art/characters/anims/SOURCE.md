@@ -16,8 +16,8 @@ hold an empty clip first.
 | walking_to_dying | Player and guard: `fall_forward`, when hit from behind |
 | check_shoe | Not used yet. Kept for bored guards, once they're casual until an alarm |
 
-## Still to fetch, for the office workers
+## Office and dock workers
 
-Without Skin, 30 fps, In Place for walking and running. Search words: typing (seated), sitting idle,
-idle (unarmed), walking (unarmed), talking (standing), sit to stand, terrified, running, cowering,
-button pushing. Extras: texting, carrying, an unarmed death.
+Kev's 54 worker clips are sorted in the project's shared files (`worker-anims/`, with pictures), not
+here: they come in with the first worker model. Still to find: two people chatting (`talking`),
+pushing a trolley, lifting a box and putting it down, and an unarmed death.
