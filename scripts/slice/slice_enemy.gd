@@ -58,6 +58,7 @@ var _rng := RandomNumberGenerator.new()
 
 var body: Sprite2D
 var _meta := {}
+var _per_facing := 0          # frames per facing, padding included
 var _clip_first := {}
 var _clip_count := {}
 ## The fall sheet's textures, loaded up front and held. Loading them at the
@@ -151,7 +152,9 @@ func _load_sheet(dir: String) -> void:
 	body.texture = ct
 	body.frame = 0                    # sheets differ in size: keep it in range
 	body.hframes = int(_meta.get("columns", _meta["frames"]))
-	body.vframes = int(_meta.get("directions", 1))
+	var wrap := int(_meta.get("sheet_rows", 1))
+	body.vframes = int(_meta.get("directions", 1)) * wrap
+	_per_facing = body.hframes * wrap
 	var s: int = int(_meta["smooth_cell"]) / int(_meta["pixel_cell"])
 	body.offset = -Vector2(_meta["pivot"][0], _meta["pivot"][1]) * s
 	_clip_first.clear()
@@ -429,7 +432,7 @@ func _animate(delta: float) -> void:
 		i = clampi(int(_anim_t), 0, n - 1)        # play once, hold the last frame
 	else:
 		i = posmod(int(floor(_anim_t)), n)
-	body.frame = facing8() * body.hframes + int(_clip_first.get(_clip, _clip_first.get("idle", 0))) + i
+	body.frame = facing8() * _per_facing + int(_clip_first.get(_clip, _clip_first.get("idle", 0))) + i
 	body.self_modulate = Color(4, 4, 4) if _flash > 0.0 and (state != State.DEAD or SliceFeel.v("corpses") > 0.0) else tint
 
 func _draw() -> void:

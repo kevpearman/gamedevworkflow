@@ -72,6 +72,7 @@ func _run() -> void:
 			colour.append(await _grab())
 			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
 		for anim in cfg["animations"]:
+			_show_held(anim["id"])
 			if anim.has("poses"):
 				for pose in anim["poses"]:
 					_pose(pose["clip"], pose["t"], pose)
@@ -93,6 +94,7 @@ func _run() -> void:
 	var normal := []
 	for s in shots:
 		_face(s["dir"])
+		_show_held(s["id"])
 		_pose(s["clip"], s["t"], s.get("pose", {}))
 		normal.append(await _grab())
 	var glow := []
@@ -100,6 +102,7 @@ func _run() -> void:
 		_swap_to_glow()
 		for s in shots:
 			_face(s["dir"])
+			_show_held(s["id"])
 			_pose(s["clip"], s["t"], s.get("pose", {}))
 			glow.append(await _grab())
 	_write(shots, colour, normal, glow, m)
@@ -200,7 +203,8 @@ func _add_extra_clips() -> void:
 
 ## "attach": a held weapon. Placed every frame from the hands: grip at the
 ## right hand, barrel along right hand -> left hand (a two-handed hold), so it
-## follows any retargeted clip without per-bone offsets.
+## follows any retargeted clip without per-bone offsets. "placeholder_box" is
+## carried between the hands instead, and "only" lists the animations that hold it.
 var _gun: Node3D
 var _hand_r := -1
 var _hand_l := -1
@@ -214,10 +218,32 @@ func _attach_gun(m: Dictionary) -> void:
 	var k := float(m["height"]) / 1.8          # metres -> model units
 	if at.get("model", "placeholder_smg") == "placeholder_smg":
 		_gun = _placeholder_smg()
+	elif at["model"] == "placeholder_box":
+		_gun = _placeholder_box()
 	else:
 		_gun = (load(at["model"]) as PackedScene).instantiate()
 	_gun.scale = Vector3.ONE * k * float(at.get("scale", 1.0))
 	_vp.add_child(_gun)
+
+func _show_held(id: String) -> void:
+	if _gun != null:
+		_gun.visible = id in cfg["attach"].get("only", [id])
+
+static func _placeholder_box() -> Node3D:
+	var root := Node3D.new()
+	for b in [[Vector3(0.36, 0.3, 0.46), Vector3.ZERO, Color("8a6238")],      # card
+			[Vector3(0.07, 0.304, 0.464), Vector3.ZERO, Color("c2a878")]]:    # tape
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = b[2]
+		mat.roughness = 0.9
+		var bm := BoxMesh.new()
+		bm.size = b[0]
+		bm.material = mat
+		var mi := MeshInstance3D.new()
+		mi.mesh = bm
+		mi.position = b[1]
+		root.add_child(mi)
+	return root
 
 static func _placeholder_smg() -> Node3D:
 	var root := Node3D.new()
@@ -257,8 +283,9 @@ func _place_gun() -> void:
 	if dir.length() < 0.001:
 		return
 	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
-	_gun.global_position = r
-	_gun.look_at(r + dir, up)
+	var at := (r + l) / 2.0 if cfg["attach"]["model"] == "placeholder_box" else r
+	_gun.global_position = at
+	_gun.look_at(at + dir, up)
 
 ## Rest-pose bounds of every mesh, in world space.
 func _measure() -> Dictionary:

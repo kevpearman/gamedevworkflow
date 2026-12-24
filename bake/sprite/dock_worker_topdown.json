@@ -1,0 +1,294 @@
+{
+  "_doc": "Dock worker (Kev's Tripo model) for the Freight floor: staff at work, startled and running for the alarm. Same camera and scale as the guard. The box is a placeholder, held only while carrying.",
+  "model": "res://art/characters/dock_worker/source/dock_worker.glb",
+  "facing_yaw_deg": 90.0,
+  "camera_elevation_deg": 35.0,
+  "directions": 8,
+  "register": "pivot",
+  "root_bone": "Hips",
+  "lock_root_xz": true,
+  "cell": 84,
+  "figure_px": 63,
+  "ground_row": 68,
+  "supersample": 8,
+  "smooth_scale": 4,
+  "pixel_coverage": 0.45,
+  "smooth_variants": [
+    0.5
+  ],
+  "extra_clips": {
+    "idle": "res://art/characters/anims/loco_idle.fbx#mixamo_com",
+    "walk": "res://art/characters/anims/loco_walking.fbx#mixamo_com",
+    "carry": "res://art/characters/anims/carrying.fbx#mixamo_com",
+    "tablet": "res://art/characters/anims/standing_using_touchscreen_tablet.fbx#mixamo_com",
+    "rummage": "res://art/characters/anims/rummaging.fbx#mixamo_com",
+    "smoke": "res://art/characters/anims/smoking.fbx#mixamo_com",
+    "wipe": "res://art/characters/anims/wiping_sweat.fbx#mixamo_com",
+    "lean": "res://art/characters/anims/leaning.fbx#mixamo_com",
+    "startle": "res://art/characters/anims/terrified.fbx#mixamo_com",
+    "run": "res://art/characters/anims/running.fbx#mixamo_com",
+    "alarm": "res://art/characters/anims/button_pushing.fbx#mixamo_com",
+    "hide": "res://art/characters/anims/hiding.fbx#mixamo_com",
+    "hit": "res://art/characters/guard/source/guard.glb#hit_to_body_01"
+  },
+  "attach": {
+    "model": "placeholder_box",
+    "level": 1.0,
+    "only": [
+      "carry"
+    ]
+  },
+  "animations": [
+    {
+      "id": "idle",
+      "clip": "idle",
+      "frames": 4
+    },
+    {
+      "id": "walk",
+      "clip": "walk",
+      "frames": 8
+    },
+    {
+      "id": "carry",
+      "poses": [
+        {
+          "clip": "walk",
+          "t": 0.0,
+          "upper": {
+            "clip": "carry",
+            "t": 0.0
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.129,
+          "upper": {
+            "clip": "carry",
+            "t": 1.25
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.258,
+          "upper": {
+            "clip": "carry",
+            "t": 2.5
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.387,
+          "upper": {
+            "clip": "carry",
+            "t": 3.75
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.517,
+          "upper": {
+            "clip": "carry",
+            "t": 5.0
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.646,
+          "upper": {
+            "clip": "carry",
+            "t": 6.25
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.775,
+          "upper": {
+            "clip": "carry",
+            "t": 7.5
+          }
+        },
+        {
+          "clip": "walk",
+          "t": 0.904,
+          "upper": {
+            "clip": "carry",
+            "t": 8.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "tablet",
+      "poses": [
+        {
+          "clip": "tablet",
+          "t": 4
+        },
+        {
+          "clip": "tablet",
+          "t": 9
+        },
+        {
+          "clip": "tablet",
+          "t": 15
+        },
+        {
+          "clip": "tablet",
+          "t": 20
+        }
+      ]
+    },
+    {
+      "id": "rummage",
+      "clip": "rummage",
+      "frames": 5
+    },
+    {
+      "id": "smoke",
+      "poses": [
+        {
+          "clip": "smoke",
+          "t": 0.3
+        },
+        {
+          "clip": "smoke",
+          "t": 1.8
+        },
+        {
+          "clip": "smoke",
+          "t": 3.2
+        },
+        {
+          "clip": "smoke",
+          "t": 5
+        },
+        {
+          "clip": "smoke",
+          "t": 6.2
+        },
+        {
+          "clip": "smoke",
+          "t": 9.2
+        }
+      ]
+    },
+    {
+      "id": "wipe",
+      "poses": [
+        {
+          "clip": "wipe",
+          "t": 0.45
+        },
+        {
+          "clip": "wipe",
+          "t": 0.7
+        },
+        {
+          "clip": "wipe",
+          "t": 1.1
+        },
+        {
+          "clip": "wipe",
+          "t": 1.6
+        },
+        {
+          "clip": "wipe",
+          "t": 1.9
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "poses": [
+        {
+          "clip": "lean",
+          "t": 0
+        },
+        {
+          "clip": "lean",
+          "t": 1.6
+        }
+      ]
+    },
+    {
+      "id": "startle",
+      "poses": [
+        {
+          "clip": "startle",
+          "t": 0.75
+        },
+        {
+          "clip": "startle",
+          "t": 1.0
+        },
+        {
+          "clip": "startle",
+          "t": 1.3
+        },
+        {
+          "clip": "startle",
+          "t": 2.2
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "clip": "run",
+      "frames": 8,
+      "span": 0.55
+    },
+    {
+      "id": "alarm",
+      "poses": [
+        {
+          "clip": "alarm",
+          "t": 0.8
+        },
+        {
+          "clip": "alarm",
+          "t": 1.2
+        },
+        {
+          "clip": "alarm",
+          "t": 1.7
+        }
+      ]
+    },
+    {
+      "id": "hide",
+      "poses": [
+        {
+          "clip": "hide",
+          "t": 0.3
+        },
+        {
+          "clip": "hide",
+          "t": 0.65
+        },
+        {
+          "clip": "hide",
+          "t": 0.85
+        },
+        {
+          "clip": "hide",
+          "t": 1.05
+        },
+        {
+          "clip": "hide",
+          "t": 1.4
+        }
+      ]
+    },
+    {
+      "id": "hit",
+      "clip": "hit",
+      "frames": 2,
+      "start": 0.15,
+      "span": 0.5
+    }
+  ],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/characters/dock_worker_topdown/",
+  "sheet_rows": 2
+}

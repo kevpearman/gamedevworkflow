@@ -546,6 +546,22 @@ func _ready() -> void:
 			falls_ok = falls_ok and ids.has(id)
 	check(falls_ok, "both fall sheets hold all three deaths")
 
+	print("-- dock worker sheet")
+	var dw := SliceEnemy.new()
+	dw.position = Vector2(300, 300)
+	main.add_child(dw)
+	dw._load_sheet("res://art/characters/dock_worker_topdown/")
+	var dw_ok := true
+	for id in ["idle", "walk", "carry", "tablet", "rummage", "smoke", "wipe", "lean", "startle", "run", "alarm", "hide", "hit"]:
+		dw_ok = dw_ok and dw.has_clip(id)
+	check(dw_ok, "the dock worker has every work and panic clip")
+	dw.face = Vector2.DOWN
+	dw._play_once("hit", 9.0)
+	dw._animate(0.0)
+	check(dw.body.frame == 6 * dw._per_facing + int(dw._clip_first["hit"]) and dw._per_facing > dw.body.hframes,
+		"a guard-type figure can use a sheet that wraps over two rows")
+	dw.queue_free()
+
 	print("-- two rooms (Isaac-style doors)")
 	var dock: SliceRoom = main.rooms["dock"]
 	var storage: SliceRoom = main.rooms["storage"]

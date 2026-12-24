@@ -16,8 +16,12 @@ hold an empty clip first.
 | walking_to_dying | Player and guard: `fall_forward`, when hit from behind |
 | check_shoe | Not used yet. Kept for bored guards, once they're casual until an alarm |
 
-## Office and dock workers
+## Dock workers
 
-Kev's 54 worker clips are sorted in the project's shared files (`worker-anims/`, with pictures), not
-here: they come in with the first worker model. Still to find: two people chatting (`talking`),
-pushing a trolley, lifting a box and putting it down, and an unarmed death.
+Used by `bake/sprite/dock_worker_topdown.json`: loco_idle, loco_walking, carrying,
+standing_using_touchscreen_tablet, rummaging, smoking, wiping_sweat, leaning, terrified, running,
+button_pushing, hiding.
+
+The rest of Kev's 54 worker clips (desks, meetings, phones) wait in the project's shared files
+(`worker-anims/`, with pictures) for an office clerk model. Still to find: two people chatting
+(`talking`), pushing a trolley, lifting a box and putting it down, and an unarmed death.
