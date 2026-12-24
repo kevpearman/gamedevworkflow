@@ -546,9 +546,9 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 
 Everything else waits until those five are fun with grey boxes.
 
-## 1. Open for Kev
+## 16. Open for Kev
 
-2. Which part of the current play feels worst?
-3. Is jumping into machines the signature move?
-4. With *Spare body*, can you recover some things from the wreck, or is everything lost?
-5. Should winning the room with your last second bring you back, once per run?
+1. Which part of the current play feels worst?
+2. Is jumping into machines the signature move?
+3. With *Spare body*, can you recover some things from the wreck, or is everything lost?
+4. Should winning the room with your last second bring you back, once per run?
