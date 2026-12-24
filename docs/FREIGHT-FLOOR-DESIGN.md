@@ -219,8 +219,7 @@ piece I can build in code (like the walls), so it needn't cost credits.
 
 | Prop | Room(s) | Tier |
 |---|---|---|
-| Pallet racking, full | Storage | 1 |
-| Pallet racking, half-empty | Storage | 2 |
+| Pallet racking (empty frame) | Storage | Kit (Tripo failed on full racks, 24 Dec); shelves dressed with separate props in the bake |
 | Collapsed rack with spilled boxes | Storage | 2 |
 | Stock-check stand | Storage | 2 |
 | X-ray scan tunnel | Scanning | 1 |
@@ -237,8 +236,9 @@ piece I can build in code (like the walls), so it needn't cost credits.
 | Dock door control panel | Loading Bay | 2 |
 | Pallet jack | Loading Bay, Scanning | 2 |
 | Forklift charger | Loading Bay | 2 |
-| Shrink-wrapped pallet of boxes | Loading Bay, Storage | 1 |
-| Empty pallet stack | Loading Bay, Storage | 2 |
+| Wooden pallet | Everywhere | Kit |
+| Shrink-wrapped box load (no pallet) | Loading Bay, Storage | 1 |
+| Empty pallet stack | Loading Bay, Storage | Kit (stacked kit pallets) |
 | Conveyor chute / diverter | Sorting, Scanning | 2 |
 | Roll cage | Sorting | 1 |
 | Packing station | Sorting | 2 |
