@@ -38,7 +38,7 @@ It has one question to answer: **when a run ends, do you want another go?**
 | **Salvage** | Pick 1 of 3, from six mods | Nothing |
 | **The end of a run** | A last stand at the exit, different for each one (below) | Exit rooms you walk into |
 | **Van** | A menu: 3 rolled Couriers (4 perks, 6 faults), six upgrades, progress saved | Nothing |
-| **Story** | The opening call, about 10 radio lines from Mags, Moss to rescue | Nothing |
+| **Story** | The opening call, 36 short radio lines shared by Mags, Pell and the copy, and Moss to rescue. Draft words: `SCRIPT-FIRST-PLAYABLE.md` | Nothing |
 | **Sound** | Combat and movement sounds, one room ambience, the hold tune in two versions | Being built now |
 
 ### How a run ends without a boss
@@ -83,7 +83,7 @@ None of this is cancelled. It waits because it needs the loop to work first.
 | Other weapons, melee weapons and melee versions of abilities | Kev likes the bare strike |
 | Other machines (forklift next) | Riding the drone is fun |
 | Hunters, turrets, shield guards | The second floor |
-| Teo, Quill's scenes, Stray, crew calls | The next version. Mags is a voice only, for now |
+| Teo, Quill's scenes, Stray, crew calls | The next version. Mags, Pell and the copy are voices only, for now |
 | Leads, Headcount, vacancies, heat | There are enough floors to find things on |
 | Programs, corrupted salvage, black market | The six mods prove salvage is worth picking up |
 | Moving conveyors and walking on catwalks | After the first version, unless the Sorting Hall is dull without them |
@@ -99,7 +99,8 @@ ready, and nothing waits for it.
 | `UPGRADES.md` puts the Badge body in the first build. `RUN-GAMEPLAY.md` tests a drone jump first | **Drone.** It's the game's own idea and the biggest unknown. Badge also needs a disguise system and a room nobody has designed |
 | The first upgrade menu had Hot loads I, but the Locker only opens after Boyle | **On sale from the start.** It moves to Boyle's Locker when he's built |
 | The first menu had Cooling I (10% less trace) | **Swapped for Corner eye.** Over one floor it would save about 3 points out of 100, which nobody would notice |
-| `TEAM.md` has you choose who's on the radio | **Mags only.** With one person there's no choice to make |
+| `TEAM.md` has you choose who's on the radio | **No choice yet.** Mags covers the trace, Pell his body and the copy the building |
+| `STORY.md` had about 10 radio lines | **36: three versions of 12 moments.** Ten would wear out within five runs |
 | Relays belong in the Break Room, but the greybox has none | **Add it** as a small side room, so banking means a detour |
 
 ## 5. Build order
@@ -139,7 +140,9 @@ Three rolled bodies, paydata, six upgrades, saved progress.
 **Kev judges:** the big one. Do you want another go?
 
 ### Step 6. Story and finish
-The opening call, Mags on the radio, carrying Moss out, music, and the last of the art.
+The opening call, the radio lines, music, and the last of the art. Moss waits in the
+Loading Bay's dock office from run two. Carry him the whole way with only your
+sidearm, or leave him and come back.
 **Kev judges:** would you show this to someone? Then show it to someone.
 
 **After that:** Boyle. A boss is a lot of work, so he goes on top of a loop we already
