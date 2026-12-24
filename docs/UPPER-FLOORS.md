@@ -164,19 +164,24 @@ scanner arch) is reused and not counted here.
 | Floor | Tier 1 props | Tier 2 props |
 |---|---|---|
 | Plant | Furnace front, turbine generator, switchgear cabinet, valve manifold, pump unit, water tank | Gauge panel, battery rack, grab claw |
-| Motor Pool | Corp saloon car, armoured van, barrier arm, charging post, tool chest, two-post car lift | Engine on stand, tyre stack, wash brush |
-| Concourse | Noodle stall, food court table set, planter bench, info kiosk, shop display | Statue, cleaning cart |
-| Offices | Cubicle desk module, filing cabinet, photocopier, reception counter, meeting table, server rack | Water cooler, pot plant, coffee machine, floor safe |
-| Labs | Lab bench with kit, fume hood, specimen tank, cryo cabinet, decon arch, body scanner | Gas cylinder rack, steel trolley, hound kennel |
-| Proxy Works | Robot arm, hanging body rack, moulding press, calibration cradle, shipping pod | Limb bin, spray booth, test dummy |
-| Executive | Boardroom table, sofa set, sculpture, bar, executive desk, aquarium | Grand piano, bed, wine rack, framed painting |
+| Motor Pool | Corp saloon car, armoured van, charging post, tool chest | Engine on stand, tyre stack, wash brush |
+| Concourse | Noodle stall, food court table set, planter, info kiosk, shop mannequin | Statue, cleaning cart |
+| Offices | Corner desk, filing cabinet, photocopier, reception counter, meeting table, server rack | Water cooler, pot plant, coffee machine, floor safe |
+| Labs | Lab bench, fume hood, specimen tank, cryo cabinet, body scanner | Gas cylinder rack, steel trolley, hound kennel |
+| Proxy Works | Robot arm, moulding press, calibration cradle, shipping pod | Limb bin, spray booth, test dummy |
+| Executive | Boardroom table, sofa, sculpture, bar, executive desk, aquarium | Grand piano, bed, wine rack, framed painting |
 
-**Totals:** 40 Tier 1 props (2,400 credits) plus two new rigged characters,
-a civilian and a lab technician (~190), comes to **~2,590 credits**. Tier 2 is
-22 more props (1,320). With Freight's Tier 1 (~875) that is ~3,465 of the
-5,950 credits Kev had on 19 Dec, leaving ~2,485 for enemies, bosses and
-the player's body. Kev thinks those credits expire on 1 January 2027 (not
-confirmed), so this list may be worth generating before then.
+**Totals:** 36 Tier 1 props (2,160 credits) plus two new rigged characters,
+a civilian and a lab technician (~190), comes to **~2,350 credits**. Tier 2 is
+22 more props (1,320). With Freight's Tier 1 (~815 now its racking is built in
+code) that is ~3,165 of the 5,950 credits Kev had on 19 Dec, leaving
+~2,785 for enemies, bosses and the player's body. Kev thinks those credits
+expire on 1 January 2027 (not confirmed).
+
+**Built in code, no credits:** decon arch, body rail, barrier arm, car lift,
+cubicle partitions, shelves, ladders and other thin or open shapes, because Tripo
+hung on Freight's racking. Among Tier 2, the hound kennel and wine rack go the
+same way if they're made.
 
 Vehicles were the weakest models in the earlier Tripo tests, so make one saloon
 car first. If it fails, Motor Pool drops back to parked cars under dust covers.
