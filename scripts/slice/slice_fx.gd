@@ -146,7 +146,7 @@ static func muzzle(pos: Vector2, dir: Vector2, color: Color) -> void:
 	var energy := SliceFeel.v("flash")
 	if it == null or energy <= 0.0:
 		return
-	var at := pos + dir * 62.0
+	var at := pos + dir * 76.0
 	var tip := at + Vector2(0, -SliceBullet.GUN_H)
 	if SliceFeel.flash_amount > 0.0:
 		var light := PointLight2D.new()

@@ -356,10 +356,13 @@ three presets, switched in game with Tab (today, heavy, very heavy). The bug
 fixes apply to all three. `slice_fx.gd` plays the reactions: camera, freeze
 frames, muzzle light, sparks, litter, sound (`assets/sfx/`, SFX bus). A freeze
 slows `Engine.time_scale` and is timed in physics ticks, which keep their real
-rate. Presses are buffered 0.15 s. The courier's walk clip is a 1.3 m/s walk,
-so his feet slide at a run until there is a run clip. `tests/feel_demo.tscn`
+rate. Presses are buffered 0.15 s. The player's
+action set is `bake/sprite/player_topdown.json`: the guard's Mixamo clips on the
+courier's rig (both import with the same BoneMap), plus strike, dash and skid
+stills composed in the config ("poses"). Clip speed follows ground speed, so
+feet don't slide. New body: `docs/PLAYER-MODEL.md`. `tests/feel_demo.tscn`
 plays one scripted fight in a chosen preset, to film or grab frames.
-`tests/slice_test.tscn` (125 checks) and `tests/slice_capture.tscn` (frames).
+`tests/slice_test.tscn` (127 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

@@ -1,9 +1,9 @@
 {
   "_doc": "Tripo courier (19 Dec 2026), baked at D13's 1440p scale: smooth cell 288 px, figure 252 px. The 72 px pixel sheet is a by-product. Run sprite_bake.tscn with: -- config=res://bake/sprite/courier_tripo.json",
   "model": "res://art/characters/courier_tripo/source/courier.glb",
-  "facing_yaw_deg": 0.0,
+  "facing_yaw_deg": 90.0,
   "camera_elevation_deg": 0.0,
-  "root_bone": "mixamorig_Hips",
+  "root_bone": "Hips",
   "lock_root_xz": true,
   "cell": 72,
   "figure_px": 63,

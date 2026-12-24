@@ -6,9 +6,9 @@ extends CharacterBody2D
 ## and a dash that crosses pits and low barriers. Units are 1080p pixels; the
 ## character is drawn ~190 px tall to match the baked-sprite target.
 ##
-## Visuals: the Tripo courier baked at 8 facings (bake/sprite/
-## courier_tripo_topdown.json). If the bake is missing, a placeholder is drawn
-## in code instead.
+## Visuals: the Tripo courier (a stand-in) baked at 8 facings with the action
+## set in bake/sprite/player_topdown.json. A new model needs only a re-bake.
+## If the bake is missing, a placeholder is drawn in code instead.
 
 signal fell
 signal dashed
@@ -23,7 +23,7 @@ const LAYER_ENEMY := 16       # physics layer 5
 const BUFFER := 0.15          # seconds an early dash or strike press is remembered
 const PAD_PULL := 0.12        # radians: a stick aim this close to an enemy snaps to it
 
-## speed, accel, friction, walk_clip_speed and shot_speed come from SliceFeel.
+## speed, accel, friction and shot_speed come from SliceFeel.
 var speed := 560.0
 var accel := 4200.0
 var friction := 5200.0
@@ -32,15 +32,18 @@ var friction := 5200.0
 @export var dash_cooldown := 0.45
 @export var fall_time := 0.4
 @export var pit_grace := 14.0          # feet must be this far inside a pit to fall
-@export var sprite_dir := "res://art/characters/courier_topdown/"
+@export var sprite_dir := "res://art/characters/player_topdown/"
+@export var fall_dir := "res://art/characters/player_fall_topdown/"
 @export var sprite_sheet := "sheet_smooth_grade50.png"
 ## Baked at 1440p scale; 0.75 draws the ~252 px figure at ~190 px for 1080p.
 @export var sprite_scale := 0.75
-## Ground speed (px/s) at which the walk cycle plays at its natural rate.
-## The clip is a 1.3 m/s walk (its planted foot moves ~140 px/s), so at a run
-## the feet slide whatever this is; it's set for a running step rate instead.
-## A run clip is the real fix.
-var walk_clip_speed := 330.0
+## Clip -> [frames per second, ground speed in px/s it was authored at]. Moving
+## clips play faster with the player, so the feet never slide. Speeds are the
+## Mixamo root motion (1 m is about 105 px).
+const CLIP_RATE := {
+	"idle": [1.3, 0.0], "run": [10.9, 305.0], "strafer": [12.0, 333.0], "strafel": [15.0, 284.0],
+	"fire": [11.0, 0.0], "hit": [8.0, 0.0], "death": [8.0, 0.0],
+}
 @export var max_hp := 5
 @export var fire_gap := 0.16           # seconds between shots
 @export var shot_spread := 0.05        # radians, either side
@@ -52,9 +55,11 @@ var walk_clip_speed := 330.0
 @export var strike_step := 157.0       # steps in up to 1.5 m towards an enemy
 @export var strike_reach := 125.0      # feet to feet
 
-var sprite: AnimatedSprite2D      # animation clock (not drawn)
-var body: Sprite2D                 # what is drawn: the sheet, lit by 2D lights
+var body: Sprite2D                 # the sheet, lit by 2D lights
+var clip := "idle"
 var _clip_first := {}
+var _clip_count := {}
+var _anim_t := 0.0                 # frames into the clip
 
 var state: State = State.FREE
 var aim := Vector2.RIGHT
@@ -89,6 +94,7 @@ var _slow := 0.0              # > 0 while firing: feet planted
 var _recoil := Vector2.ZERO   # how far the drawn body is rocked back
 var _squash := 0.0
 var _was_moving := false
+var _hurt_pose := 0.0        # seconds left of the flinch
 var _last_step := -1
 
 func _ready() -> void:
@@ -112,7 +118,6 @@ func apply_feel() -> void:
 	speed = SliceFeel.v("speed")
 	accel = SliceFeel.v("accel")
 	friction = SliceFeel.v("friction")
-	walk_clip_speed = SliceFeel.v("clip_speed")
 	shot_speed = SliceFeel.v("shot_speed")
 
 ## Presses are caught here as well as in the physics step, so one made while
@@ -124,79 +129,86 @@ func _unhandled_input(event: InputEvent) -> void:
 		_strike_wanted = BUFFER
 
 func _build_sprite() -> void:
-	var meta_path := sprite_dir + "sheet_meta.json"
-	if not FileAccess.file_exists(meta_path):
+	if not FileAccess.file_exists(sprite_dir + "sheet_meta.json"):
 		return
-	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
-	var tex: Texture2D = load(sprite_dir + sprite_sheet)
-	var ntex: Texture2D = load(sprite_dir + meta["files"]["smooth_normal"]) \
-		if meta["files"].has("smooth_normal") else null
-	var c: int = meta["smooth_cell"]
-	var s := c / int(meta["pixel_cell"])
-	var dirs := int(meta.get("directions", 1))
-	var frames := SpriteFrames.new()
-	frames.remove_animation(&"default")
-	for a in meta["animations"]:
-		for d in dirs:
-			var name := StringName("%s_%d" % [a["id"], d])
-			frames.add_animation(name)
-			frames.set_animation_loop(name, true)
-			frames.set_animation_speed(name, 3.0 if a["id"] == "idle" else 5.15)
-			for j in int(a["count"]):
-				var at := AtlasTexture.new()
-				at.atlas = tex
-				at.region = Rect2((int(a["first"]) + j) * c, d * c, c, c)
-				frames.add_frame(name, at)
-	# The AnimatedSprite2D only keeps time (which clip, which frame); it is
-	# never drawn. A CanvasTexture can't take an AtlasTexture region (it draws
-	# the atlas from its top-left, so every frame showed the same pose), so the
-	# lit body is a Sprite2D over the whole sheet, stepped with `frame`.
-	sprite = AnimatedSprite2D.new()
-	sprite.sprite_frames = frames
-	sprite.visible = false
-	add_child(sprite)
 	body = Sprite2D.new()
-	var ct := CanvasTexture.new()
-	ct.diffuse_texture = tex
-	ct.normal_texture = ntex
-	body.texture = ct
-	body.hframes = int(meta["frames"])
-	body.vframes = dirs
 	body.centered = false
-	body.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * s
 	body.scale = Vector2.ONE * sprite_scale
 	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(body)
+	_load_sheet(sprite_dir)
+
+func _load_sheet(dir: String) -> void:
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))
+	var ct := CanvasTexture.new()
+	ct.diffuse_texture = load(dir + sprite_sheet)
+	ct.normal_texture = load(dir + meta["files"]["smooth_normal"])
+	body.texture = ct
+	body.frame = 0                    # sheets differ in size: keep it in range
+	body.hframes = int(meta["frames"])
+	body.vframes = int(meta["directions"])
+	body.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * (int(meta["smooth_cell"]) / int(meta["pixel_cell"]))
+	_clip_first.clear()
+	_clip_count.clear()
 	for a in meta["animations"]:
 		_clip_first[String(a["id"])] = int(a["first"])
-	sprite.play(&"idle_0")
-	_sync_body()
+		_clip_count[String(a["id"])] = int(a["count"])
 
-func _animate() -> void:
-	if sprite == null:
-		return
-	var moving := state != State.FALL and velocity.length() > 20.0
-	var name := StringName("%s_%d" % ["walk" if moving else "idle", facing8()])
-	if sprite.animation != name:
-		var f := sprite.frame
-		sprite.play(name)
-		if moving:
-			sprite.frame = f   # keep the stride when the facing changes
-	sprite.speed_scale = maxf(velocity.length() / walk_clip_speed, 0.6) if moving else 1.0
-	# Backpedalling while facing the aim: run the walk cycle in reverse so the
-	# feet push the right way. Sideways strafing would need its own clips.
-	if moving and face.dot(velocity.normalized()) < -0.3:
-		sprite.speed_scale = -sprite.speed_scale
-
-## Points the drawn body at the sheet cell for the clock's current frame.
-func _sync_body() -> void:
+## Picks the clip for what the body is doing and steps it.
+func _animate(delta: float) -> void:
 	if body == null:
 		return
-	var parts := String(sprite.animation).split("_")
-	body.frame = int(parts[1]) * body.hframes + int(_clip_first.get(parts[0], 0)) + sprite.frame
+	var v := velocity.length()
+	var id := "idle"
+	var fixed := -1                   # composed poses: the frame to show
+	match state:
+		State.DEAD:
+			id = "death"
+		State.STRIKE:
+			id = "strike"
+			fixed = _strike_frame()
+		State.DASH:
+			id = "dash"
+			fixed = 0 if _dash_left > dash_time * 0.5 else 1
+		_:
+			if _hurt_pose > 0.0:
+				id = "hit"
+			elif v > 20.0 and not _was_moving:
+				id = "skid"
+				fixed = 0
+			elif v > 20.0:
+				# Screen y is down, so a positive cross product is his right.
+				var side := face.cross(velocity / v)
+				id = "run" if absf(side) < 0.6 else ("strafer" if side > 0.0 else "strafel")
+			elif _slow > 0.0:
+				id = "fire"
+	if id != clip:
+		# keep the stride when switching between moving clips
+		if CLIP_RATE.get(id, [0, 0])[1] == 0.0 or CLIP_RATE.get(clip, [0, 0])[1] == 0.0:
+			_anim_t = 3.0 if id == "death" else 0.0
+			_last_step = -1
+		clip = id
+	var n: int = _clip_count[id]
+	var i := fixed
+	if fixed < 0:
+		var rate: Array = CLIP_RATE[id]
+		var k := 1.0
+		if rate[1] > 0.0:
+			k = v / float(rate[1])
+			if face.dot(velocity) < -0.3 * v:
+				k = -k                # backing off: run the cycle in reverse
+		_anim_t += delta * float(rate[0]) * k
+		i = mini(int(_anim_t), n - 1) if id in ["hit", "death"] else posmod(floori(_anim_t), n)
+	body.frame = facing8() * body.hframes + int(_clip_first[id]) + i
+
+## Wound back until contact, then the swing, the follow-through and recovery.
+func _strike_frame() -> int:
+	if not _struck:
+		return 0 if _strike_t < strike_windup * 0.4 else 1
+	var since := _strike_t - strike_windup
+	return 2 if since < 0.05 else (3 if since < 0.16 else 4)
 
 func _process(delta: float) -> void:
-	_sync_body()
 	_weigh_body(delta)
 	_footsteps()
 
@@ -215,14 +227,14 @@ func _weigh_body(delta: float) -> void:
 	body.position = _recoil
 	body.scale = Vector2(1.0 + _squash * 0.6, 1.0 - _squash) * sprite_scale
 
-## A step lands on every third walk frame (two strides per 12-frame cycle).
+## A foot lands every fourth frame of the eight-frame moving clips.
 func _footsteps() -> void:
-	if sprite == null or state != State.FREE or not String(sprite.animation).begins_with("walk"):
-		_last_step = -1
+	if body == null or state != State.FREE or float(CLIP_RATE.get(clip, [0, 0.0])[1]) == 0.0:
 		return
-	if sprite.frame == _last_step or sprite.frame % 3 != 1:
+	var i := posmod(floori(_anim_t), 8)
+	if i == _last_step or i % 4 != 2:
 		return
-	_last_step = sprite.frame
+	_last_step = i
 	SliceFx.sound("step", global_position, -9.0)
 	SliceFx.dust(global_position, -velocity.normalized(), 1.0)
 
@@ -236,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	_cooldown_left = maxf(0.0, _cooldown_left - delta)
 	_strike_left = maxf(0.0, _strike_left - delta)
 	_slow = maxf(0.0, _slow - delta)
+	_hurt_pose = maxf(0.0, _hurt_pose - delta)
 	_update_aim()
 	_aim_hold = maxf(0.0, _aim_hold - delta)
 	_update_face()
@@ -258,7 +271,7 @@ func _physics_process(delta: float) -> void:
 		body.self_modulate = Color(3, 1.2, 1.2) if _invuln > hurt_invuln - 0.08 else (Color(1, 1, 1, 0.45) if blink else Color.WHITE)
 	if _trail.size() > 0 and state != State.DASH:
 		_trail.pop_front()
-	_animate()
+	_animate(delta)
 	queue_redraw()
 
 ## Starts a buffered dash or strike as soon as it's allowed. Dash wins.
@@ -400,6 +413,7 @@ func hit(dmg: int, dir: Vector2) -> void:
 		return
 	hp = maxi(0, hp - dmg)
 	_invuln = hurt_invuln
+	_hurt_pose = 0.2
 	var jolt := SliceFeel.v("hurt_kick")
 	_recoil = dir * jolt
 	SliceFx.sound("hurt", global_position)
@@ -411,8 +425,12 @@ func hit(dmg: int, dir: Vector2) -> void:
 		state = State.DEAD
 		velocity = Vector2.ZERO
 		_trail.clear()
+		face = dir.rotated(PI / 2.0)      # the clip falls to his left: along the blow
+		if body != null and FileAccess.file_exists(fall_dir + "sheet_meta.json"):
+			_load_sheet(fall_dir)
+			_animate(0.0)
 		died.emit()
-		create_tween().tween_property(self, ^"modulate", Color(0.4, 0.4, 0.4, 0.5), 0.5)
+		create_tween().tween_property(self, ^"modulate", Color(0.55, 0.55, 0.6), 0.8)
 
 func start_dash(dir: Vector2) -> void:
 	if not can_dash():
@@ -491,10 +509,10 @@ func _update_aim() -> void:
 
 ## The aim for pointing at `point` on screen. Shots travel along the floor
 ## while the figures stand up from it, so pointing anywhere on an enemy, head
-## to boots, aims at the enemy itself. Elsewhere it's the floor under `point`
-## seen from chest height.
+## to boots, aims at the enemy itself. Elsewhere it's the floor below `point`,
+## so the tracer, drawn at gun height, passes through `point`.
 func aim_at(point: Vector2) -> Vector2:
-	var to := point - global_position - Vector2(0, -95)
+	var to := point - global_position - Vector2(0, -SliceBullet.GUN_H)
 	var nearest := INF
 	for e: SliceEnemy in get_tree().get_nodes_in_group("enemy"):
 		var r := e.body_rect()
@@ -540,14 +558,19 @@ const C_SKIN := Color("b98a6a")
 
 func _draw() -> void:
 	for i in _trail.size():
-		var a := float(i + 1) / float(_trail.size() + 1) * 0.35
-		draw_circle(_trail[i] - global_position + Vector2(0, -95), 34.0, Color(C_VISOR, a))
+		var a := float(i + 1) / float(_trail.size() + 1) * 0.3
+		if body == null:
+			draw_circle(_trail[i] - global_position + Vector2(0, -95), 34.0, Color(C_VISOR, a))
+		elif i % 2 == 0:                # after-images of the body
+			var tex: Texture2D = (body.texture as CanvasTexture).diffuse_texture
+			var size := tex.get_size() / Vector2(body.hframes, body.vframes)
+			draw_texture_rect_region(tex,
+				Rect2(_trail[i] - global_position + body.offset * sprite_scale, size * sprite_scale),
+				Rect2(Vector2(body.frame_coords) * size, size), Color(C_VISOR * 2.5, a))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
 	draw_circle(Vector2.ZERO, 40.0, C_SHADOW)
 	draw_set_transform(Vector2.ZERO)
-	if sprite != null:
-		if state == State.DASH:
-			draw_arc(Vector2(0, -95), 80.0, 0, TAU, 32, Color(C_VISOR, 0.6), 3.0)
+	if body != null:
 		return
 	var up := aim.y < -0.3                     # facing away from camera
 	var gun_side := 1.0 if aim.x >= 0.0 else -1.0

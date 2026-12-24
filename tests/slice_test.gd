@@ -190,6 +190,7 @@ func _combat(hz: float) -> void:
 	p.hit(1, Vector2.LEFT)
 	await frames(2)
 	check(p.state == SlicePlayer.State.DEAD and main.dead, "losing the last HP destroys the body")
+	check(p.clip == "death", "he falls")
 	check(main._banner.text.begins_with("BODY DESTROYED"), "the death banner shows")
 	var dpos := p.global_position
 	Input.action_press(&"move_left")
@@ -466,45 +467,55 @@ func _ready() -> void:
 	var sw := p.facing8()
 	check(e == 0 and n == 2 and sw == 5, "8-way facing: E=0 N=2 SW=5 (got %d %d %d)" % [e, n, sw])
 
-	print("-- courier sprite (8 facings)")
-	check(p.sprite != null, "player uses the baked courier sprite")
-	if p.sprite != null:
-		var sf := p.sprite.sprite_frames
-		var all := true
-		for d in 8:
-			all = all and sf.has_animation(StringName("idle_%d" % d)) and sf.has_animation(StringName("walk_%d" % d))
-		check(all, "idle and walk exist for all 8 facings")
-		check(sf.get_frame_count(&"walk_0") == 12 and sf.get_frame_count(&"idle_0") == 6, "12 walk frames, 6 idle frames")
-		check(p.body != null and p.body.texture is CanvasTexture and (p.body.texture as CanvasTexture).normal_texture != null,
-			"courier body carries a normal map for 2D lights")
-		var tex: Texture2D = sf.get_frame_texture(&"walk_6", 0)
-		var img := (tex as AtlasTexture).atlas.get_image().get_region(Rect2i((tex as AtlasTexture).region))
-		check(img.get_used_rect().size.y * p.sprite_scale > 170 and img.get_used_rect().size.y * p.sprite_scale < 215,
-			"courier draws ~190 px tall at 1080p (%.0f)" % (img.get_used_rect().size.y * p.sprite_scale))
-		await reset(Vector2(300, 560))
-		p.aim_override = Vector2(0, 1)
-		Input.action_press(&"move_right")
-		await frames(int(hz * 0.3))
-		check(p.sprite.animation == &"walk_0", "walking right while aiming down faces the walk (walk_0, got %s)" % p.sprite.animation)
-		p.face_aim(0.3)
-		await frames(2)
-		check(p.sprite.animation == &"walk_6", "face_aim turns to the aim while walking (walk_6, got %s)" % p.sprite.animation)
-		await frames(int(hz * 0.4))
-		check(p.sprite.animation == &"walk_0", "after face_aim ends, faces the walk again (%s)" % p.sprite.animation)
-		Input.action_release(&"move_right")
-		await frames(int(hz * 0.3))
-		check(p.sprite.animation == &"idle_6", "standing still plays idle (%s)" % p.sprite.animation)
-		await reset(Vector2(300, 400))
-		p.aim_override = Vector2(0, 1)
-		Input.action_press(&"move_down")
-		var seen := {}
-		for i in 14:
-			await frames(int(hz * 0.05))
-			seen[p.body.frame] = true
-		Input.action_release(&"move_down")
-		check(seen.size() >= 4, "the drawn body steps through walk frames (%d distinct)" % seen.size())
-		check(p.body.frame / p.body.hframes == 6 and p.body.frame % p.body.hframes >= 6, "the drawn body shows the south walk row (cell %d)" % p.body.frame)
-		p.aim_override = Vector2.RIGHT
+	print("-- player sprite (8 facings, action set)")
+	check(p.body != null and p.body.vframes == 8, "player uses the baked sheet, 8 facings")
+	var all := true
+	for id in ["idle", "run", "strafer", "strafel", "fire", "hit", "strike", "dash", "skid"]:
+		all = all and p._clip_first.has(id)
+	check(all, "every action has frames")
+	check((p.body.texture as CanvasTexture).normal_texture != null, "the body carries a normal map for 2D lights")
+	var img := (p.body.texture as CanvasTexture).diffuse_texture.get_image()
+	var cell := img.get_width() / p.body.hframes
+	var tall := img.get_region(Rect2i(0, 6 * cell, cell, cell)).get_used_rect().size.y * p.sprite_scale
+	check(tall > 170 and tall < 215, "he draws ~190 px tall at 1080p (%.0f)" % tall)
+	await reset(Vector2(300, 400))
+	p.aim_override = Vector2.DOWN
+	Input.action_press(&"move_right")
+	await frames(int(hz * 0.2))
+	check(p.clip == "run" and p.facing8() == 0, "running right while aiming down faces the run (%s_%d)" % [p.clip, p.facing8()])
+	p.face_aim(0.2)
+	await frames(2)
+	check(p.clip == "strafel" and p.facing8() == 6, "aiming down while moving right sidesteps to his left (%s_%d)" % [p.clip, p.facing8()])
+	Input.action_release(&"move_right")
+	await frames(2)
+	check(p.clip == "skid", "letting go at a run skids (%s)" % p.clip)
+	await frames(int(hz * 0.3))
+	check(p.clip == "idle", "then he stands (%s)" % p.clip)
+	p._fire_left = 0.0
+	p.fire()
+	await frames(2)
+	check(p.clip == "fire", "firing plays the fire clip")
+	await reset(Vector2(300, 300))
+	Input.action_press(&"move_down")
+	var seen := {}
+	for i in 14:
+		await frames(int(hz * 0.05))
+		seen[p.body.frame] = true
+	Input.action_release(&"move_down")
+	check(seen.size() >= 6, "the body steps through the run (%d distinct frames)" % seen.size())
+	await reset(Vector2(300, 560))
+	p.start_dash(Vector2.RIGHT)
+	await frames(2)
+	check(p.clip == "dash", "dashing has its own pose")
+	await reset(Vector2(300, 560))
+	p.start_strike()
+	var poses := {}
+	for i in int(hz * p.strike_time) + 4:
+		await frames(1)
+		if p.clip == "strike":
+			poses[p.body.frame] = true
+	check(poses.size() == 5, "a strike shows its five poses in turn (%d)" % poses.size())
+	p.aim_override = Vector2.RIGHT
 
 	print("-- two rooms (Isaac-style doors)")
 	var dock: SliceRoom = main.rooms["dock"]

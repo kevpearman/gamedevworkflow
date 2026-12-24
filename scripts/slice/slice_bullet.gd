@@ -12,9 +12,9 @@ const LAYER_WORLD := 1
 const LAYER_PLAYER := 2
 const LAYER_LOW := 8
 const LAYER_ENEMY := 16
-const GUN_H := 80.0
+const GUN_H := 110.0
 const SPARK_TIME := 0.14
-const MUZZLE := 40.0               # the tracer shows from here on, clear of the shooter
+const MUZZLE := 70.0               # the tracer shows from here on, clear of the shooter
 
 var velocity := Vector2.ZERO
 var damage := 1
