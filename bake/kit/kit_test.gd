@@ -10,7 +10,7 @@ extends Node
 const ELEV_DEG := 35.0
 const RENDER := Vector2i(2560, 1440)
 const VIEW_H_M := 1080.0 / 128.0      # game: 1080 px tall view, 128 px per metre
-const H_M := {"drums_bare": 0.86, "box_load": 1.1, "crate": 1.1, "crate_stack": 1.8, "drums": 1.0, "forklift": 2.2, "rack": 3.0, "pallet": 0.144, "junk_pile": 0.5}
+const H_M := {"drums_bare": 0.86, "box_load": 1.1, "xray_tunnel": 2.0, "crate": 1.1, "crate_stack": 1.8, "drums": 1.0, "forklift": 2.2, "rack": 3.0, "pallet": 0.144, "junk_pile": 0.5}
 
 var _cache := {}
 var _vp: SubViewport
@@ -70,6 +70,29 @@ func _ready() -> void:
 	wall.position = Vector3(0, 1.7, -2.2)
 	_vp.add_child(wall)
 
+	if OS.get_cmdline_user_args().has("xray"):
+		_xray_layout()
+	else:
+		_rack_layout()
+	await get_tree().process_frame
+	for i in 6:
+		await RenderingServer.frame_post_draw
+	var img := _vp.get_texture().get_image()
+	var out := ProjectSettings.globalize_path("user://kit_test.png")
+	img.save_png(out)
+	print("kit_test: ", out)
+	get_tree().quit()
+
+## X-ray tunnel check: as generated (left), stretched to 3 m long (middle),
+## and end-on (right), with a box load for scale.
+func _xray_layout() -> void:
+	_put("xray_tunnel", Vector3(-4.6, 0, -0.8), 90.0)
+	_put("xray_tunnel", Vector3(-0.6, 0, -0.8), 90.0, 1.0, 1.5)
+	_put("pallet", Vector3(-0.6 + 2.3, 0, -0.8), 0.0)
+	_put("box_load", Vector3(-0.6 + 2.3, 0.144, -0.8))
+	_put("xray_tunnel", Vector3(4.6, 0, -0.8), 0.0, 1.0, 1.5)
+
+func _rack_layout() -> void:
 	# left: empty rack
 	_put("rack", Vector3(-4.6, 0, -1.3))
 	# middle: dressed rack (pallet + load on each level)
@@ -101,16 +124,8 @@ func _ready() -> void:
 	_put("pallet", Vector3(3.4, 0, 1.6), 15.0)
 	_put("box_load", Vector3(3.4, 0.144, 1.6), 15.0)
 	_put("drums", Vector3(4.6, 0, -1.2))
-	await get_tree().process_frame
-	for i in 6:
-		await RenderingServer.frame_post_draw
-	var img := _vp.get_texture().get_image()
-	var out := ProjectSettings.globalize_path("user://kit_test.png")
-	img.save_png(out)
-	print("kit_test: ", out)
-	get_tree().quit()
 
-func _put(name: String, pos: Vector3, yaw := 0.0, scale_k := 1.0) -> void:
+func _put(name: String, pos: Vector3, yaw := 0.0, scale_k := 1.0, stretch_z := 1.0) -> void:
 	var key := name
 	if name == "drums_bare":
 		name = "drums"
@@ -131,6 +146,9 @@ func _put(name: String, pos: Vector3, yaw := 0.0, scale_k := 1.0) -> void:
 	var e: Array = _cache[key]
 	var inst: Node3D = (e[0] as Node3D).duplicate()
 	var box: AABB = e[1]
+	if stretch_z != 1.0:
+		_stretch_middle_z(inst, box, stretch_z)
+		box = AABB(Vector3(box.position.x, box.position.y, box.get_center().z - box.size.z * stretch_z / 2.0), Vector3(box.size.x, box.size.y, box.size.z * stretch_z))
 	var k: float = H_M.get(key, H_M[name]) / box.size.y * scale_k
 	inst.scale = Vector3.ONE * k
 	inst.rotation_degrees.y = yaw
@@ -155,6 +173,29 @@ func _strip_below(scene: Node3D, frac: float) -> void:
 				if maxf(v[idx[t]].y, maxf(v[idx[t + 1]].y, v[idx[t + 2]].y)) > cut:
 					keep.append_array([idx[t], idx[t + 1], idx[t + 2]])
 			arrays[Mesh.ARRAY_INDEX] = keep
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			out.surface_set_material(si, src.surface_get_material(si))
+		(mi as MeshInstance3D).mesh = out
+
+## Lengthens a model along its local Z by stretching only the middle band,
+## so the end frames keep their shape (same idea as room_bake's X stretch).
+func _stretch_middle_z(inst: Node3D, box: AABB, f: float) -> void:
+	var cz := box.get_center().z
+	var half := box.size.z / 2.0
+	var keep := half * 0.3
+	var inner := half - keep
+	var new_inner := half * f - keep
+	for mi in inst.find_children("*", "MeshInstance3D", true, false):
+		var src: Mesh = (mi as MeshInstance3D).mesh
+		var out := ArrayMesh.new()
+		for si in src.get_surface_count():
+			var arrays := src.surface_get_arrays(si)
+			var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for i in v.size():
+				var z := v[i].z - cz
+				z = z * new_inner / inner if absf(z) <= inner else signf(z) * (new_inner + absf(z) - inner)
+				v[i].z = z + cz
+			arrays[Mesh.ARRAY_VERTEX] = v
 			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 			out.surface_set_material(si, src.surface_get_material(si))
 		(mi as MeshInstance3D).mesh = out
