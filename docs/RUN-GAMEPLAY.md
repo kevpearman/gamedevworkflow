@@ -324,8 +324,8 @@ versions stay available for testing because 2C may prove too harsh.
 
 - **The guard is fair even if the game is silent.** He takes about 3 s from finding the
   body to shooting. Nothing announces it, but going back on a hunch can save you.
-- **The warning is bought** (`UPGRADES.md` sets place and price). Step one: a small corner
-  picture of what your body sees, such as boots going past. Step two: an
+- **The warning is bought** (`UPGRADES.md` sets place and price). Step one, *Corner eye*: a small corner
+  picture of what your body sees, such as boots going past. Step two, *Tripwire*: an
   alert the moment it's found.
 - **Test it three ways,** on a switch: no warning, picture only, picture and alert. If
   no warning ends too many runs, step one becomes free.
