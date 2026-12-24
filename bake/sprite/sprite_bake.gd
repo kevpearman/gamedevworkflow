@@ -160,6 +160,11 @@ func _load_model() -> void:
 		_model = ps.instantiate()
 	_vp.add_child(_model)
 	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"]))
+	if cfg.has("metal"):
+		# Bare metal has nothing to reflect in here and bakes black: "metal"
+		# (0 to 1) turns it down so chrome shows its own pale colour.
+		for mi: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+			(mi.get_active_material(0) as BaseMaterial3D).metallic *= float(cfg["metal"])
 	var sk := _model.find_children("*", "Skeleton3D", true, false)
 	var aps := _model.find_children("*", "AnimationPlayer", true, false)
 	if not sk.is_empty() and aps.is_empty() and cfg.has("extra_clips"):
@@ -205,14 +210,23 @@ func _add_extra_clips() -> void:
 ## right hand, barrel along right hand -> left hand (a two-handed hold), so it
 ## follows any retargeted clip without per-bone offsets. "placeholder_box" is
 ## carried between the hands instead, and "only" lists the animations that hold it.
+##
+## With "bone" it's fixed to that one bone instead, for blades. "grip" (a point
+## in the weapon's own space) sits at "at" (metres, in the bone's space), its
+## "tip" direction points along "along", and its "edge" towards "edge_to".
+## "hide" shrinks bones away, for a weapon that brings its own hand.
 var _gun: Node3D
 var _hand_r := -1
 var _hand_l := -1
+var _metre := 1.0            # model units per metre
 
 func _attach_gun(m: Dictionary) -> void:
 	var at: Dictionary = cfg.get("attach", {})
 	if at.is_empty() or _skel == null:
 		return
+	for b in at.get("hide", []):
+		_skel.set_bone_pose_scale(_skel.find_bone(b), Vector3.ONE * 0.001)
+	_metre = float(m["height"]) / 1.8
 	_hand_r = _skel.find_bone(at.get("bone_r", "RightHand"))
 	_hand_l = _skel.find_bone(at.get("bone_l", "LeftHand"))
 	var k := float(m["height"]) / 1.8          # metres -> model units
@@ -272,6 +286,9 @@ static func _placeholder_smg() -> Node3D:
 	return root
 
 func _place_gun() -> void:
+	if _gun != null and cfg["attach"].has("bone"):
+		_place_on_bone(cfg["attach"])
+		return
 	if _gun == null or _hand_r < 0 or _hand_l < 0:
 		return
 	var g := _skel.global_transform
@@ -286,6 +303,23 @@ func _place_gun() -> void:
 	var at := (r + l) / 2.0 if cfg["attach"]["model"] == "placeholder_box" else r
 	_gun.global_position = at
 	_gun.look_at(at + dir, up)
+
+func _place_on_bone(at: Dictionary) -> void:
+	var bone := _skel.global_transform * _skel.get_bone_global_pose(_skel.find_bone(at["bone"]))
+	var b := bone.basis.orthonormalized()
+	var turn := b * _frame(at["along"], at["edge_to"]) * _frame(at["tip"], at["edge"]).inverse()
+	var size := _metre * float(at.get("scale", 1.0))
+	_gun.global_transform = Transform3D(turn.scaled_local(Vector3.ONE * size),
+		bone.origin + b * (_vec(at["at"]) * _metre) - turn * (_vec(at["grip"]) * size))
+
+static func _vec(a: Array) -> Vector3:
+	return Vector3(a[0], a[1], a[2])
+
+## Axes with x along `x` and y as close to `y` as it can be.
+static func _frame(x: Array, y: Array) -> Basis:
+	var vx := _vec(x).normalized()
+	var vz := vx.cross(_vec(y)).normalized()
+	return Basis(vx, vz.cross(vx), vz)
 
 ## Rest-pose bounds of every mesh, in world space.
 func _measure() -> Dictionary:
