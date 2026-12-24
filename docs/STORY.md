@@ -90,55 +90,10 @@ be original music in that style, so there's nothing to license.
 | Pell reaches for the other phone | The dryers start again, and now they're the beat |
 | "I've left something at work." | Drum fill, guitar, van doors, title |
 
-### The call (draft)
+### The call
 
-> *(A small flat over a launderette. 3:10 a.m. A phone in pieces on the table.
-> It rings.)*
->
-> **PELL:** If this is about the dryers, I only live here.
->
-> **VOICE:** Sorry to ring so late. Is that Facilities?
->
-> **PELL:** No. It's a man with a sandwich.
->
-> **VOICE:** Only nobody's come to relieve me. I've checked the rota, and it's just
-> me on it.
->
-> **PELL:** Ring your supervisor.
->
-> **VOICE:** I did. It was me.
->
-> *(The radio fades.)*
->
-> **PELL:** ...Who is this?
->
-> **VOICE:** Doug Pell. Comms, nights.
->
-> *(Long pause.)*
->
-> **PELL:** What's the last thing you remember?
->
-> **VOICE:** Signing a form.
->
-> *(One low note.)*
->
-> **PELL:** Doug. What time is it there?
->
-> **VOICE:** Ten past three. It's been ten past three for ages. Hang on, I've
-> got another call. Can I put you on hold?
->
-> *(Hold music. Pell stands in his kitchen and listens to it. The dryers start.
-> He picks up another phone.)*
->
-> **MAGS:** It's three in the morning.
->
-> **PELL:** I need the van.
->
-> **MAGS:** What for?
->
-> **PELL:** I've left something at work.
->
-> *(Drums. Guitar. Title.)*
+The script is in `SCRIPT-FIRST-PLAYABLE.md`, with everything else said in the first
+playable version.
 
 ### The ten-minute plan, and why it fails
 
@@ -444,8 +399,7 @@ they need.
 Nothing stops a run for more than about 10 seconds, and every scene can be
 skipped. After a lost body you get one fresh line at most.
 
-**For the first playable:** the opening call, about 10 radio lines, and Moss as
-the only rescue.
+**For the first playable:** see `SCRIPT-FIRST-PLAYABLE.md`.
 
 ## 12. Open questions
 
