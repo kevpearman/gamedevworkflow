@@ -1,4 +1,4 @@
-# Upgrades and unlocks: fifth draft (24 Dec 2026)
+# Upgrades and unlocks: sixth draft (24 Dec 2026)
 
 Everything kept between runs: bodies, the van, and what you unlock by finding
 things in the tower. It builds on `GAME-DESIGN.md` section 4.
@@ -134,7 +134,8 @@ body part means a full set of baked sheets.
 
 | Chassis | Plays as | How you get it | Art cost |
 |---|---|---|---|
-| **Courier** | Fast, 5 health, double dash | Start | Done |
+| **Work-frame** | The gunner. 5 health, second dash. It takes the place of the Courier in earlier drafts | Start | Done: Kev's model is in the game |
+| **Samurai** | The melee body. 5 health, long sword, cuts through people as it dashes | Start | New model, a sword and sword animations |
 | **Frame** | 8 health, slow, two weapons at once, no dash (shoulder charge) | Bought at the Bench | New model |
 | **Badge** | A body in guard uniform. Guards and staff ignore you until you shoot, hack in view or get scanned. 4 health | Lead 3 | Reuses the guard already in the game |
 | **Ghost** | 3 health, short cloak, quiet hacks | Lead 1 | New model |
@@ -148,12 +149,12 @@ on Stray being a playable body.
 **Later:** the Carrier (launches a small drone that fights for you), copied
 from the Proxy Works floor.
 
-New chassis join the rolls. You don't pick them from a menu, but once a
-chassis is unlocked, the rack always holds at least two different ones.
+New chassis join the rolls. You don't pick them from a menu. The rack always holds at
+least one Samurai and one gun body, and the third is any chassis you've unlocked.
 
 **Service record.** Each chassis has three ranks, earned by using it: bank a
 total amount of paydata with it, then beat a zone boss with it, then clear a
-floor on its last point of health. Each rank adds one small trick (the Courier's
+floor on its last point of health. Each rank adds one small trick (the Work-frame's
 second dash passes through bullets, for example). It's a reason to try a body
 you'd normally skip.
 
@@ -211,7 +212,7 @@ tree.
 | Tier | Upgrade | What it does | Melee side | Paydata |
 |---|---|---|---|---|
 | 1 | Hot loads I | +35% gun damage | Heavy hands I: +7 damage to every strike | 50 |
-| 1 | Off the shelf | Start with a second gun, of any type you've found | Toolbox: start with any melee weapon type you've found | 90 |
+| 1 | Off the shelf | Start with a second gun, of any type you've found | Toolbox: start with a forearm blade, baton or axe, once you've found one | 90 |
 | 2 | Hot loads II | +70% gun damage in total | Heavy hands II: +15 in total | 120 |
 | 2 | Leave it out | Remove up to 3 items from the drop pool |  | 100 |
 | 3 | Fitted | Choose 1 of 3 mods before each run | Close work: the 3 mods offered are all melee ones | 220 |
@@ -242,61 +243,63 @@ upgrade, as an option to test. It's two steps at the Rig:
 with a body nobody saw being shot, make Corner eye free from the start. If Tripwire
 takes away the tension, cut it.
 
-### Three styles: Blade, Gun, and Blade and gun
+### Three builds: Samurai, Gunner and in between
 
-**Kev (24 Dec):** melee should feel like a street samurai from cyberpunk and
-Shadowrun tabletop games. He wants a melee build, a ranged build, and maybe one in
-between. The details below are proposed.
+**DECIDED (Kev, 24 Dec):** there's a melee build, a ranged build and maybe one in
+between. Melee should feel like a street samurai from cyberpunk and Shadowrun
+tabletop games. **The samurai is its own body, and any body can pick up a blade.**
+The details below are proposed.
 
-**You pick a style when you pick your body.** It's free, it's there from run 1, and
-you can change it every run. That one choice sets everything else:
+**Your build comes from the body you pick,** plus what you put in its hands:
 
-| | **Blade** (the street samurai) | **Gun** | **Blade and gun** |
+| | **Samurai** | **Gunner** | **In between** |
 |---|---|---|---|
-| **Strike button** | A blade that folds out of the forearm | A plain shove | The forearm blade |
-| **Special rule** | Blade kills slow the world for a moment | Standing still steadies your aim | Shots set up a harder cut, and cuts reload the gun |
-| **Body ability** | Melee version | Gun version | Either one |
+| **Body** | The Samurai | The Work-frame, or any other body | Any other body with a blade |
+| **How you get it** | On the rack from run 1 | On the rack from run 1 | Find a forearm blade in a run. Later, start with one through *Off the shelf* |
+| **Strike button** | A long sword | A plain shove | A short forearm blade |
+| **Sidearm** | A few rounds; melee kills load more | Never runs out | Never runs out |
 | **Hot loads / Heavy hands, all bought** | +20 strike damage | Double gun damage | +13 strike damage and +67% gun damage |
 | **Other two-sided upgrades** | Melee side | Gun side | Pick a side for each |
 | **How it plays** | Never stop moving | Own the room from a good spot | Shoot to open, cut to close |
 
-- **Every style keeps the sidearm,** and none is locked out of the others' weapons.
-- **The forearm blade is part of the body,** so Blade works from run 1, even while
-  you carry a rescued person or a lead item.
-- **The long blade is the samurai's prize.** It's a found weapon worn on the back,
-  and the first one is always in Freight's Quarantine Cage. After that, *Off the
-  shelf* lets you start every run with it.
-- **Blade and gun gets two thirds of each side's damage.** It earns that back with
-  its special rule. If it still beats the other two in playtests, cut this first.
+- **You can always play the build you want.** The bodies are random, but the rack of
+  three always holds at least one Samurai and one gun body. The third can be
+  anything you've unlocked.
+- **The Samurai's sword is part of the body,** so they can still carry a rescued
+  person, a lead item or a found gun.
+- **In between is something you grow into.** The first forearm blade is always in
+  Freight's Quarantine Cage. It takes the found-weapon slot, so you give up a second
+  gun for it.
+- **It's weaker at each half on purpose,** at two thirds of each side's damage. It
+  earns that back by using both. If it still beats the other two in playtests,
+  lower this first.
 - **Upgrades are never wasted.** Six have two sides, shown in the tables above. You
-  buy each once and own both sides.
-- **The rack helps your style.** Each body's card shows which styles suit its perk
-  and faults, and at least one of the three always suits the style you used last.
-- **"Street samurai" describes the feel.** The game should call the style Blade, or
-  another name of ours.
+  buy each once and own both, and your build decides which side counts.
+- **"Street samurai" describes the feel.** The crew should have their own name for
+  this body.
 
-**A melee version of each body's ability.** Your style decides which one you get:
+**Melee versions of the other bodies' abilities.** A body that starts with a blade can
+take either version:
 
-| Body | As it is now | Melee version |
+| Body | Normal version | Melee version |
 |---|---|---|
-| **Courier** | Second dash | **Dash strike:** the second dash hits everyone it passes through |
+| **Work-frame** | Second dash | **Dash strike:** the second dash hits everyone it passes through |
 | **Frame** | Brace behind frontal armour | **Ram:** the shoulder charge carries people into walls |
 | **Badge** | Order a guard away | **Arrest:** silent takedown from the front on anyone still fooled |
 | **Ghost** | Cloak, broken by shooting | **Knife work:** a takedown doesn't break the cloak |
 | **Stray** | Fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone who gets close |
 | **Carrier** (later) | Launches a drone | **Tether:** the drone drags one enemy to you |
 
-**Found melee weapons** are the long blade, the shock baton and the fire axe. They
-take the found-weapon slot and never run out.
+The Samurai always has the dash strike.
 
-**Heavy hands** adds the same damage to every kind of strike. Forearm blade cuts
-needed in zone 1 as the upgrades go in:
+**Heavy hands** adds the same damage to every kind of strike. Long sword cuts needed
+in zone 1 as the upgrades go in:
 
 | Enemy | None | I | II | III |
 |---|---|---|---|---|
-| Guard (40) | 2 | 2 | 2 | 1 |
+| Guard (40) | 2 | 2 | 1 | 1 |
 | Shield guard (70) | 3 | 3 | 2 | 2 |
-| Heavy (160) | 7 | 6 | 5 | 4 |
+| Heavy (160) | 6 | 5 | 4 | 4 |
 
 **How it plays** is in `RUN-GAMEPLAY.md` section 5: three cuts on one button, a cut
 out of a dash, cutting bullets back at whoever fired them, weapon numbers, and why
@@ -307,9 +310,9 @@ body first. If that isn't fun, none of this will be.
 
 **DECIDED (Kev, 23 Dec): much stronger, 4x or more,** as in Rogue Legacy.
 
-- **A full tree makes you about 4.4 times as tough.** The Courier goes from 5
+- **A full tree makes you about 4.4 times as tough.** The Work-frame goes from 5
   health to 11, and gun damage doubles. (Perks and mods come on
-  top. The Blade style adds 20 to every strike instead.)
+  top. The Samurai adds 20 to every strike instead.)
 - **You feel it early.** A Freight guard takes 4 sidearm shots with an empty van, 3
   after the first damage upgrade and 2 after the last. The middle one shows on
   tougher enemies: a shield guard goes from 6 shots to 5.
@@ -476,7 +479,7 @@ pool is small and solid, blueprints replace weak items where they can, and
 
 | Run | What's new |
 |---|---|
-| 1 | Three Couriers with different faults. Die in Freight, buy one upgrade |
+| 1 | Samurai or Work-frame, each with its own faults. Die in Freight, buy one upgrade |
 | 2-3 | First lead appears. Second and third upgrades |
 | 3-5 | First zone boss beaten. Boyle and the Locker, elevator shortcut |
 | 6-10 | Frame bought. Teo and the Board, Oona and Headcount, then Ghost or Badge |
@@ -555,7 +558,8 @@ The smallest version that shows whether the loop is fun, using what's already
 in the game:
 
 1. Paydata drops, and banking at one relay.
-2. The rack: pick 1 of 3 Couriers, with 4 perks and 6 faults between them.
+2. The rack: pick 1 of 3 Work-frames, with 4 perks and 6 faults between them. The
+   Samurai joins once its model and sword animations are ready.
 3. A plain menu with six upgrades: Plating I, Hot loads I, Cooling I,
    Bandwidth I, Second look, Burst upload.
 4. Moss as the only rescue, matching the first playable in `STORY.md`.
