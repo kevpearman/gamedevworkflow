@@ -14,7 +14,9 @@ static func ensure() -> void:
 	_action(&"move_right", [_key(KEY_D), _key(KEY_RIGHT), _axis(JOY_AXIS_LEFT_X, 1.0)])
 	_action(&"use", [_key(KEY_E), _joy(JOY_BUTTON_X)])
 	_action(&"fire", [_mouse(MOUSE_BUTTON_LEFT), _axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)])
-	_action(&"dash", [_key(KEY_SPACE), _key(KEY_SHIFT), _mouse(MOUSE_BUTTON_RIGHT), _joy(JOY_BUTTON_A), _joy(JOY_BUTTON_RIGHT_SHOULDER)])
+	_action(&"dash", [_key(KEY_SPACE), _key(KEY_SHIFT), _mouse(MOUSE_BUTTON_RIGHT), _joy(JOY_BUTTON_A)])
+	_action(&"strike", [_key(KEY_F), _joy(JOY_BUTTON_RIGHT_SHOULDER)])
+	_action(&"feel", [_key(KEY_TAB), _joy(JOY_BUTTON_BACK)])
 
 static func _action(name: StringName, events: Array) -> void:
 	if not InputMap.has_action(name):

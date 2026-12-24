@@ -15,15 +15,18 @@ signal dashed
 signal hurt(hp: int)
 signal died
 
-enum State { FREE, DASH, FALL, DEAD }
+enum State { FREE, DASH, FALL, DEAD, STRIKE }
 
 const LAYER_WORLD := 1
 const LAYER_LOW := 8          # physics layer 4: railings, low cover
 const LAYER_ENEMY := 16       # physics layer 5
+const BUFFER := 0.15          # seconds an early dash or strike press is remembered
+const PAD_PULL := 0.12        # radians: a stick aim this close to an enemy snaps to it
 
-@export var speed := 560.0
-@export var accel := 4200.0
-@export var friction := 5200.0
+## speed, accel, friction, walk_clip_speed and shot_speed come from SliceFeel.
+var speed := 560.0
+var accel := 4200.0
+var friction := 5200.0
 @export var dash_speed := 1700.0
 @export var dash_time := 0.18          # 1700 * 0.18 = 306 px
 @export var dash_cooldown := 0.45
@@ -33,14 +36,21 @@ const LAYER_ENEMY := 16       # physics layer 5
 @export var sprite_sheet := "sheet_smooth_grade50.png"
 ## Baked at 1440p scale; 0.75 draws the ~252 px figure at ~190 px for 1080p.
 @export var sprite_scale := 0.75
-## In-game speed (px/s) at which the walk clip's feet don't slide. Measured
-## by eye from the bake; above it the cycle plays faster.
-@export var walk_clip_speed := 330.0
+## Ground speed (px/s) at which the walk cycle plays at its natural rate.
+## The clip is a 1.3 m/s walk (its planted foot moves ~140 px/s), so at a run
+## the feet slide whatever this is; it's set for a running step rate instead.
+## A run clip is the real fix.
+var walk_clip_speed := 330.0
 @export var max_hp := 5
 @export var fire_gap := 0.16           # seconds between shots
-@export var shot_speed := 1500.0
 @export var shot_spread := 0.05        # radians, either side
 @export var hurt_invuln := 0.6         # seconds of mercy after a hit
+@export var strike_damage := 2
+@export var strike_windup := 0.06
+@export var strike_time := 0.3         # rooted this long, though a dash cancels it
+@export var strike_gap := 0.45         # from one strike to the next
+@export var strike_step := 157.0       # steps in up to 1.5 m towards an enemy
+@export var strike_reach := 125.0      # feet to feet
 
 var sprite: AnimatedSprite2D      # animation clock (not drawn)
 var body: Sprite2D                 # what is drawn: the sheet, lit by 2D lights
@@ -66,6 +76,20 @@ var hp := 5
 var shots := 0
 var _fire_left := 0.0
 var _invuln := 0.0
+var shot_speed := 1500.0
+var strikes := 0
+var _dash_wanted := 0.0       # counts down from BUFFER after a press
+var _strike_wanted := 0.0
+var _strike_t := 0.0
+var _strike_left := 0.0       # until the next strike is allowed
+var _strike_dir := Vector2.RIGHT
+var _step_left := 0.0         # px of the step-in still to go
+var _struck := false          # this strike has made contact
+var _slow := 0.0              # > 0 while firing: feet planted
+var _recoil := Vector2.ZERO   # how far the drawn body is rocked back
+var _squash := 0.0
+var _was_moving := false
+var _last_step := -1
 
 func _ready() -> void:
 	add_to_group("player")
@@ -81,7 +105,23 @@ func _ready() -> void:
 	add_child(shape)
 	last_safe = global_position
 	hp = max_hp
+	apply_feel()
 	_build_sprite()
+
+func apply_feel() -> void:
+	speed = SliceFeel.v("speed")
+	accel = SliceFeel.v("accel")
+	friction = SliceFeel.v("friction")
+	walk_clip_speed = SliceFeel.v("clip_speed")
+	shot_speed = SliceFeel.v("shot_speed")
+
+## Presses are caught here as well as in the physics step, so one made while
+## the game is frozen for a hit isn't lost.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"dash"):
+		_dash_wanted = BUFFER
+	elif event.is_action_pressed(&"strike"):
+		_strike_wanted = BUFFER
 
 func _build_sprite() -> void:
 	var meta_path := sprite_dir + "sheet_meta.json"
@@ -155,23 +195,56 @@ func _sync_body() -> void:
 	var parts := String(sprite.animation).split("_")
 	body.frame = int(parts[1]) * body.hframes + int(_clip_first.get(parts[0], 0)) + sprite.frame
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_sync_body()
+	_weigh_body(delta)
+	_footsteps()
+
+## The drawn body leans into its movement, rocks back from a shot and
+## squashes on landing. The collision shape never moves.
+func _weigh_body(delta: float) -> void:
+	if body == null:
+		return
+	_recoil *= exp(-18.0 * delta)
+	_squash *= exp(-12.0 * delta)
+	var lean := velocity.x / maxf(speed, 1.0)
+	if state == State.FREE and not _was_moving:
+		lean *= -1.5                      # braking: weight back on the heels
+	lean = clampf(lean, -2.0, 2.0) * SliceFeel.v("lean")
+	body.rotation = lerp_angle(body.rotation, lean, 1.0 - exp(-20.0 * delta))
+	body.position = _recoil
+	body.scale = Vector2(1.0 + _squash * 0.6, 1.0 - _squash) * sprite_scale
+
+## A step lands on every third walk frame (two strides per 12-frame cycle).
+func _footsteps() -> void:
+	if sprite == null or state != State.FREE or not String(sprite.animation).begins_with("walk"):
+		_last_step = -1
+		return
+	if sprite.frame == _last_step or sprite.frame % 3 != 1:
+		return
+	_last_step = sprite.frame
+	SliceFx.sound("step", global_position, -9.0)
+	SliceFx.dust(global_position, -velocity.normalized(), 1.0)
 
 func can_dash() -> bool:
-	return state == State.FREE and _cooldown_left <= 0.0
+	return (state == State.FREE or state == State.STRIKE) and _cooldown_left <= 0.0
 
 func move_input() -> Vector2:
 	return Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 
 func _physics_process(delta: float) -> void:
 	_cooldown_left = maxf(0.0, _cooldown_left - delta)
+	_strike_left = maxf(0.0, _strike_left - delta)
+	_slow = maxf(0.0, _slow - delta)
 	_update_aim()
 	_aim_hold = maxf(0.0, _aim_hold - delta)
 	_update_face()
+	_take_presses(delta)
 	match state:
 		State.FREE:
 			_free(delta)
+		State.STRIKE:
+			_strike(delta)
 		State.DASH:
 			_dash(delta)
 		State.FALL, State.DEAD:
@@ -188,16 +261,33 @@ func _physics_process(delta: float) -> void:
 	_animate()
 	queue_redraw()
 
+## Starts a buffered dash or strike as soon as it's allowed. Dash wins.
+func _take_presses(delta: float) -> void:
+	if Input.is_action_just_pressed(&"dash"):
+		_dash_wanted = BUFFER
+	if Input.is_action_just_pressed(&"strike"):
+		_strike_wanted = BUFFER
+	if _dash_wanted > 0.0 and can_dash():
+		var dir := move_input()
+		start_dash(dir if dir.length() > 0.2 else aim)
+	elif _strike_wanted > 0.0 and state == State.FREE and _strike_left <= 0.0:
+		start_strike()
+	_dash_wanted = maxf(0.0, _dash_wanted - delta)
+	_strike_wanted = maxf(0.0, _strike_wanted - delta)
+
 func _free(delta: float) -> void:
 	var dir := move_input()
-	if dir.length() > 0.01:
-		velocity = velocity.move_toward(dir.limit_length(1.0) * speed, accel * delta)
+	var top := speed * (SliceFeel.v("fire_move") if _slow > 0.0 else 1.0)
+	var moving := dir.length() > 0.01
+	if _was_moving and not moving and velocity.length() > speed * 0.7:
+		SliceFx.sound("skid", global_position, -4.0)
+		SliceFx.dust(global_position, velocity.normalized(), 2.0)
+	_was_moving = moving
+	if moving:
+		velocity = velocity.move_toward(dir.limit_length(1.0) * top, accel * delta)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 	move_and_slide()
-	if Input.is_action_just_pressed(&"dash") and _cooldown_left <= 0.0:
-		start_dash(dir if dir.length() > 0.2 else aim)
-		return
 	if _over_pit(pit_grace):
 		_start_fall()
 	elif not _over_pit(-40.0):
@@ -211,17 +301,111 @@ func fire() -> SliceBullet:
 	face_aim(0.4)
 	shots += 1
 	var dir := aim.rotated(randf_range(-shot_spread, shot_spread))
-	return SliceBullet.fire(self, global_position + aim * 40.0, dir, shot_speed, "player")
+	_slow = fire_gap + 0.06
+	_recoil = -aim * SliceFeel.v("recoil")
+	SliceFx.sound("shot", global_position)
+	SliceFx.muzzle(global_position, aim, Color("ffc27a"))
+	SliceFx.kick(-aim * SliceFeel.v("shot_kick"))
+	return SliceBullet.fire(self, global_position, dir, shot_speed, "player")
+
+# --- strike ------------------------------------------------------------------
+
+## The nearest living enemy within `reach` px and `spread` radians of `dir`.
+func _enemy_towards(dir: Vector2, reach: float, spread: float) -> SliceEnemy:
+	var best: SliceEnemy = null
+	var best_d := reach
+	for e: SliceEnemy in get_tree().get_nodes_in_group("enemy"):
+		var to := e.global_position - global_position
+		if e.alive() and to.length() < best_d and absf(dir.angle_to(to)) < spread and _reachable(e):
+			best = e
+			best_d = to.length()
+	return best
+
+func _reachable(e: SliceEnemy) -> bool:
+	var q := PhysicsRayQueryParameters2D.create(global_position, e.global_position, LAYER_WORLD)
+	return get_world_2d().direct_space_state.intersect_ray(q).is_empty()
+
+## One blow along the aim. It steps in towards an enemy that's just too far,
+## winds up for a blink, and lands on everyone in front.
+func start_strike() -> void:
+	if state != State.FREE or _strike_left > 0.0:
+		return
+	state = State.STRIKE
+	strikes += 1
+	_strike_wanted = 0.0
+	_strike_t = 0.0
+	_strike_left = strike_gap
+	_struck = false
+	_strike_dir = aim
+	_step_left = 30.0
+	var e := _enemy_towards(aim, strike_step + strike_reach, PI / 3.0)
+	if e != null:
+		var to := e.global_position - global_position
+		_strike_dir = to.normalized()
+		_step_left = clampf(to.length() - strike_reach * 0.65, 0.0, strike_step)
+	SliceFx.sound("swing", global_position)
+
+func _strike(delta: float) -> void:
+	_strike_t += delta
+	if not _struck:
+		velocity = _strike_dir * minf(dash_speed, _step_left / delta)
+		_step_left = maxf(0.0, _step_left - velocity.length() * delta)
+		if move_and_slide():
+			_step_left = 0.0              # blocked: swing from here
+		if _strike_t >= strike_windup and _step_left <= 0.0:
+			_struck = true
+			_strike_t = strike_windup
+			_land_strike()
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, 1600.0 * delta)
+		move_and_slide()
+	if _struck and _strike_t >= strike_time:
+		state = State.FREE
+
+func _land_strike() -> void:
+	velocity = _strike_dir * 260.0        # the body carries on a step
+	SliceFx.swing(global_position, _strike_dir)
+	var hits := 0
+	var killed := false
+	for e: SliceEnemy in get_tree().get_nodes_in_group("enemy"):
+		var to := e.global_position - global_position
+		if not e.alive() or to.length() > strike_reach or absf(_strike_dir.angle_to(to)) > PI / 3.0 or not _reachable(e):
+			continue
+		e.struck(strike_damage, _strike_dir)
+		hits += 1
+		killed = killed or not e.alive()
+	var jolt := SliceFeel.v("strike_kick")
+	if hits > 0:
+		_recoil = _strike_dir * jolt
+		SliceFx.sound("strike", global_position)
+		SliceFx.kick(_strike_dir * jolt)
+		SliceFx.shake(jolt * 0.5)
+		SliceFx.freeze(SliceFeel.v("strike_freeze") * (1.5 if killed else 1.0))
+		return
+	# Nobody there: a wall or prop still answers.
+	var q := PhysicsRayQueryParameters2D.create(global_position, global_position + _strike_dir * strike_reach * 0.8, LAYER_WORLD | LAYER_LOW)
+	var hit := get_world_2d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		SliceFx.impact(hit.position, _strike_dir, hit.normal, hit.collider.get_meta("surface", "concrete"), false)
+		SliceFx.kick(_strike_dir * jolt * 0.4)
+		if hit.collider.get_parent() is SliceRoom:
+			hit.collider.get_parent().jolt_prop(hit.collider, _strike_dir, 4.0)
 
 ## Bullets pass through while dashing (dash i-frames) and after death.
 func dodges() -> bool:
 	return state == State.DASH or state == State.DEAD
 
-func hit(dmg: int, _dir: Vector2) -> void:
+func hit(dmg: int, dir: Vector2) -> void:
 	if dodges() or _invuln > 0.0:
 		return
 	hp = maxi(0, hp - dmg)
 	_invuln = hurt_invuln
+	var jolt := SliceFeel.v("hurt_kick")
+	_recoil = dir * jolt
+	SliceFx.sound("hurt", global_position)
+	SliceFx.kick(dir * jolt)
+	SliceFx.shake(jolt * 0.6)
+	SliceFx.freeze(SliceFeel.v("hurt_freeze"))
 	hurt.emit(hp)
 	if hp == 0:
 		state = State.DEAD
@@ -238,6 +422,9 @@ func start_dash(dir: Vector2) -> void:
 	_dash_left = dash_time
 	collision_mask = LAYER_WORLD          # skim over railings and low cover
 	_trail.clear()
+	_dash_wanted = 0.0
+	SliceFx.sound("dash", global_position)
+	SliceFx.dust(global_position, -_dash_dir, 4.0)
 	dashed.emit()
 
 func _dash(delta: float) -> void:
@@ -254,6 +441,11 @@ func _dash(delta: float) -> void:
 		_resolve_low_overlap()
 		if _over_pit(pit_grace):
 			_start_fall()
+			return
+		_squash = SliceFeel.v("squash")
+		SliceFx.sound("land", global_position, -2.0)
+		SliceFx.dust(global_position, _dash_dir, 4.0)
+		SliceFx.kick(Vector2(0, -SliceFeel.v("dash_drop")))      # the view dips
 
 ## Ending a dash on top of a railing would trap the player inside it.
 ## Push forward along the dash until clear (bounded, so it can't run away).
@@ -291,13 +483,31 @@ func _update_aim() -> void:
 		if InputMap.has_action(&"aim_left") else Vector2.ZERO
 	var pad := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if pad.length() > SliceInput.STICK_DEADZONE:
-		aim = pad.normalized()
+		aim = _pulled(pad.normalized())
 	elif stick.length() > 0.0:
-		aim = stick.normalized()
+		aim = _pulled(stick.normalized())
 	elif is_inside_tree() and get_viewport() != null:
-		var to_mouse := get_global_mouse_position() - global_position - Vector2(0, -95)
-		if to_mouse.length() > 8.0:
-			aim = to_mouse.normalized()
+		aim = aim_at(get_global_mouse_position())
+
+## The aim for pointing at `point` on screen. Shots travel along the floor
+## while the figures stand up from it, so pointing anywhere on an enemy, head
+## to boots, aims at the enemy itself. Elsewhere it's the floor under `point`
+## seen from chest height.
+func aim_at(point: Vector2) -> Vector2:
+	var to := point - global_position - Vector2(0, -95)
+	var nearest := INF
+	for e: SliceEnemy in get_tree().get_nodes_in_group("enemy"):
+		var r := e.body_rect()
+		var d := point.distance_to(r.get_center())
+		if e.alive() and r.has_point(point) and d < nearest:
+			nearest = d
+			to = e.global_position - global_position
+	return to.normalized() if to.length() > 8.0 else aim
+
+## A stick can't point as finely as a mouse, so it snaps to a close enemy.
+func _pulled(dir: Vector2) -> Vector2:
+	var e := _enemy_towards(dir, 1400.0, PAD_PULL)
+	return (e.global_position - global_position).normalized() if e != null else dir
 
 ## Eight-way facing index (0 = east, counter-clockwise in screen terms), the
 ## same split the sprite bake will render.
@@ -311,6 +521,8 @@ func face_aim(seconds: float) -> void:
 func _update_face() -> void:
 	if state == State.DASH:
 		face = _dash_dir
+	elif state == State.STRIKE:
+		face = _strike_dir
 	elif _aim_hold > 0.0:
 		face = aim
 	elif state == State.FREE and velocity.length() > 20.0:

@@ -43,6 +43,7 @@ var _shutters := {}        # side -> StaticBody2D
 ## props, shutter sprites. Without it the room draws placeholder shapes.
 var art := false
 var _shutter_sprites := {} # side -> Sprite2D
+var _props: Array[Dictionary] = []   # {rect, sprite, home}: baked props that can be jolted
 var terminal_sprite: Sprite2D      # baked Tripo terminal, if the room has one
 var _lights: Array[PointLight2D] = []
 var _alarm: Array[PointLight2D] = []
@@ -94,10 +95,12 @@ func _ready() -> void:
 	var sides := {}
 	for d in doors():
 		sides[d.side] = true
-	for r: Rect2 in _border_pieces(sides) + Array(data.get("walls", [])):
+	for r: Rect2 in _border_pieces(sides):
 		_body(r, 1)
+	for r: Rect2 in data.get("walls", []):
+		_body(r, 1).set_meta("surface", "metal")
 	for r: Rect2 in data.get("low", []):
-		_body(r, 8)
+		_body(r, 8).set_meta("surface", "metal")
 	for r: Rect2 in data.get("pits", []):
 		add_child(Pit.new(Rect2(r.position + origin(), r.size)))
 	for d in doors():
@@ -166,6 +169,7 @@ func _build_art() -> void:
 	bg.z_index = -10
 	for e in meta.props:
 		var sp := _sprite(dir, e, k, e.sort_y)
+		_props.append({"rect": Rect2(e.rect[0], e.rect[1], e.rect[2], e.rect[3]), "sprite": sp, "home": sp.position})
 		if e.get("tag", "") == "terminal":
 			terminal_sprite = sp
 	for e in meta.shutters:
@@ -173,6 +177,23 @@ func _build_art() -> void:
 		sp.z_index = -9
 		_shutter_sprites[e.side] = sp
 	_build_occluders()
+
+## Knocks the prop standing on `body` about: it shifts `px` along `dir` and
+## rocks back. Only the picture moves; what it blocks stays put.
+func jolt_prop(body: StaticBody2D, dir: Vector2, px: float) -> void:
+	if SliceFeel.v("marks") <= 0.0:
+		return
+	for p in _props:
+		if not (p.rect as Rect2).has_point(body.position):
+			continue
+		var sp: Sprite2D = p.sprite
+		if sp.has_meta("jolt"):
+			(sp.get_meta("jolt") as Tween).kill()
+		sp.position = p.home + dir * px
+		var tw := create_tween()
+		tw.tween_property(sp, ^"position", p.home, 0.35).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		sp.set_meta("jolt", tw)
+		return
 
 ## Shadow casters for the lamps: each full-height prop's floor footprint,
 ## inset a little so the prop's own lit face isn't swallowed by its shadow.

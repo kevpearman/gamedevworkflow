@@ -161,9 +161,14 @@ func _combat(hz: float) -> void:
 	await frames(int(hz * 3.0))
 	check(storage.locked and storage.enemies_left() == 3, "three guards hold the storage bay")
 	var total := 0
-	for e in storage.enemies:
-		total += e.shots
-	check(total > 0, "guards shoot at the player (%d shots in 3 s)" % total)
+	for i in int(hz * 4.0):            # their first shot comes at a random moment
+		total = 0
+		for e in storage.enemies:
+			total += e.shots
+		if total > 0:
+			break
+		await frames(1)
+	check(total > 0, "guards shoot at the player")
 	var moved := false
 	for e in storage.enemies:
 		if e.position.distance_to(storage.data.enemies[storage.enemies.find(e)].pos) > 40.0:
@@ -192,7 +197,161 @@ func _combat(hz: float) -> void:
 	Input.action_release(&"move_left")
 	check(p.global_position == dpos and p.fire() == null, "a destroyed body can't move or shoot")
 
+## Fires at `target_point` (as the mouse would) and says whether `e` was hit.
+func _shoot_at(e: SliceEnemy, target_point: Vector2, hz: float) -> bool:
+	var hp := e.hp
+	p._fire_left = 0.0
+	p.aim_override = p.aim_at(target_point)
+	await frames(2)
+	p.fire()
+	await frames(int(hz * 0.5))
+	return e.hp < hp
+
+func _press(action: StringName) -> void:
+	Input.action_press(action)
+	await frames(1)
+	Input.action_release(action)
+
+## The faults from RUN-GAMEPLAY.md section 2, fixed in every preset.
+func _faults(hz: float) -> void:
+	print("-- faults fixed in every preset")
+	SliceFeel.level = 0
+	await _fresh()
+	p.shot_spread = 0.0
+	for spot in [["head", -175.0], ["chest", -95.0], ["boots", 0.0]]:
+		await reset(Vector2(300, 560))
+		var g := await _enemy_at(Vector2(750, 560))
+		g.set_physics_process(false)
+		check(await _shoot_at(g, g.global_position + Vector2(0, spot[1]), hz), "sideways shot with the cursor on a guard's %s hits" % spot[0])
+		g.queue_free()
+	await reset(Vector2(300, 560))
+	var near := await _enemy_at(Vector2(368, 560))
+	near.set_physics_process(false)
+	check(await _shoot_at(near, near.global_position, hz), "a guard touching you can be shot")
+	near.queue_free()
+	await reset(Vector2(1369, 430))      # shoulder against the crate
+	p.aim_override = Vector2.RIGHT
+	p._fire_left = 0.0
+	var b := p.fire()
+	await frames(2)
+	check(is_instance_valid(b) and b.hit_what is StaticBody2D, "a shot can't pass through a crate you're touching")
+
+	await reset(Vector2(300, 560))
+	p._fire_left = 0.0
+	var g := await _enemy_at(Vector2(800, 560))
+	g.state = SliceEnemy.State.AIM
+	g._t = 0.0
+	g.hit(1, Vector2.RIGHT)
+	check(g.state == SliceEnemy.State.AIM, "one hit doesn't spoil a guard's aim")
+	g.hit(1, Vector2.RIGHT)
+	await frames(int(hz * SliceEnemy.AIM_TIME) + 2)
+	check(g.state == SliceEnemy.State.MOVE and g.shots == 0, "a second hit during the aim cancels the shot")
+	g.queue_free()
+	var far := await _enemy_at(Vector2(2100, 560))      # sees through the open door
+	p.global_position = Vector2(1500, 625)
+	far.global_position = Vector2(2000, 625)
+	far._t = 99.0
+	far._shot_in = 0.0
+	far.speed = 0.0
+	await frames(int(hz * 1.5))
+	check(far._sees and far.shots == 0, "a guard who sees you from off-screen doesn't shoot")
+	far.queue_free()
+
+	await reset(Vector2(300, 560))
+	p.start_dash(Vector2.RIGHT)
+	await frames(int(hz * (p.dash_time + p.dash_cooldown - 0.1)))
+	check(not p.can_dash(), "dash still cooling down...")
+	await _press(&"dash")
+	await frames(int(hz * 0.12))
+	check(p.state == SlicePlayer.State.DASH, "...and a press 0.1 s early still dashes")
+
+## What each heavier preset adds.
+func _feel(hz: float, preset: int) -> void:
+	SliceFeel.level = preset
+	print("-- feel: ", SliceFeel.title())
+	await _fresh()
+	var fx := SliceFx.it
+	await reset(Vector2(300, 560))
+	await hold(&"move_right", 4)
+	check(p.velocity.length() > p.speed * 0.95, "at full speed within 4 frames of pressing")
+	await frames(int(hz * 0.25))
+	check(p.velocity == Vector2.ZERO, "stopped within 0.25 s of letting go")
+	await reset(Vector2(700, 300))
+	var x := p.global_position.x
+	p.start_dash(Vector2.LEFT)
+	await frames(int(hz * p.dash_time) + 2)
+	check(absf(x - p.global_position.x - p.dash_speed * p.dash_time) < 45.0, "the dash covers the same ground as today")
+
+	await reset(Vector2(300, 860))
+	p.aim_override = Vector2.RIGHT
+	Input.action_press(&"move_up")
+	for i in 20:
+		await frames(1)
+		p.fire()
+	check(absf(p.velocity.length() - p.speed * SliceFeel.v("fire_move")) < 5.0, "firing slows the feet (%.0f of %.0f)" % [p.velocity.length(), p.speed])
+	Input.action_release(&"move_up")
+	await frames(int(hz * 1.5))
+	check(fx._litter.bits.size() > 0, "casings stay on the floor (%d)" % fx._litter.bits.size())
+	check(fx.find_children("*", "PointLight2D", false, false).is_empty(), "muzzle lights go out again")
+
+	await reset(Vector2(300, 560))
+	var g := await _enemy_at(Vector2(700, 560))
+	g._stagger = 0.0
+	x = g.global_position.x
+	g.hit(1, Vector2.RIGHT)
+	await frames(1)
+	check(Engine.time_scale == 1.0, "an ordinary hit doesn't stop the game")
+	g.hit(9, Vector2.RIGHT)
+	check(Engine.time_scale < 1.0, "a kill freezes the game")
+	Input.parse_input_event(_key_event(KEY_F))        # pressed during the freeze
+	await frames(int(hz * 0.1))
+	check(p.strikes == 1, "a strike pressed during the freeze isn't lost")
+	Input.parse_input_event(_key_event(KEY_F, false))
+	await frames(int(hz * 3.0))
+	check(Engine.time_scale == 1.0, "and the freeze ends")
+	check(is_instance_valid(g) and g._landed and g.global_position.x > x + 60.0, "the body is thrown and stays (%.0f px)" % (g.global_position.x - x))
+	check(g.collision_layer == 0, "you can walk over it")
+
+	# in reach of a step, open floor behind him
+	await reset(Vector2(300, 600))
+	p.aim_override = Vector2.RIGHT
+	g = await _enemy_at(Vector2(520, 600))
+	x = g.global_position.x
+	g.state = SliceEnemy.State.AIM
+	g._t = 0.0
+	await _press(&"strike")
+	await frames(int(hz * 0.16))
+	check(g.hp == g.max_hp - p.strike_damage, "a strike steps in and lands (hp %d)" % g.hp)
+	check(g.state == SliceEnemy.State.MOVE and g.shots == 0, "it spoils his aim")
+	await frames(int(hz * 0.4))
+	check(g.global_position.x - x > 130.0, "and throws him (%.0f px)" % (g.global_position.x - x))
+	check(p.state == SlicePlayer.State.FREE, "the player is free again")
+	g.queue_free()
+
+	await reset(Vector2(1240, 430))
+	g = await _enemy_at(Vector2(1330, 430))          # back to the crate
+	await _press(&"strike")
+	await frames(int(hz * 0.4))
+	check(g.hp == g.max_hp - p.strike_damage - int(SliceFeel.v("slam_damage")), "thrown into a crate, he's hurt again (hp %d)" % g.hp)
+	await _press(&"strike")
+	await frames(int(hz * 0.4))
+	check(not g.alive(), "a second strike finishes him")
+
+	await reset(Vector2(300, 600))
+	await _press(&"strike")
+	await frames(2)
+	p.start_dash(Vector2.UP)
+	check(p.state == SlicePlayer.State.DASH, "a dash cancels a strike")
+	await frames(int(hz * 0.5))
+
+func _key_event(code: Key, down := true) -> InputEventKey:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.pressed = down
+	return e
+
 func _ready() -> void:
+	SliceFeel.level = 0          # these checks were written for "today"; _feel() covers the rest
 	main = load("res://scenes/slice/slice.tscn").instantiate()
 	add_child(main)
 	await frames(3)
@@ -404,6 +563,10 @@ func _ready() -> void:
 	check(main.room == storage and not storage.locked, "a cleared room stays open on return")
 
 	await _combat(hz)
+
+	await _faults(hz)
+	for preset in [1, 2]:
+		await _feel(hz, preset)
 
 	print("\n%d/%d checks passed" % [_pass, _pass + _fail])
 	get_tree().quit(1 if _fail > 0 else 0)
