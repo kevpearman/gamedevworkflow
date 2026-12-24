@@ -1,6 +1,6 @@
 # What happens in a run: first draft (23 Dec 2026)
 
-**Everything here is PROPOSED** unless marked DECIDED. Kev has not reviewed it.
+**Everything here is PROPOSED** unless marked DECIDED.
 Numbers are starting values for playtesting, not settled.
 
 This doc owns what a body can do and face during a run: movement, combat,
@@ -285,6 +285,8 @@ Breaker or by shooting the lock. It needs its own design session.
 
 ## 7. Calm rooms, and what locks a door
 
+**DECIDED (Kev, 24 Dec):** being spotted is what locks a room.
+
 Three agreed ideas pull against each other: doors lock until a room is cleared,
 staff are quietly at work, and some rooms can be sneaked. One rule fixes it:
 
@@ -544,10 +546,9 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 
 Everything else waits until those five are fun with grey boxes.
 
-## 16. Open for Kev
+## 1. Open for Kev
 
-1. Which part of the current play feels worst?
-2. Should being seen be what locks a room?
+2. Which part of the current play feels worst?
 3. Is jumping into machines the signature move?
 4. With *Spare body*, can you recover some things from the wreck, or is everything lost?
 5. Should winning the room with your last second bring you back, once per run?
