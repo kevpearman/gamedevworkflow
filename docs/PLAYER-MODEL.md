@@ -1,7 +1,8 @@
 # Making the player's real body
 
-For Kev, 24 Dec 2026. The courier in the game is a stand-in. This is what to
-generate to replace him. The game side needs one re-bake per model.
+For Kev, 24 Dec 2026. **Done the same day:** Kev's work-frame model is
+in the game (`art/characters/workframe/`). These are the steps, for the next body.
+The game side needs one re-bake per model.
 
 ## 1. The look: C, the work-frame Shell (chosen by Kev, 24 Dec)
 
@@ -55,16 +56,9 @@ No coat and no gun in the hands. The gun is a separate model.
 
 ## 3. Clips from www.mixamo.com
 
-The player already borrows the guard's rifle run, both sidesteps, aim, fire, hit
-and fall. His strike, dash and skid are poses composed from those. Real clips
-for these would beat the composed ones, most useful first:
-
-| Clip | Search for | Look for |
-|---|---|---|
-| Strike | rifle melee, or rifle butt | One hard swing with both hands on the gun, stepping forward |
-| Dash | dive, or roll | Low and quick, ends on the feet |
-| Stop | rifle run stop | Weight thrown back, one or two steps |
-| Death | rifle death | Falls backwards |
+The player borrows the guard's rifle run, both sidesteps, aim, fire and hit. Kev's
+clips of 24 Dec cover the strike, dash, start, stop and three deaths. What each
+is used for, and what is still to fetch: `art/characters/anims/SOURCE.md`.
 
 Download each as FBX Binary, **Without Skin**, 30 frames per second. Any Mixamo
 clip fits any model rigged this way, so these can be fetched before the model.

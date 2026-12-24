@@ -1,0 +1,115 @@
+{
+  "_doc": "The dock worker's deaths, in 416 px cells (see guard_fall_topdown.json). The clips were made for someone holding a rifle, but read fine empty-handed.",
+  "model": "res://art/characters/dock_worker/source/dock_worker.glb",
+  "facing_yaw_deg": 90.0,
+  "camera_elevation_deg": 35.0,
+  "directions": 8,
+  "register": "pivot",
+  "root_bone": "Hips",
+  "lock_root_xz": true,
+  "cell": 104,
+  "figure_px": 63,
+  "ground_row": 71,
+  "supersample": 8,
+  "smooth_scale": 4,
+  "pixel_coverage": 0.45,
+  "smooth_variants": [
+    0.5
+  ],
+  "extra_clips": {
+    "back": "res://art/characters/anims/death_from_front_headshot.fbx#mixamo_com",
+    "fold": "res://art/characters/anims/death_from_the_front.fbx#mixamo_com",
+    "forward": "res://art/characters/anims/walking_to_dying.fbx#mixamo_com"
+  },
+  "animations": [
+    {
+      "id": "fall_back",
+      "poses": [
+        {
+          "clip": "back",
+          "t": 0.95
+        },
+        {
+          "clip": "back",
+          "t": 1.15
+        },
+        {
+          "clip": "back",
+          "t": 1.32
+        },
+        {
+          "clip": "back",
+          "t": 1.5
+        },
+        {
+          "clip": "back",
+          "t": 1.7
+        },
+        {
+          "clip": "back",
+          "t": 2.4
+        }
+      ]
+    },
+    {
+      "id": "fall_fold",
+      "poses": [
+        {
+          "clip": "fold",
+          "t": 0.3
+        },
+        {
+          "clip": "fold",
+          "t": 0.6
+        },
+        {
+          "clip": "fold",
+          "t": 1.3
+        },
+        {
+          "clip": "fold",
+          "t": 1.55
+        },
+        {
+          "clip": "fold",
+          "t": 1.95
+        },
+        {
+          "clip": "fold",
+          "t": 2.5
+        }
+      ]
+    },
+    {
+      "id": "fall_forward",
+      "poses": [
+        {
+          "clip": "forward",
+          "t": 1.2
+        },
+        {
+          "clip": "forward",
+          "t": 1.4
+        },
+        {
+          "clip": "forward",
+          "t": 1.6
+        },
+        {
+          "clip": "forward",
+          "t": 1.8
+        },
+        {
+          "clip": "forward",
+          "t": 2.0
+        },
+        {
+          "clip": "forward",
+          "t": 2.9
+        }
+      ]
+    }
+  ],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/characters/dock_worker_fall_topdown/"
+}

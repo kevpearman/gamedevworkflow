@@ -1,0 +1,106 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "idle",
+      "count": 4,
+      "first": 0,
+      "id": "idle"
+    },
+    {
+      "clip": "walk",
+      "count": 8,
+      "first": 4,
+      "id": "walk"
+    },
+    {
+      "clip": "composed",
+      "count": 8,
+      "first": 12,
+      "id": "carry"
+    },
+    {
+      "clip": "composed",
+      "count": 4,
+      "first": 20,
+      "id": "tablet"
+    },
+    {
+      "clip": "rummage",
+      "count": 5,
+      "first": 24,
+      "id": "rummage"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 29,
+      "id": "smoke"
+    },
+    {
+      "clip": "composed",
+      "count": 5,
+      "first": 35,
+      "id": "wipe"
+    },
+    {
+      "clip": "composed",
+      "count": 2,
+      "first": 40,
+      "id": "lean"
+    },
+    {
+      "clip": "composed",
+      "count": 4,
+      "first": 42,
+      "id": "startle"
+    },
+    {
+      "clip": "run",
+      "count": 8,
+      "first": 46,
+      "id": "run"
+    },
+    {
+      "clip": "composed",
+      "count": 3,
+      "first": 54,
+      "id": "alarm"
+    },
+    {
+      "clip": "composed",
+      "count": 5,
+      "first": 57,
+      "id": "hide"
+    },
+    {
+      "clip": "hit",
+      "count": 2,
+      "first": 62,
+      "id": "hit"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "columns": 32,
+  "config": "res://bake/sprite/dock_worker_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 64,
+  "model": "res://art/characters/dock_worker/source/dock_worker.glb",
+  "model_height": 0.98059093952179,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    42,
+    69
+  ],
+  "pixel_cell": 84,
+  "sheet_rows": 2,
+  "smooth_cell": 336
+}

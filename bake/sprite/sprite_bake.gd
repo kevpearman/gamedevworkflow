@@ -23,6 +23,7 @@ extends Node
 ##       --rendering-driver opengl3 res://bake/sprite/sprite_bake.tscn
 
 const DEFAULT_CONFIG := "res://bake/sprite/bake_config.json"
+const GLOW_SHADER := "res://shaders/glow_mask.gdshader"
 const NORMAL_SHADER := "res://shaders/view_normal.gdshader"
 
 var cfg: Dictionary
@@ -71,6 +72,7 @@ func _run() -> void:
 			colour.append(await _grab())
 			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
 		for anim in cfg["animations"]:
+			_show_held(anim["id"])
 			if anim.has("poses"):
 				for pose in anim["poses"]:
 					_pose(pose["clip"], pose["t"], pose)
@@ -92,9 +94,18 @@ func _run() -> void:
 	var normal := []
 	for s in shots:
 		_face(s["dir"])
+		_show_held(s["id"])
 		_pose(s["clip"], s["t"], s.get("pose", {}))
 		normal.append(await _grab())
-	_write(shots, colour, normal, m)
+	var glow := []
+	if cfg.get("glow", false):
+		_swap_to_glow()
+		for s in shots:
+			_face(s["dir"])
+			_show_held(s["id"])
+			_pose(s["clip"], s["t"], s.get("pose", {}))
+			glow.append(await _grab())
+	_write(shots, colour, normal, glow, m)
 	get_tree().quit()
 
 # --- scene ----------------------------------------------------------------------
@@ -151,6 +162,12 @@ func _load_model() -> void:
 	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"]))
 	var sk := _model.find_children("*", "Skeleton3D", true, false)
 	var aps := _model.find_children("*", "AnimationPlayer", true, false)
+	if not sk.is_empty() and aps.is_empty() and cfg.has("extra_clips"):
+		# Rigged but exported without clips: they all come from "extra_clips".
+		var ap := AnimationPlayer.new()
+		ap.add_animation_library(&"", AnimationLibrary.new())
+		_model.add_child(ap)
+		aps = [ap]
 	if sk.is_empty() or aps.is_empty():
 		assert(cfg["animations"].is_empty(), "model has no rig/clips but the config lists animations")
 		print("sprite_bake: model %s, static prop" % src)
@@ -186,7 +203,8 @@ func _add_extra_clips() -> void:
 
 ## "attach": a held weapon. Placed every frame from the hands: grip at the
 ## right hand, barrel along right hand -> left hand (a two-handed hold), so it
-## follows any retargeted clip without per-bone offsets.
+## follows any retargeted clip without per-bone offsets. "placeholder_box" is
+## carried between the hands instead, and "only" lists the animations that hold it.
 var _gun: Node3D
 var _hand_r := -1
 var _hand_l := -1
@@ -200,10 +218,32 @@ func _attach_gun(m: Dictionary) -> void:
 	var k := float(m["height"]) / 1.8          # metres -> model units
 	if at.get("model", "placeholder_smg") == "placeholder_smg":
 		_gun = _placeholder_smg()
+	elif at["model"] == "placeholder_box":
+		_gun = _placeholder_box()
 	else:
 		_gun = (load(at["model"]) as PackedScene).instantiate()
 	_gun.scale = Vector3.ONE * k * float(at.get("scale", 1.0))
 	_vp.add_child(_gun)
+
+func _show_held(id: String) -> void:
+	if _gun != null:
+		_gun.visible = id in cfg["attach"].get("only", [id])
+
+static func _placeholder_box() -> Node3D:
+	var root := Node3D.new()
+	for b in [[Vector3(0.36, 0.3, 0.46), Vector3.ZERO, Color("8a6238")],      # card
+			[Vector3(0.07, 0.304, 0.464), Vector3.ZERO, Color("c2a878")]]:    # tape
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = b[2]
+		mat.roughness = 0.9
+		var bm := BoxMesh.new()
+		bm.size = b[0]
+		bm.material = mat
+		var mi := MeshInstance3D.new()
+		mi.mesh = bm
+		mi.position = b[1]
+		root.add_child(mi)
+	return root
 
 static func _placeholder_smg() -> Node3D:
 	var root := Node3D.new()
@@ -243,8 +283,9 @@ func _place_gun() -> void:
 	if dir.length() < 0.001:
 		return
 	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
-	_gun.global_position = r
-	_gun.look_at(r + dir, up)
+	var at := (r + l) / 2.0 if cfg["attach"]["model"] == "placeholder_box" else r
+	_gun.global_position = at
+	_gun.look_at(at + dir, up)
 
 ## Rest-pose bounds of every mesh, in world space.
 func _measure() -> Dictionary:
@@ -373,27 +414,48 @@ func _swap_to_normals() -> void:
 
 # --- output ---------------------------------------------------------------------
 
-func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
+## "glow": true adds a sheet of just the model's lit cyan parts, at half size.
+func _swap_to_glow() -> void:
+	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
+	if _gun != null:
+		meshes += _gun.find_children("*", "MeshInstance3D", true, false)
+	for mi: MeshInstance3D in meshes:
+		mi.material_override = null
+		var from := mi.get_active_material(0) as BaseMaterial3D
+		var mat := ShaderMaterial.new()
+		mat.shader = load(GLOW_SHADER)
+		mat.set_shader_parameter("tint", from.albedo_color)
+		if from.albedo_texture != null:
+			mat.set_shader_parameter("albedo", from.albedo_texture)
+		mi.material_override = mat
+
+func _write(shots: Array, colour: Array, normal: Array, glow: Array, m: Dictionary) -> void:
 	var cell: int = cfg["cell"]
 	var ss: int = cfg["supersample"]
 	var sm: int = cfg["smooth_scale"]
 	var post := SpritePost.new(cfg["palette"])
 	var n := shots.size() / _dirs          # frames per facing = sheet columns
-	var rows := _dirs
+	# "sheet_rows": each facing wraps over this many rows, when one would be too wide.
+	var wrap := int(cfg.get("sheet_rows", 1))
+	var cols := ceili(n / float(wrap))
+	var rows := _dirs * wrap
 	var sheets := {
-		"pixel": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
-		"pixel_normal": Image.create(cell * n, cell * rows, false, Image.FORMAT_RGBA8),
-		"smooth": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
-		"smooth_normal": Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8),
+		"pixel": Image.create(cell * cols, cell * rows, false, Image.FORMAT_RGBA8),
+		"pixel_normal": Image.create(cell * cols, cell * rows, false, Image.FORMAT_RGBA8),
+		"smooth": Image.create(cell * sm * cols, cell * sm * rows, false, Image.FORMAT_RGBA8),
+		"smooth_normal": Image.create(cell * sm * cols, cell * sm * rows, false, Image.FORMAT_RGBA8),
 	}
 	# Review variants of the smooth sheet: palette-graded and ungraded colour.
 	# Not checked by the test; they exist to compare against the full snap.
 	var grades: Array = cfg.get("smooth_variants", [])
 	for g in grades:
-		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * n, cell * sm * rows, false, Image.FORMAT_RGBA8)
+		sheets["smooth_grade%02d" % int(round(float(g) * 100))] = Image.create(cell * sm * cols, cell * sm * rows, false, Image.FORMAT_RGBA8)
+	var half := cell * sm / 2
+	if not glow.is_empty():
+		sheets["smooth_glow"] = Image.create(half * cols, half * rows, false, Image.FORMAT_RGBA8)
 	for k in shots.size():
-		var i := k % n
-		var row := k / n
+		var i := (k % n) % cols
+		var row := (k / n) * wrap + (k % n) / cols
 		var px := post.to_pixel(colour[k], ss, float(cfg["pixel_coverage"]))
 		var smo := post.to_smooth(colour[k], ss / sm)
 		for g in grades:
@@ -406,6 +468,9 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 			Rect2i(0, 0, cell, cell), Vector2i(i * cell, row * cell))
 		sheets["smooth_normal"].blit_rect(SpritePost.normals_down(normal[k], smo),
 			Rect2i(0, 0, cell * sm, cell * sm), Vector2i(i * cell * sm, row * cell * sm))
+	for k in glow.size():
+		glow[k].resize(half, half, Image.INTERPOLATE_TRILINEAR)
+		sheets["smooth_glow"].blit_rect(glow[k], Rect2i(0, 0, half, half), Vector2i((k % n) % cols, (k / n) * wrap + (k % n) / cols) * half)
 	var out_dir: String = cfg["out_dir"]
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var files := {}
@@ -427,6 +492,8 @@ func _write(shots: Array, colour: Array, normal: Array, m: Dictionary) -> void:
 		"model": cfg["model"],
 		"config": config_path(),
 		"frames": n,
+		"columns": cols,
+		"sheet_rows": wrap,
 		"directions": _dirs,
 		"camera_elevation_deg": cfg["camera_elevation_deg"],
 		"animations": ranges,

@@ -6,7 +6,7 @@ extends CharacterBody2D
 ## and a dash that crosses pits and low barriers. Units are 1080p pixels; the
 ## character is drawn ~190 px tall to match the baked-sprite target.
 ##
-## Visuals: the Tripo courier (a stand-in) baked at 8 facings with the action
+## Visuals: the work-frame Shell (Kev's Tripo model) baked at 8 facings with the action
 ## set in bake/sprite/player_topdown.json. A new model needs only a re-bake.
 ## If the bake is missing, a placeholder is drawn in code instead.
 
@@ -42,8 +42,14 @@ var friction := 5200.0
 ## Mixamo root motion (1 m is about 105 px).
 const CLIP_RATE := {
 	"idle": [1.3, 0.0], "run": [10.9, 305.0], "strafer": [12.0, 333.0], "strafel": [15.0, 284.0],
-	"fire": [11.0, 0.0], "hit": [8.0, 0.0], "death": [8.0, 0.0],
+	"fire": [11.0, 0.0], "hit": [8.0, 0.0],
+	"fall_back": [9.0, 0.0], "fall_fold": [8.0, 0.0], "fall_forward": [9.0, 0.0],
 }
+## Seconds each short move shows for. They only dress what the body is already
+## doing: firing, striking or being hit cuts them off, and none delays a press.
+const RISE_TIME := 0.2                 # out of the roll, back on his feet
+const START_TIME := 0.1                # pushing off from standing
+const SETTLE_TIME := 0.24              # weight rocking back after a stop
 @export var max_hp := 5
 @export var fire_gap := 0.16           # seconds between shots
 @export var shot_spread := 0.05        # radians, either side
@@ -56,10 +62,15 @@ const CLIP_RATE := {
 @export var strike_reach := 125.0      # feet to feet
 
 var body: Sprite2D                 # the sheet, lit by 2D lights
+var glow: Sprite2D                 # his cyan lights, which shine in the dark
 var clip := "idle"
+var _per_facing := 0               # frames per facing, padding included
 var _clip_first := {}
 var _clip_count := {}
 var _anim_t := 0.0                 # frames into the clip
+## The fall sheet's textures, loaded up front and held. Loading them at the
+## moment of death stalled the game for several frames, right on the kill.
+var _fall_textures: Array[Texture2D] = []
 
 var state: State = State.FREE
 var aim := Vector2.RIGHT
@@ -96,6 +107,10 @@ var _squash := 0.0
 var _was_moving := false
 var _hurt_pose := 0.0        # seconds left of the flinch
 var _last_step := -1
+var _rise := 0.0
+var _start := 0.0
+var _settle := 0.0
+var _death_clip := "fall_back"
 
 func _ready() -> void:
 	add_to_group("player")
@@ -136,7 +151,16 @@ func _build_sprite() -> void:
 	body.scale = Vector2.ONE * sprite_scale
 	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(body)
+	glow = Sprite2D.new()              # a child, so it leans and squashes with him
+	glow.centered = false
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	glow.material = m
+	glow.self_modulate = Color(1.8, 1.8, 1.8)
+	body.add_child(glow)
 	_load_sheet(sprite_dir)
+	_fall_textures = SliceEnemy.sheet_textures(fall_dir)
 
 func _load_sheet(dir: String) -> void:
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "sheet_meta.json"))
@@ -145,9 +169,18 @@ func _load_sheet(dir: String) -> void:
 	ct.normal_texture = load(dir + meta["files"]["smooth_normal"])
 	body.texture = ct
 	body.frame = 0                    # sheets differ in size: keep it in range
-	body.hframes = int(meta["frames"])
-	body.vframes = int(meta["directions"])
+	body.hframes = int(meta["columns"])
+	body.vframes = int(meta["directions"]) * int(meta["sheet_rows"])
+	_per_facing = body.hframes * int(meta["sheet_rows"])
 	body.offset = -Vector2(meta["pivot"][0], meta["pivot"][1]) * (int(meta["smooth_cell"]) / int(meta["pixel_cell"]))
+	glow.visible = meta["files"].has("smooth_glow")
+	if glow.visible:
+		glow.texture = load(dir + meta["files"]["smooth_glow"])
+		glow.frame = 0
+		glow.hframes = body.hframes
+		glow.vframes = body.vframes
+		glow.scale = Vector2.ONE * 2.0      # baked at half size
+		glow.offset = body.offset / 2.0
 	_clip_first.clear()
 	_clip_count.clear()
 	for a in meta["animations"]:
@@ -163,29 +196,39 @@ func _animate(delta: float) -> void:
 	var fixed := -1                   # composed poses: the frame to show
 	match state:
 		State.DEAD:
-			id = "death"
+			id = _death_clip
 		State.STRIKE:
 			id = "strike"
 			fixed = _strike_frame()
 		State.DASH:
 			id = "dash"
-			fixed = 0 if _dash_left > dash_time * 0.5 else 1
+			fixed = _through(_dash_left, dash_time, id)
 		_:
 			if _hurt_pose > 0.0:
 				id = "hit"
+			elif _rise > 0.0 and _slow <= 0.0:
+				id = "rise"
+				fixed = _through(_rise, RISE_TIME, id)
 			elif v > 20.0 and not _was_moving:
 				id = "skid"
-				fixed = 0
+				fixed = 0 if v > speed * 0.5 else 1
+				_settle = SETTLE_TIME
 			elif v > 20.0:
 				# Screen y is down, so a positive cross product is his right.
 				var side := face.cross(velocity / v)
 				id = "run" if absf(side) < 0.6 else ("strafer" if side > 0.0 else "strafel")
+				if _start > 0.0 and id == "run" and face.dot(velocity) > 0.0:
+					id = "start"
+					fixed = _through(_start, START_TIME, id)
 			elif _slow > 0.0:
 				id = "fire"
+			elif _settle > 0.0:
+				id = "settle"
+				fixed = _through(_settle, SETTLE_TIME, id)
 	if id != clip:
 		# keep the stride when switching between moving clips
 		if CLIP_RATE.get(id, [0, 0])[1] == 0.0 or CLIP_RATE.get(clip, [0, 0])[1] == 0.0:
-			_anim_t = 3.0 if id == "death" else 0.0
+			_anim_t = 0.0
 			_last_step = -1
 		clip = id
 	var n: int = _clip_count[id]
@@ -198,15 +241,21 @@ func _animate(delta: float) -> void:
 			if face.dot(velocity) < -0.3 * v:
 				k = -k                # backing off: run the cycle in reverse
 		_anim_t += delta * float(rate[0]) * k
-		i = mini(int(_anim_t), n - 1) if id in ["hit", "death"] else posmod(floori(_anim_t), n)
-	body.frame = facing8() * body.hframes + int(_clip_first[id]) + i
+		i = mini(int(_anim_t), n - 1) if id == "hit" or state == State.DEAD else posmod(floori(_anim_t), n)
+	body.frame = facing8() * _per_facing + int(_clip_first[id]) + i
+	glow.frame = body.frame
+
+## The frame of a composed clip when `left` of its `total` seconds remain.
+func _through(left: float, total: float, id: String) -> int:
+	var n: int = _clip_count[id]
+	return clampi(int((1.0 - left / total) * n), 0, n - 1)
 
 ## Wound back until contact, then the swing, the follow-through and recovery.
 func _strike_frame() -> int:
 	if not _struck:
 		return 0 if _strike_t < strike_windup * 0.4 else 1
 	var since := _strike_t - strike_windup
-	return 2 if since < 0.05 else (3 if since < 0.16 else 4)
+	return 2 if since < 0.04 else (3 if since < 0.13 else (4 if since < 0.2 else 5))
 
 func _process(delta: float) -> void:
 	_weigh_body(delta)
@@ -249,6 +298,9 @@ func _physics_process(delta: float) -> void:
 	_strike_left = maxf(0.0, _strike_left - delta)
 	_slow = maxf(0.0, _slow - delta)
 	_hurt_pose = maxf(0.0, _hurt_pose - delta)
+	_rise = maxf(0.0, _rise - delta)
+	_start = maxf(0.0, _start - delta)
+	_settle = maxf(0.0, _settle - delta)
 	_update_aim()
 	_aim_hold = maxf(0.0, _aim_hold - delta)
 	_update_face()
@@ -295,8 +347,13 @@ func _free(delta: float) -> void:
 	if _was_moving and not moving and velocity.length() > speed * 0.7:
 		SliceFx.sound("skid", global_position, -4.0)
 		SliceFx.dust(global_position, velocity.normalized(), 2.0)
+	if moving and not _was_moving and velocity.length() < 60.0:
+		_start = START_TIME
 	_was_moving = moving
 	if moving:
+		_settle = 0.0
+		if velocity.dot(_dash_dir) < 0.0:
+			_rise = 0.0                   # already heading back the other way
 		velocity = velocity.move_toward(dir.limit_length(1.0) * top, accel * delta)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
@@ -425,7 +482,8 @@ func hit(dmg: int, dir: Vector2) -> void:
 		state = State.DEAD
 		velocity = Vector2.ZERO
 		_trail.clear()
-		face = dir.rotated(PI / 2.0)      # the clip falls to his left: along the blow
+		_death_clip = SliceEnemy.fall_clip(face, dir, randf() < 0.5)
+		face = SliceEnemy.fall_face(_death_clip, dir)
 		if body != null and FileAccess.file_exists(fall_dir + "sheet_meta.json"):
 			_load_sheet(fall_dir)
 			_animate(0.0)
@@ -454,6 +512,7 @@ func _dash(delta: float) -> void:
 	if _dash_left <= 0.0:
 		state = State.FREE
 		_cooldown_left = dash_cooldown
+		_rise = RISE_TIME
 		velocity = _dash_dir * speed      # carry momentum out of the dash
 		collision_mask = LAYER_WORLD | LAYER_LOW | LAYER_ENEMY
 		_resolve_low_overlap()
@@ -543,6 +602,8 @@ func _update_face() -> void:
 		face = _strike_dir
 	elif _aim_hold > 0.0:
 		face = aim
+	elif _rise > 0.0 and state == State.FREE:
+		face = _dash_dir
 	elif state == State.FREE and velocity.length() > 20.0:
 		face = velocity.normalized()
 	elif state == State.FREE:

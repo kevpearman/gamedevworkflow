@@ -1,0 +1,46 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 0,
+      "id": "fall_back"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 6,
+      "id": "fall_fold"
+    },
+    {
+      "clip": "composed",
+      "count": 6,
+      "first": 12,
+      "id": "fall_forward"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "columns": 18,
+  "config": "res://bake/sprite/dock_worker_fall_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 18,
+  "model": "res://art/characters/dock_worker/source/dock_worker.glb",
+  "model_height": 0.98059093952179,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    52,
+    72
+  ],
+  "pixel_cell": 104,
+  "sheet_rows": 1,
+  "smooth_cell": 416
+}
