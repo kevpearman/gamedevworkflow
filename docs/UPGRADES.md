@@ -65,7 +65,7 @@ Rough simulation, using the same guesses as section 6:
 | Player | First win on one life | With the spare | Chance of winning with a full van: one life | With the spare |
 |---|---|---|---|---|
 | Weaker | run 28 | run 23 | 35% | 56% |
-| Average | run 20 | run 16 | 58% | 79% |
+| Average | run 20 | run 17 | 58% | 79% |
 | Strong | run 13 | run 11 | 79% | 93% |
 
 These rates don't include the last-second restart proposed in `RUN-GAMEPLAY.md`
@@ -161,7 +161,7 @@ you'd normally skip.
 
 ![The van upgrade tree](van-upgrade-tree.png)
 
-Five stations and 32 upgrades. Owners follow the `TEAM.md` draft. You start
+Five stations and 34 upgrades. Owners follow the `TEAM.md` draft. You start
 with the Rig, Bench and Mast. Beating the zone 1 boss brings Boyle and the
 Locker. Sparing the freight staff brings Teo and the Board. Two tier 1 upgrades
 at a station open its tier 2. Tier 3 also needs a **part** found in the tower, so money alone can't finish the
@@ -173,7 +173,9 @@ tree.
 |---|---|---|---|---|
 | 1 | Bandwidth I | +1 bandwidth |  | 40 |
 | 1 | Quiet hands | Big hacks add half as much trace |  | 90 |
+| 1 | Corner eye | While you ride a machine, a small picture shows what your body sees |  | 60 |
 | 2 | Bandwidth II | +1 bandwidth |  | 110 |
+| 2 | Tripwire | An alert sounds when a guard finds your body |  | 120 |
 | 2 | Old login | First hack on each floor is free | Touch login: your first strike in each room also hacks what it hits | 140 |
 | 3 | Second program | Carry two programs, not one |  | 200 |
 | 3 | Bandwidth III | +1 bandwidth |  | 240 |
@@ -223,6 +225,20 @@ tree.
 | 2 | Standing order | Black market 15% cheaper |  | 110 |
 | 3 | Same again | Keep last run's floor layouts, for 30% less pay |  | 180 |
 | 3 | Finder's fee | +15% paydata |  | 240 |
+
+### Warnings while you ride a machine
+
+**Kev (24 Dec):** the starting rule is no warning at all when a guard finds the body
+you left behind. That may be too harsh, so he wants a warning available as an
+upgrade, as an option to test. It's two steps at the Rig:
+
+- **Corner eye** (tier 1): a small picture of what your body sees. You still have to
+  notice the danger yourself. It's cheap, so a new player can have it by run 2.
+- **Tripwire** (tier 2): an alert the moment a guard finds you.
+
+**What to test:** play with neither, then one, then both. If most early runs end
+with a body nobody saw being shot, make Corner eye free from the start. If Tripwire
+takes away the tension, cut it.
 
 ### The melee side
 
@@ -457,7 +473,7 @@ pool is small and solid, blueprints replace weak items where they can, and
 | 6-10 | Frame bought. Teo and the Board, Oona and Headcount, then Ghost or Badge |
 | 11-16 | Zone 3 regularly. Three or four chassis in the rolls |
 | ~20 | First win for an average player |
-| ~36 | Tree full, and the true ending |
+| ~37 | Tree full, and the true ending |
 
 **The promise:** every run ends with something new, big or small.
 
@@ -470,12 +486,12 @@ level, 7 floors, guessed pay per floor and chance of clearing each one).
 
 | Player | First win | Tree full | Upgrades after 10 runs |
 |---|---|---|---|
-| Weaker | run 28 | run 46 | 6 of 32 |
-| Average | run 20 | run 35 | 8 of 32 |
-| Strong | run 13 | run 27 | 10 of 32 |
+| Weaker | run 28 | run 48 | 6 of 34 |
+| Average | run 20 | run 37 | 8 of 34 |
+| Strong | run 13 | run 28 | 11 of 34 |
 
 These are for one life. Buying *Spare body* early brings an average player's
-first win forward to about run 16.
+first win forward to about run 17.
 
 A second pass added rescues, assuming the person you need turns up in 70% of the
 runs that get far enough. That's where the finishing lines in section 7 come from.
@@ -494,9 +510,9 @@ There are three finishing lines, each optional after the one before:
 
 | Finish | What it takes | Average player |
 |---|---|---|
-| **First win** | Beat Crane once | about run 20 (16 with the spare) |
-| **True ending** | Bring out the other eight, then win again | about run 36 (29) |
-| **Everyone out** | Cross all sixty names off | about run 55 (46) |
+| **First win** | Beat Crane once | about run 20 (17 with the spare) |
+| **True ending** | Bring out the other eight, then win again | about run 37 (29) |
+| **Everyone out** | Cross all sixty names off | about run 56 (47) |
 
 The true ending lands at about the same time as a full upgrade tree, so money
 and story run out together. After that the list takes over as the reason to play.
