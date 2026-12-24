@@ -421,8 +421,9 @@ they need.
    us clear of Altered Carbon's sleeves. The Model Employee is the one attempt,
    and it's a disaster.
 2. **Bodies are tools.** Nobody lives in them, so losing one is never a death.
-   `TEAM.md` proposes one exception, Stray: an empty body that gets up as someone
-   new. It isn't a copy, so rule 1 still holds. Kev decides whether it stays.
+   There's one exception, Stray (`TEAM.md`): an empty body that gets up as someone
+   new. They aren't a copy, so rule 1 still holds. Kev is keeping them in for now
+   (24 Dec), and decides what form they take when that part of the game is built.
 3. **A copy is a person, and a separate one.** Only the company pretends otherwise.
 4. **Not noir.** Night-shift workers pulling a rescue: tired, warm, funny, a bit
    frightened, and briefly magnificent.
