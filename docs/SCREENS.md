@@ -1,7 +1,9 @@
-# Screens and portraits: first draft (24 Dec 2026)
+# Screens and portraits: second draft (24 Dec 2026)
 
-**Status:** everything here is PROPOSED for Kev, unless marked DECIDED. Names, numbers
-and sample text are placeholders.
+**Status:** Kev likes the layouts (24 Dec). He turned down the first look as too blocky
+and PowerPoint-like, and asked for portraits made from 3D models, like the guards. This
+draft keeps the layouts and changes the look. The rest is PROPOSED unless marked DECIDED.
+Names, numbers and sample text are placeholders.
 
 This doc owns how information is shown: the in-run display, the calls, the van, the
 menus and the portraits. What the information *is* belongs to `RUN-GAMEPLAY.md`,
@@ -9,7 +11,7 @@ menus and the portraits. What the information *is* belongs to `RUN-GAMEPLAY.md`,
 
 **Clickable version:** https://claude.ai/artifact/3ZXvxej1r7P2ffsSr4Cyvo (private to Kev).
 The pictures below are the same screens, at 1920x1080. The rooms are real frames from
-the game. The van, the drone and the faces are stand-ins.
+the game. The panels, the van and the faces are 3D models, rendered and lit.
 
 ---
 
@@ -40,7 +42,7 @@ the game. The van, the drone and the faces are stand-ins.
 
 - **Trace is four blocks**, one per level: Quiet, Alert, Lockdown, Hunters. The current
   level is written beside them.
-- **Health is slanted blocks and bandwidth is rising bars**, like phone signal. Different
+- **Health is a row of wide lamps and bandwidth is rising tubes**, like phone signal. Different
   shapes, so nobody has to tell amber from cyan.
 - **Doors sit in the middle of each wall,** so nothing permanent goes there.
 - Scrip, paydata and mods live on the pause screen. They show for 2 seconds when they change.
@@ -129,7 +131,7 @@ All five stations share this layout. Each tier says in words what opens it.
 
 ![Headcount](screens/06-headcount.jpg)
 
-The one bright screen in the game, because it's the company's software. Tidbits sit
+One big company monitor filling the screen, because it's the company's software. Tidbits sit
 under the review as three blanked-out lines, for named characters only.
 
 ### Title and end of a run
@@ -142,19 +144,36 @@ which keeps the promise in `UPGRADES.md` section 6. One button goes straight to 
 
 ## 5. Look
 
+**Everything on screen is a thing you could touch.** Menus are hardware bolted to the
+van's wall: monitors, worn metal plates, paper tags, tape labels and backlit buttons,
+under one warm lamp. No flat rectangles.
+
+| It is | Used for |
+|---|---|
+| **A monitor** | Faces, maps, Headcount |
+| **Paper, held by tape or a clip** | Details, notes, totals, what a body is like |
+| **A metal plate with a lamp** | An upgrade. A cream lamp means fitted, amber means you can buy it, dark means locked |
+| **A lit amber button** | The main thing to press |
+| **Lamps and tubes in a strip** | Health, bandwidth and trace during a run |
+
+**How it's made:** each panel is modelled in Blender at its exact place on screen,
+rendered once and used as a picture. The game draws the words on top, so text stays
+sharp and can be resized or translated. Lamps and buttons will need on and off versions.
+The scripts are in `screens/source/`, and the greyscale faces are in `screens/portraits/`.
+
 **Colours** come from the 16 in `ART-DIRECTION.md`, with **one addition: phosphor green
 `#7FD48A`, used only for the copies.**
 
 | Colour | Means |
 |---|---|
-| Amber `#F2B866` | You, the crew, the thing to press |
+| Amber `#F2B866` | You, the crew, what's selected, the thing to press |
 | Cyan `#3FC6D6` | The company, and hacking into it |
 | Green `#7FD48A` | The copies |
 | Red `#E0384A` | Danger only |
-| Cream `#FFE9C2` | Reading text, and the outline of what's selected |
+| Cream `#FFE9C2` | Reading text on metal. On paper, text is dark brown ink |
 
-**Never colour alone.** Crew portraits have slightly rounded corners, the company's are
-square and the copies' are very round, like an old screen.
+**Never colour alone.** Every portrait has the name written beside it, and the company's
+own screens use a typewriter-style font.
 
 **Fonts,** both free to ship under the SIL Open Font License: IBM Plex Sans Condensed for
 nearly everything, IBM Plex Mono for company screens and clocks.
@@ -171,55 +190,80 @@ press for hacking, and rebinding. Button pictures change with the device in use.
 
 ![Portraits](screens/14-portraits.jpg)
 
-**Every face is made once in greyscale. The game adds the colour, scan lines and glow.**
-So one picture works in any colour, and faces made at different times still match.
+**Every face is a 3D head, lit by the same three lights as the guard.** It's rendered
+once in greyscale, and the game adds the colour, scan lines and glow. So everyone
+matches, and one picture works in any colour.
 
-- **Size:** 720x840, head and shoulders, light from the upper left, eyes about 45% down.
-  Shown at about 540x600 in a call and 120x136 in a run.
-- **Set:** neutral, talking, concerned, grim, smirk. Talking swaps with neutral.
-- **Guards come from their 3D models,** so any enemy we've built can be on a call for free.
+- **Size:** 720x840, head and shoulders, light from the upper left. Shown at about 520x580
+  in a call and 120x136 in a run.
+- **Set:** neutral, talking, concerned, grim, smirk. It's the same head each time, so the
+  face never drifts between expressions.
+- **Dayshift is Pell's own head,** made younger, with different hair and clothes.
+- **Guards and Shells** use the models already in the game.
 
-### Which style: open, for Kev
+### The two routes
 
-| | A. Flat and graphic (recommended) | B. Painted and realistic |
+| | A. 3D models only (recommended) | B. 3D model, then an image generator |
 |---|---|---|
-| Looks like | The mock-ups | The draft prompt in `CHARACTERS.md` |
-| Made by | Claude, from `screens/source/portraits.py` | Kev, in an image generator |
-| Reads at 120 px | Yes | Needs care |
-| Same face, five expressions | Exact | The hard part |
+| **State** | Working: ten people, the guard and the Shell | Not tried. Claude has no image generator here |
+| **Looks like** | The picture above: clean, a bit smooth, like the guards | More skin, hair and cloth detail |
+| **Tripo credits** | 0 | 0, plus whatever the image generator charges |
+| **Same face, five expressions** | Exact | Each picture can drift, so each needs checking |
+| **A new person** | A few lines of settings and about a minute to render | The same, then a generator pass for each expression |
 
-### Who, and when
+**Why A:** it already matches the guards, costs nothing and stays consistent. B can be
+added later to any face without redoing work, because A's picture is what it starts from.
 
-| When | Faces |
-|---|---|
-| **First playable** | Pell, Dayshift, Mags, Quill, Moss, a guard (from the model) |
-| **With zone 1 finished** | Boyle, Teo |
-| **Offices** | Oona, Halina, Joan, Kit |
-| **R&D and up** | Femi, Marchetti (one face, used three times), Stray, Percival, Crane |
-| **The other fifty-one** | A few heads with swapped hair, glasses and clothes |
+**Making the heads in Tripo isn't worth it.** Our 10k-polygon characters are too coarse for
+a close-up, so each person would need a separate head model: about 60 credits each at the
+HighDetail setting, so **about 960 credits for 16 faces**. They also come without a movable
+face, so there'd be no expressions.
 
-### Prompts, if Kev picks B
+### To try route B on one face
 
-**Use this first part every time,** then add a person:
+1. Take `game-design/portrait-bases/pell_neutral.png` from the project files.
+2. Give it to an image generator that accepts a starting picture, with a low change
+   strength (about 30%).
+3. Use this prompt, plus the person's line below:
 
-> Head-and-shoulders portrait, three-quarters to camera, plain near-black background.
-> Black and white, strong single light from the upper left, right half of the face in
-> shadow. Painterly realism with broad, simple shapes that stay readable when very small.
-> 1980s retro-futurist, worn and practical, no holograms. Neutral expression. No text.
+> Keep this exact face, pose, clothes and lighting. Turn it into a painterly realistic
+> portrait: real skin texture, individual hairs, woven cloth, worn metal. Black and white,
+> plain near-black background, one strong light from the upper left. 1980s, no holograms,
+> no text.
 
 | Person | Add |
 |---|---|
-| **Pell** | A man in his fifties, wire-frame glasses, two small chrome sockets at the temple with a cable plugged in, worn knit cardigan over a work shirt, receding hair, tired sharp eyes, light stubble |
-| **Dayshift** | The same man eleven years younger, fuller dark hair, wire-frame glasses, pressed white shirt and tie, staff badge, telephone headset, hopeful look. Use Pell's picture as the reference |
-| **Mags** | A woman in her sixties, short grey hair, weathered brown skin, faded transit-company jacket, one earpiece, reading glasses pushed up on her head, faintly amused |
-| **Quill** | A slim, androgynous surgeon in their late thirties, shaved head, magnifier lens on a headband, stained apron over an old hospital top, dark circles under the eyes |
-| **Moss** | A stout dock foreman in his late fifties, woollen hat, high-collared work jacket, pencil behind the ear, looking off to one side as if for a late lorry |
-| **Teo** | A man in his early twenties, hi-vis vest over a hoodie, ID tag on a lanyard, messy dark hair, glancing sideways |
-| **Boyle** | A heavyset man in his fifties, grey moustache, ear defenders round his neck, work jacket with the logo torn off, offended look |
-| **Joan** | A woman in her forties, early-1980s set hair, telephone operator's headset, blouse with a round collar, knowing half-smile |
+| **Pell** | A man in his fifties, wire-frame glasses, chrome sockets at the temple with a cable, knit cardigan, light stubble, tired sharp eyes |
+| **Dayshift** | The same man eleven years younger, suit, tie and telephone headset, hopeful |
+| **Mags** | A woman in her sixties, short grey hair, weathered brown skin, reading glasses pushed up, one earpiece, faintly amused |
+| **Quill** | A slim, androgynous surgeon in their late thirties, shaved head, magnifier lens on a headband, apron, dark circles under the eyes |
+| **Moss** | A stout dock foreman in his late fifties, woollen hat, pencil behind the ear, looking off to one side |
+| **Teo** | A man in his early twenties, hi-vis vest, lanyard, messy dark hair |
+| **Boyle** | A heavyset man in his fifties, grey moustache, ear defenders, dungarees, offended |
+| **Joan** | A woman in her forties, set hair, operator's headset, striped blouse, knowing half-smile |
 
-For the other expressions, feed the neutral picture back in and ask only for the change:
-"same person, same light and clothes, now worried".
+If the result still looks like Pell, repeat it with `pell_concerned.png`. **The test is
+whether both pictures are clearly the same man.**
+
+### Who, and when
+
+| When | Faces | Modelled |
+|---|---|---|
+| **First playable** | Pell, Dayshift, Mags, Quill, Moss, a guard | All |
+| **With zone 1 finished** | Boyle, Teo | Both |
+| **Offices** | Oona, Halina, Joan, Kit | Oona, Joan |
+| **R&D and up** | Femi, Marchetti (one face, used three times), Stray, Percival, Crane | Crane |
+| **The other fifty-one** | The same heads with different settings, hair and clothes | Not yet |
+
+**Still rough:** clothes come from a small free wardrobe, so Pell's cardigan is really a
+jacket and Moss has no work coat.
+
+### Where the parts come from
+
+Heads, skin, hair and clothes are from the MakeHuman project's public-domain (CC0) data,
+taken from the npm package `ara3d-data` 1.4.0. The desk, lamps, radio and other van props
+are from [Poly Haven](https://polyhaven.com), also CC0. Both can be used in a sold game
+with no credit needed.
 
 ## 7. Build this first
 
@@ -232,5 +276,5 @@ For the other expressions, feed the neutral picture back in and ask only for the
 
 ## 8. Open for Kev
 
-1. Portrait style, A or B (section 6).
+1. Portraits: 3D models only, or test an image generator on top (section 6).
 2. Is it right that you pick stations in the van and don't walk around it?
