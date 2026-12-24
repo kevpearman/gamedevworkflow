@@ -5,17 +5,18 @@ import bpy,numpy as np,portrait as f
 from mathutils import Vector
 PH=REPO+'/art/textures/polyhaven/'; W=lambda x,y,z=0:((x-960)/100,(540-y)/100,z)
 _c={}
-def tex(name,col=(1,1,1),scale=.25,rough=.5,metal=0,val=1,sat=.4,grime=.6,edge=True,key=None):
-    k=(name,col,scale,rough,metal,val,sat,grime)
+BOX_PROJ=False   # True when textures must wrap round upright things as well
+def tex(name,col=(1,1,1),scale=.25,rough=.5,metal=0,val=1,sat=.4,grime=.6,edge=True,key=None,worn=.05):
+    k=(name,col,scale,rough,metal,val,sat,grime,edge,worn)
     if k in _c: return _c[k]
     m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; N=nt.nodes.new; L=nt.links.new; b=nt.nodes['Principled BSDF']
     g=N('ShaderNodeNewGeometry'); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(scale,)*3; mp.inputs['Location'].default_value=(random.random()*5,random.random()*5,0); L(g.outputs['Position'],mp.inputs[0])
-    t=N('ShaderNodeTexImage'); t.image=f.img(PH+f'{name}/{name}_diff_1k.jpg'); L(mp.outputs[0],t.inputs[0]); h=N('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=sat; h.inputs['Value'].default_value=val; L(t.outputs[0],h.inputs['Color'])
+    t=N('ShaderNodeTexImage'); t.image=f.img(PH+f'{name}/{name}_diff_1k.jpg'); L(mp.outputs[0],t.inputs[0]); t.projection='BOX' if BOX_PROJ else 'FLAT'; t.projection_blend=.2; h=N('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=sat; h.inputs['Value'].default_value=val; L(t.outputs[0],h.inputs['Color'])
     mu=N('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1; L(h.outputs[0],mu.inputs[6]); mu.inputs[7].default_value=(*col,1)
     n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.55; n.inputs['Detail'].default_value=8; n.inputs['Roughness'].default_value=.68; L(g.outputs['Position'],n.inputs['Vector']); r=N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.62; r.color_ramp.elements[0].color=(1-grime,)*3+(1,); L(n.outputs[0],r.inputs[0])
     m2=N('ShaderNodeMix'); m2.data_type='RGBA'; m2.blend_type='MULTIPLY'; m2.inputs[0].default_value=1; L(mu.outputs[2],m2.inputs[6]); L(r.outputs[0],m2.inputs[7]); out=m2.outputs[2]
     if edge:   # paint worn to bare metal on the corners
-        bv=N('ShaderNodeBevel'); bv.samples=4; bv.inputs[0].default_value=.05; d=N('ShaderNodeVectorMath'); d.operation='DOT_PRODUCT'; L(bv.outputs[0],d.inputs[0]); L(g.outputs['Normal'],d.inputs[1])
+        bv=N('ShaderNodeBevel'); bv.samples=4; bv.inputs[0].default_value=worn; d=N('ShaderNodeVectorMath'); d.operation='DOT_PRODUCT'; L(bv.outputs[0],d.inputs[0]); L(g.outputs['Normal'],d.inputs[1])
         n2=N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=3.2; n2.inputs['Detail'].default_value=6; L(g.outputs['Position'],n2.inputs['Vector']); a=N('ShaderNodeMath'); a.operation='SUBTRACT'; a.inputs[0].default_value=1; L(d.outputs['Value'],a.inputs[1]); q=N('ShaderNodeMath'); q.operation='MULTIPLY'; L(a.outputs[0],q.inputs[0]); L(n2.outputs[0],q.inputs[1]); rr=N('ShaderNodeValToRGB'); rr.color_ramp.elements[0].position=.015; rr.color_ramp.elements[1].position=.06; L(q.outputs[0],rr.inputs[0])
         m3=N('ShaderNodeMix'); m3.data_type='RGBA'; L(rr.outputs[0],m3.inputs[0]); L(out,m3.inputs[6]); m3.inputs[7].default_value=(.42,.37,.31,1); out=m3.outputs[2]
     L(out,b.inputs['Base Color']); b.inputs['Metallic'].default_value=metal; b.inputs['Roughness'].default_value=rough

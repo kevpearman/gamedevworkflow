@@ -1,9 +1,9 @@
 # Screens and portraits: second draft (24 Dec 2026)
 
-**Status:** Kev likes the layouts (24 Dec). He turned down the first look as too blocky
-and PowerPoint-like, and asked for portraits made from 3D models, like the guards. This
-draft keeps the layouts and changes the look. The rest is PROPOSED unless marked DECIDED.
-Names, numbers and sample text are placeholders.
+**Status:** Kev likes the layouts, and says the 3D-model look is good enough for now
+(DECIDED, 24 Dec). He asked for the van in the game's own view, bigger and with decent gear:
+that version is in section 4. The rest is PROPOSED unless marked DECIDED. Names, numbers and
+sample text are placeholders.
 
 This doc owns how information is shown: the in-run display, the calls, the van, the
 menus and the portraits. What the information *is* belongs to `RUN-GAMEPLAY.md`,
@@ -100,19 +100,36 @@ both telephone men.
 
 ![The van](screens/03-van.jpg)
 
-**Proposal: you don't walk around it.** The van is one picture, cut open. Move left and
-right between the stations. It gets you from a lost body to the next run in seconds, and
-needs one background, not a walkable room.
+**DECIDED (Kev, 24 Dec): the van uses the same view as the game, and it's bigger.** The crew
+are breaking into a megacorporation, so it's a serious mobile base, not a small van. It's
+drawn as an old outside-broadcast lorry; the crew still call it "the van".
 
-| Spot | Opens |
-|---|---|
-| **Mast, Rig, Bench, Locker, Board** | That person's upgrades and conversation |
-| **Board** | Also leads, scraps and the job adverts for vacancies |
-| **The list** | The sixty names, and Headcount once Oona is aboard |
-| **The rail** | Pick a body |
+- **Same camera and scale as a run:** 35 degrees down, 128 pixels to the metre. It's about
+  12 m by 6 m inside and fits one screen, so the camera never moves.
+- **Good gear from the start.** Upgrades improve working equipment, they don't fill an empty van.
+  It stays early 80s: glass monitors, tape reels, cables. Cyan light is equipment, amber is people.
 
-It fills up as `TEAM.md` describes: people, rescued copies on small green screens, and
-a barcode on the wall for each lost body. A label glows when there's something new.
+**PROPOSED: you walk Pell around it,** with the same controls as a run. **Tab** goes straight to
+picking a body from anywhere, so a quick restart never needs the walk.
+
+| Spot | What it is | Opens |
+|---|---|---|
+| **Mast** | Mags at the wheel, dish on the roof | Mags's upgrades and conversation |
+| **Rig** | Reclined jack-in couch, video wall, server racks | Rig upgrades |
+| **Bench** | Quill's workbench with a robot arm | Body upgrades |
+| **Bodies** | Three lit charging bays (was "the rail") | Pick a body |
+| **Plan table** | The tower drawn in light (was "the board") | Leads, scraps, job adverts for vacancies |
+| **The list** | The sixty names on the wall | The names, and Headcount once Oona is aboard |
+| **Rescued** | Green monitors, one per copy | Their conversations |
+| **Locker** | Empty until Boyle joins | Weapons |
+
+The sofa end leaves room for more crew. It fills up as `TEAM.md` describes, with a barcode on
+the wall for each lost body. A label glows when there's something new.
+
+**What walking needs:** Pell as a walking sprite, baked like the guard. The first playable can
+start with this picture and jump between spots, then add the walk.
+
+**Not matched yet:** the title screen still shows the smaller van.
 
 ### Pick a body and a voice
 
@@ -201,49 +218,16 @@ matches, and one picture works in any colour.
 - **Dayshift is Pell's own head,** made younger, with different hair and clothes.
 - **Guards and Shells** use the models already in the game.
 
-### The two routes
+### Which models
 
-| | A. 3D models only (recommended) | B. 3D model, then an image generator |
-|---|---|---|
-| **State** | Working: ten people, the guard and the Shell | Not tried. Claude has no image generator here |
-| **Looks like** | The picture above: clean, a bit smooth, like the guards | More skin, hair and cloth detail |
-| **Tripo credits** | 0 | 0, plus whatever the image generator charges |
-| **Same face, five expressions** | Exact | Each picture can drift, so each needs checking |
-| **A new person** | A few lines of settings and about a minute to render | The same, then a generator pass for each expression |
+**DECIDED (Kev, 24 Dec):** these 3D models are good enough for now. Each character gets their
+own Tripo model eventually, and these stand in until then. **Tripo credits go to the game first.**
 
-**Why A:** it already matches the guards, costs nothing and stays consistent. B can be
-added later to any face without redoing work, because A's picture is what it starts from.
+A Tripo character has no movable face, so its portrait would have one expression. Check
+that on the first one before replacing these.
 
-**Making the heads in Tripo isn't worth it.** Our 10k-polygon characters are too coarse for
-a close-up, so each person would need a separate head model: about 60 credits each at the
-HighDetail setting, so **about 960 credits for 16 faces**. They also come without a movable
-face, so there'd be no expressions.
-
-### To try route B on one face
-
-1. Take `game-design/portrait-bases/pell_neutral.png` from the project files.
-2. Give it to an image generator that accepts a starting picture, with a low change
-   strength (about 30%).
-3. Use this prompt, plus the person's line below:
-
-> Keep this exact face, pose, clothes and lighting. Turn it into a painterly realistic
-> portrait: real skin texture, individual hairs, woven cloth, worn metal. Black and white,
-> plain near-black background, one strong light from the upper left. 1980s, no holograms,
-> no text.
-
-| Person | Add |
-|---|---|
-| **Pell** | A man in his fifties, wire-frame glasses, chrome sockets at the temple with a cable, knit cardigan, light stubble, tired sharp eyes |
-| **Dayshift** | The same man eleven years younger, suit, tie and telephone headset, hopeful |
-| **Mags** | A woman in her sixties, short grey hair, weathered brown skin, reading glasses pushed up, one earpiece, faintly amused |
-| **Quill** | A slim, androgynous surgeon in their late thirties, shaved head, magnifier lens on a headband, apron, dark circles under the eyes |
-| **Moss** | A stout dock foreman in his late fifties, woollen hat, pencil behind the ear, looking off to one side |
-| **Teo** | A man in his early twenties, hi-vis vest, lanyard, messy dark hair |
-| **Boyle** | A heavyset man in his fifties, grey moustache, ear defenders, dungarees, offended |
-| **Joan** | A woman in her forties, set hair, operator's headset, striped blouse, knowing half-smile |
-
-If the result still looks like Pell, repeat it with `pell_concerned.png`. **The test is
-whether both pictures are clearly the same man.**
+**Parked:** running the pictures through an image generator for more skin and cloth detail. The
+starting pictures are in `game-design/portrait-bases/` in the project files if it's wanted later.
 
 ### Who, and when
 
@@ -272,9 +256,8 @@ with no credit needed.
 3. The full-screen call, enough for the opening.
 4. Pick a body, with the voice row hidden.
 5. The end-of-run screen.
-6. A plain list for upgrades. The van picture can wait.
+6. The van picture, jumping between spots. Walking comes after.
 
 ## 8. Open for Kev
 
-1. Portraits: 3D models only, or test an image generator on top (section 6).
-2. Is it right that you pick stations in the van and don't walk around it?
+1. Walk Pell around the van, or jump between the spots?
