@@ -1,0 +1,32 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "fall",
+      "count": 8,
+      "first": 0,
+      "id": "death"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "config": "res://bake/sprite/guard_fall_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 8,
+  "model": "res://art/characters/guard/source/guard.glb",
+  "model_height": 0.979492604732513,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    64,
+    81
+  ],
+  "pixel_cell": 128,
+  "smooth_cell": 512
+}
