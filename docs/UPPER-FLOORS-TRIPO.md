@@ -50,7 +50,7 @@ Seen most often, so generate these first.
 |---|---|---|---|
 | 13 | Lab bench with kit | 2.4 x 0.9 x 1.3 | A white laboratory island bench with a steel top, drawers underneath, a rack of glass flasks and test tubes, a microscope and a small instrument with a dial on top, a low shelf along the middle, no stools |
 | 14 | Fume hood | 1.8 x 0.9 x 2.4 | A laboratory fume hood cabinet, white steel housing with a sliding glass front half raised, a lit empty work space inside, a duct pipe out of the top, a small control panel on the side |
-| 15 | Specimen tank | 1.2 x 1.2 x 2.4 | A tall cylindrical glass specimen tank filled with murky cyan liquid, empty, thick steel base with dials and hoses, a heavy steel cap with cables, soft glow from the base |
+| 15 | Specimen tank | 1.2 x 1.2 x 2.4 | A tall cylindrical glass specimen tank filled with murky cyan liquid and nothing else, thick steel base with dials and hoses, a heavy steel cap with cables, soft glow from the base |
 | 16 | Cryo cabinet | 1.0 x 0.9 x 2.1 | A tall laboratory freezer cabinet, brushed steel with a frosted glass door, frost around the seals, a temperature dial with a cyan readout, a heavy lever handle, coolant pipes at the back |
 | 17 | Decon spray arch | 1.6 x 0.8 x 2.4 | A decontamination spray arch, a white steel walk-through frame with rows of small nozzles on the inner sides, clear hoses running up the outside, a drain grate floor plate, a yellow warning stripe |
 | 18 | Body scanner | 2.6 x 1.2 x 1.6 | A medical body scanner, a flat padded bed sliding into a thick ring-shaped housing, off-white plastic, a small control screen on the side of the ring, cables on the floor, empty, longer than it is tall |
