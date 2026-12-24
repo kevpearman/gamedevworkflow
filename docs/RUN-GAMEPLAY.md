@@ -120,7 +120,7 @@ added after this list. New content changes what a button does, never adds one.
   heavy hit in the top zones would delete a 3-health Ghost.
 - **Dash:** 2.9 m, untouchable while it lasts, crosses pits, rails and low cover.
   Already built.
-- **Strike:** one button, no combos to learn. It staggers, cancels a shot being
+- **Strike:** one button, no timing to learn. It staggers, cancels a shot being
   aimed, knocks people into hazards, and is a **silent takedown from behind** on
   anyone who hasn't noticed you. With the right body, weapon and upgrades, it
   carries a whole run (section 5, "Fighting up close").
@@ -128,8 +128,8 @@ added after this list. New content changes what a button does, never adds one.
 ### Body abilities, one per type
 
 `UPGRADES.md` decides how bodies are unlocked and how much health they have.
-This is what each one's ability button does. You choose the gun or melee version
-when you pick the body.
+This is what each one's ability button does. The build you pick decides the version
+(section 5): Blade gets melee, Gun gets gun, and Blade and gun picks either.
 
 
 | Body | Gun version | Melee version | Why you'd pick it |
@@ -228,45 +228,82 @@ tougher health, so skill can always beat numbers:
 
 This comes from the zone only. Vacancies (section 9) still never add health.
 
-### Fighting up close
+### Three ways to build a body
 
-Kev asked for melee versions of the skills (23 Dec). A run can lean on guns, on
-melee, or mix them. `UPGRADES.md` section 4 has the upgrades. Not yet approved.
+**Kev, 24 Dec:** a melee build, a ranged build, "and maybe even one in between". The
+direction is his; the details are proposed. All three hack, dash and use the
+same buttons, and none is locked out of the others' weapons.
+
+| | **Blade** (street samurai) | **Gun** | **Blade and gun** |
+|---|---|---|---|
+| In one line | Never stop moving | Own the room from a good spot | Shoot to open, cut to close |
+| Strike button | A forearm blade, from the first run | The plain shove | A forearm blade |
+| Special rule | **Reflexes:** each blade kill slows the world to 70% for 1.5 s, while you stay at full speed | **Steady:** stand still for half a second and shots bend slightly to the target and hit 25% harder | **Opening:** a target you've shot takes 50% more from your next cut, and a cut refills a third of the sidearm |
+| Good at | Crowds, tight rooms, silence | Heavies, drones, long aisles | Single tough guards, funding hacks |
+| Bad at | Drones, open floor, heavies firing | Being rushed, noise | No standout strength |
+| Loot to want | Long blade, legs and arms mods | Rifle, smart link, head mods | SMG or baton, any mix |
+
+- You pick a build when you pick the body. That sets the ability version (section 4),
+  the special rule and what you start with. The rest comes from what you find.
+- **Blade has to be playable on run 1.** That's why the forearm blade is free and
+  not a lucky find.
+- `UPGRADES.md` decides how builds unlock and improve.
+
+### The street samurai
+
+**Kev, 24 Dec:** melee should feel like a street samurai from cyberpunk and Shadowrun
+tabletop games. That means chrome, speed and a sword, not a brawler. The
+details here are proposed.
+
+- **The look.** Bare metal forearms with a blade that folds out, and a long blade
+  carried on the back. The long blade is a separate model, so the body doesn't
+  need remaking.
+- **Three cuts on one button.** Tap for left, right, then a harder finishing cut that
+  throws the target. No timing to learn, and stopping early is fine.
+- **Draw cut.** Strike during a dash and you end it with a cut through the target.
+- **Cut the bullet.** Strike just as a shot reaches you (0.15 s) and it goes back at
+  whoever fired it. The guard's red laser already tells you when. Missing the moment
+  means taking the hit. It works on single shots, not on a heavy's stream or a rail gun.
+- **Precise, then violent.** The blade's hits are clean: a short freeze, a bright line, a
+  beat of quiet, then the target drops. The axe and the shove are the ones that
+  throw people into walls.
+- **Never called that in the game.** The crew need their own word for it.
 
 **Melee weapons take the found-weapon slot** and never run out. They change what the
 strike button does, so you still have your sidearm on the trigger.
 
 | Weapon | Damage | Swing | Guard | Shield guard | Heavy | What it adds |
 |---|---|---|---|---|---|---|
-| Bare strike | 20 | 0.45 s | 2 hits | 4 hits | 8 hits | Shove |
+| Shove (Gun build) | 20 | 0.45 s | 2 hits | 4 hits | 8 hits | Throws people |
+| **Forearm blade** (built in) | 20, 20, 30 | 0.4 s | 2 | 3 | 7 | Silent. Always there |
+| **Long blade** | 30, 30, 45 | 0.45 s | 2 | 3 | 5 | Reaches further, and a longer moment to cut bullets (0.25 s) |
 | Shock baton | 20 | 0.35 s | 2 | 4 | 8 | Shocks: can't shoot for 1 s |
 | Fire axe | 50 | 0.9 s, 0.3 s wind-up | 1 | 2 | 4 | Breaks shields, locks and glass |
-| Arm blade | 25 | 0.4 s | 2 | 3 | 7 | Silent |
 
-These are zone 1 hits with no upgrades. Each takes about as long to kill as a gun does. Melee's edge is elsewhere:
+These are zone 1 hits with no upgrades. The forearm blade replaces the arm blade that
+used to be found. Each takes about as long to kill as a gun does. Melee's edge is
+elsewhere, and it applies to every build:
 
-- **A melee kill gives 2 bandwidth bars, not 1,** and it counts whoever softened them
-  up. So "shoot twice, then finish by hand" is the best way to fund hacks,
-  which makes mixing worth learning.
+- **A melee kill gives 2 bandwidth bars, not 1,** whoever softened the target up.
 - **A melee kill readies your dash at once.** That's how you cross to the next guard.
 - **The strike steps in for you,** up to 1.5 m towards the nearest enemy you're facing.
   Without this, top-down melee mostly misses and feels bad.
 
 **What keeps it honest:** a swing roots you for its length, though a dash cancels it. Some
-enemies are poor targets up close, so nobody can ignore guns completely:
+enemies are poor targets up close, so even a samurai carries a pistol:
 
 | Enemy | Up close |
 |---|---|
-| Hover drone | In reach only when it dips to shoot |
+| Hover drone | In reach only when it dips to shoot, but you can cut its shots back |
 | Spider mine | Strike kicks it away, still ticking |
 | Shield guard | Strike opens the shield for 1 s. The axe breaks it |
 | Heavy | Can't be staggered while firing. Get round the back |
 | Company Shell | Explodes when it dies. Kill it and dash |
 
-**Cost:** a swing animation per body in eight directions, and three weapon models. Test
-the bare strike on the Courier before making any of it. The project notes chose guns
-first (D8) because melee needs a person to judge the feel, so this one needs Kev's
-hands on it early.
+**Cost:** two cut animations, a finishing cut and a draw cut for each body in eight
+directions, plus three weapon models. Test the three cuts and cutting bullets on one
+body first. The project notes chose guns first (D8) because melee needs a person to
+judge the feel, so this needs Kev's hands on it early.
 
 ## 6. Hacking in a fight
 
@@ -565,7 +602,7 @@ offers per floor. Beating the security hub shows which rooms have one.
 |---|---|
 | **Head** | Kills show the next enemy through walls / glitched targets can't dodge / hack from 50% further |
 | **Torso** | First hit in each room is free / patches heal three quarters / a stronger, wider last-second blast |
-| **Arms** | Strike sends people flying / reload by striking / every tenth shot shocks |
+| **Arms** | The finishing cut hits everyone around you / reload by striking / every tenth shot shocks |
 | **Legs** | Dash leaves a decoy / dash through someone glitches them / silent steps |
 
 **Corrupted salvage** (agreed idea, from Returnal): much stronger, with one
@@ -643,8 +680,8 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 ## 15. What to build first
 
 1. **Feel pass** (section 2) in the existing Storage room.
-2. **Bare strike and the fight hack**, on guards and doors only. Kev judges whether
-   the strike is good enough to build melee runs on.
+2. **The three cuts, cutting bullets, and the fight hack**, on guards and doors only.
+   Kev judges whether the blade is good enough to build runs on.
 3. **Calm rooms** in the greybox, which already has staff who spot you.
 4. **One jump:** the hover drone. If that isn't fun, rethink section 6 before
    making more machines.
