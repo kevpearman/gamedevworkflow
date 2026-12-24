@@ -300,12 +300,14 @@ somewhere you can't see your body.
 
 #### The choices
 
-**DECIDED (Kev, 24 Dec):** a machine can go anywhere on the floor (1C).
+**DECIDED (Kev, 24 Dec):** a machine can go anywhere on the floor (1C), and
+nothing warns you when your body is found (2C). A warning is an upgrade, and both
+versions stay available for testing because 2C may prove too harsh.
 
 | Question | A (recommended) | B | C |
 |---|---|---|---|
 | **1. How far can you drive?** | Into neighbouring rooms, with the signal weakening | Same room only | **Anywhere on the floor (chosen)** |
-| **2. What happens when a guard finds your body?** | About 3 s to get back before he shoots | The first hit throws you back into it | Nothing tells you. You find out when it dies |
+| **2. What happens when a guard finds your body?** | About 3 s to get back before he shoots | The first hit throws you back into it | **Nothing tells you. You find out when it dies (chosen)** |
 | **3. What ends the ride?** | Bandwidth drains, and kills top it up | A fixed 10 s | Only the machine breaking |
 | **4. Can you hide the body first?** | Yes: lockers, crates, under desks | It always kneels where you stood | It's hidden automatically |
 | **5. What happens to the machine after?** | It burns out, so each one is used once | You can jump back in | You choose: leave it, or blow it up |
@@ -313,18 +315,24 @@ somewhere you can't see your body.
 #### How it plays
 
 1. You stuff the body in a locker in the Scanning room and jump into a drone.
-2. The drone flies through a duct into the Sorting Hall, where your body
-   can't be seen. A **small picture in the corner shows what your body sees**: slats of
-   light, and boots going past.
-3. Your bandwidth drains, one bar every 4 s. Each kill puts one back, so
-   playing well buys time.
-4. The corner picture shakes. A guard has opened the locker. *"Who left this here?"*
-   You have 3 s: finish the job, or go back and hit him from inside the locker.
+2. The drone flies through a duct into the Sorting Hall. You can't see your body and
+   **you don't know what's happening to it**.
+3. Your bandwidth drains, one bar every 4 s. Do you take the second guard, or go back
+   and check?
+4. You go back. There's a guard at the locker with his hand on the door. Or there isn't
+   a body to go back to.
 
+- **The guard is fair even if the game is silent.** He takes about 3 s from finding the
+  body to shooting. Nothing announces it, but going back on a hunch can save you.
+- **The warning is bought** (`UPGRADES.md` sets place and price). Step one: a small corner
+  picture of what your body sees, such as boots going past. Step two: an
+  alert the moment it's found.
+- **Test it three ways,** on a switch: no warning, picture only, picture and alert. If
+  no warning ends too many runs, step one becomes free.
 - **Hidden is not safe.** Guards search lockers once they're suspicious. A hidden
   body takes 1 s longer to get out.
-- **Anywhere on the floor, but distance costs.** The corner picture gets more static
-  the further you go. Your aim is never affected.
+- **Anywhere on the floor, but distance costs.** If you have the corner picture, it
+  gets more static the further you go. Your aim is never affected.
 - **So a drone can't clear the floor for you** while the body hides: kills only top
   up your bandwidth in the body's room or the one next to it. Further out you
   have what you brought, about 12-16 s, or more with van upgrades. Machines also
@@ -337,8 +345,8 @@ somewhere you can't see your body.
   feel unfair.
 - **A calm room stays calm.** Guards ignore a ridden machine until it does something odd.
 
-With one life per run, the body matters more than any machine. That is why
-option 2C is there but not recommended.
+With one life per run, the body matters more than any machine, so 2C is the thing to
+watch most closely in testing.
 
 #### The machines
 
@@ -356,7 +364,7 @@ Each one needs a use in a fight and a use outside one:
 | **Dormant Shell** | A second body with a gun | Walks in the factory line, unseen | Proxy Works |
 | **Camera** | None. Marks everyone it sees | Look before you enter | Any |
 
-**First test:** the hover drone, with the chosen range and choice 2A, across three rooms. If leaving
+**First test:** the hover drone, across three rooms, with all three warning settings. If leaving
 your body behind isn't tense there, the idea needs rethinking.
 
 ### Programs
@@ -650,7 +658,7 @@ route, and slouching rather than marching with the gun up.
 
 ## 16. Open for Kev
 
-1. Machines: what happens when a guard finds your body? (Section 6 has the other
-   choices.)
+1. Machines: what ends a ride, whether you can hide the body, and what happens to the
+   machine afterwards (section 6, choices 3 to 5).
 2. With *Spare body*, can you recover some things from the wreck, or is everything lost?
 3. Should winning the room with your last second bring you back, once per run?
