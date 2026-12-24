@@ -119,6 +119,12 @@ jobs, rooms bigger than a screen. In addition:
 6. **Optional objective** on every floor above Freight, one line on arrival,
    with a real reward. This is what keeps repeated floors fresh.
 
+7. **Being spotted locks the room** (DECIDED by Kev, 24 Dec; details in
+   `RUN-GAMEPLAY.md` section 7). Rooms start calm, with staff at work and doors
+   open. Only ambush, elite and boss rooms lock as you enter. On these floors
+   that means the four boss arenas, the Boot Hall (ambush) and the Boardroom
+   (elite guards), which are PROPOSED. Any other room can be crossed unseen.
+
 ## Floor cards
 
 | Floor | Working order | Signature | New enemy | Staff | Optional objective |
