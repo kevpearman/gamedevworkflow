@@ -139,6 +139,10 @@ body part means a full set of baked sheets.
 | **Stray** | The Shell with no pilot, from `TEAM.md`. Dodges some shots by itself, won't fire on staff | Beat the zone 3 boss | Mostly the base Shell |
 | **Halcyon One** | The corp's own executive body. No faults, no bonus pay | Beat the tower | New model |
 
+**Stray is provisional.** Kev (24 Dec) wants them kept in the game for now, and will
+decide what form they take nearer to building that part. Nothing else here depends
+on Stray being a playable body.
+
 **Later:** the Carrier (launches a small drone that fights for you), copied
 from the Proxy Works floor.
 
