@@ -1,0 +1,80 @@
+{
+  "_doc": "Written by bake/sprite/sprite_bake.gd. Do not edit; re-bake.",
+  "animations": [
+    {
+      "clip": "aim",
+      "count": 4,
+      "first": 0,
+      "id": "idle"
+    },
+    {
+      "clip": "run",
+      "count": 8,
+      "first": 4,
+      "id": "run"
+    },
+    {
+      "clip": "strafe_r",
+      "count": 8,
+      "first": 12,
+      "id": "strafer"
+    },
+    {
+      "clip": "strafe_l",
+      "count": 8,
+      "first": 20,
+      "id": "strafel"
+    },
+    {
+      "clip": "fire",
+      "count": 3,
+      "first": 28,
+      "id": "fire"
+    },
+    {
+      "clip": "hit",
+      "count": 2,
+      "first": 31,
+      "id": "hit"
+    },
+    {
+      "clip": "composed",
+      "count": 5,
+      "first": 33,
+      "id": "strike"
+    },
+    {
+      "clip": "composed",
+      "count": 2,
+      "first": 38,
+      "id": "dash"
+    },
+    {
+      "clip": "composed",
+      "count": 1,
+      "first": 40,
+      "id": "skid"
+    }
+  ],
+  "camera_elevation_deg": 35.0,
+  "config": "res://bake/sprite/player_topdown.json",
+  "directions": 8,
+  "figure_px": 63.0,
+  "files": {
+    "pixel": "sheet_pixel.png",
+    "pixel_normal": "sheet_pixel_normal.png",
+    "smooth": "sheet_smooth.png",
+    "smooth_grade50": "sheet_smooth_grade50.png",
+    "smooth_normal": "sheet_smooth_normal.png"
+  },
+  "frames": 41,
+  "model": "res://art/characters/courier_tripo/source/courier.glb",
+  "model_height": 0.979980528354645,
+  "palette": "res://art/palette.hex",
+  "pivot": [
+    48,
+    77
+  ],
+  "pixel_cell": 96,
+  "smooth_cell": 384
+}

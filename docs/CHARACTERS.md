@@ -37,6 +37,10 @@ reference image the same.
 
 ## The Shell: the base proxy body (draft)
 
+**Kev chose the heavier "work-frame" look on 24 Dec.** Its prompt and the steps
+to get it into the game are in `PLAYER-MODEL.md`. Where the draft below says lean,
+that wins.
+
 A cheap mass-made synthetic labour body, repurposed. **No long coat**,
 because it would hide the frame, the joints and the upgrades, and cloth is
 hard to rig. A coat can come back later as a variant or quirk.

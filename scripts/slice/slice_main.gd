@@ -21,6 +21,7 @@ var _sliding := false
 var _hud: Label
 var _prompt: Label
 var _banner: Label
+var _feel: Label
 var dead := false
 
 func _ready() -> void:
@@ -39,12 +40,13 @@ func _ready() -> void:
 	player.position = room.origin() + room.data.spawn
 	add_child(player)
 	player.died.connect(_on_player_died)
+	cam = Camera2D.new()
+	add_child(SliceFx.new(cam))
 	var bullets := Node2D.new()
 	bullets.name = "Bullets"
 	bullets.z_index = 5            # tracers fly above props and heads
 	bullets.add_to_group("bullet_layer")
 	add_child(bullets)
-	cam = Camera2D.new()
 	cam.position = room.origin() + SliceRoom.SIZE / 2.0
 	add_child(cam)
 	cam.make_current()
@@ -58,6 +60,10 @@ func _ready() -> void:
 	_banner.size = Vector2(1920, 140)
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner.add_theme_color_override("font_color", Color("e0384a"))
+
+	_feel = _label(layer, Vector2(1240, 1026), 24)
+	_feel.size = Vector2(600, 34)
+	_feel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 func _on_player_died() -> void:
 	dead = true
@@ -149,14 +155,18 @@ func _process(_delta: float) -> void:
 	if left > 0:
 		state += "   HOSTILES %d" % left
 	var pips := "■".repeat(player.hp) + "□".repeat(player.max_hp - player.hp)
-	_hud.text = "BODY %s   %s%s   WASD move · mouse aim · LMB fire · Space/RMB dash · E use" % [
+	_hud.text = "BODY %s   %s%s   WASD move · LMB fire · F strike · Space dash · E use" % [
 		pips, room.data.title, state]
+	_feel.text = "[Tab] FEEL %d/%d: %s" % [SliceFeel.level + 1, SliceFeel.PRESETS.size(), SliceFeel.title()]
 	var t := near_terminal()
 	_prompt.text = "[E] Hack terminal: open the doors" if t else ""
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.physical_keycode == KEY_R:
 		get_tree().reload_current_scene()
+	if event.is_action_pressed(&"feel"):
+		SliceFeel.next()
+		player.apply_feel()
 	if event.is_action_pressed(&"use") and not dead:
 		var t := near_terminal()
 		if t:
