@@ -10,7 +10,7 @@ extends Node
 const ELEV_DEG := 35.0
 const RENDER := Vector2i(2560, 1440)
 const VIEW_H_M := 1080.0 / 128.0      # game: 1080 px tall view, 128 px per metre
-const H_M := {"crate": 1.1, "crate_stack": 1.8, "drums": 1.0, "forklift": 2.2, "rack": 3.0, "pallet": 0.144, "junk_pile": 0.5}
+const H_M := {"drums_bare": 0.86, "crate": 1.1, "crate_stack": 1.8, "drums": 1.0, "forklift": 2.2, "rack": 3.0, "pallet": 0.144, "junk_pile": 0.5}
 
 var _cache := {}
 var _vp: SubViewport
@@ -79,7 +79,7 @@ func _ready() -> void:
 		for px in [-0.66, 0.66]:
 			_put("pallet", Vector3(rx + px, lv, -1.3), 90.0)
 	_put("crate", Vector3(rx - 0.66, 0.14 + 0.144, -1.3), 0.0, 0.92)
-	_put("drums", Vector3(rx + 0.66, 0.14 + 0.144, -1.3), 0.0, 0.95)
+	_put("drums_bare", Vector3(rx + 0.66, 0.14 + 0.144, -1.3), 0.0)
 	_put("crate_stack", Vector3(rx - 0.66, 1.55 + 0.144, -1.3), 0.0, 0.62)
 	_put("crate", Vector3(rx + 0.66, 1.55 + 0.144, -1.3), 0.0, 0.92)
 	# a two-bay run turned 90 degrees (Storage aisles run north-south)
@@ -90,11 +90,11 @@ func _ready() -> void:
 			_put("pallet", Vector3(1.6, 1.55, z + pz), 90.0)
 			if i == 0 or pz < 0:
 				_put("pallet", Vector3(1.6, 0.14, z + pz), 90.0)
-		_put("drums", Vector3(1.6, 1.55 + 0.144, z - 0.66), 0.0, 0.95)
+		_put("drums_bare", Vector3(1.6, 1.55 + 0.144, z - 0.66), 90.0)
 		_put("crate", Vector3(1.6, 1.55 + 0.144, z + 0.66), 90.0, 0.85)
 	_put("crate", Vector3(1.6, 0.14 + 0.144, -1.66), 90.0, 0.85)
 	_put("junk_pile", Vector3(1.6, 0.14 + 0.144, -0.34), 0.0, 0.8)
-	_put("drums", Vector3(1.6, 0.14 + 0.144, 1.09), 0.0, 0.95)
+	_put("drums_bare", Vector3(1.6, 0.14 + 0.144, 1.09), 90.0)
 	# right: Tripo props on the floor for comparison
 	_put("crate_stack", Vector3(3.6, 0, -1.0))
 	_put("forklift", Vector3(5.6, 0, 0.6), 90.0)
@@ -110,24 +110,50 @@ func _ready() -> void:
 	get_tree().quit()
 
 func _put(name: String, pos: Vector3, yaw := 0.0, scale_k := 1.0) -> void:
-	if not _cache.has(name):
+	var key := name
+	if name == "drums_bare":
+		name = "drums"
+	if not _cache.has(key):
 		var doc := GLTFDocument.new()
 		var st := GLTFState.new()
 		doc.append_from_file(ProjectSettings.globalize_path("res://art/props/%s/source/%s.glb" % [name, name]), st)
 		var scene: Node3D = doc.generate_scene(st)
+		if key == "drums_bare":
+			_strip_below(scene, 0.26)   # cut the Tripo pallet off, keep the drums
 		var box := AABB()
 		var first := true
 		for mi in scene.find_children("*", "MeshInstance3D", true, false):
 			var b: AABB = (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
 			box = b if first else box.merge(b)
 			first = false
-		_cache[name] = [scene, box]
-	var e: Array = _cache[name]
+		_cache[key] = [scene, box]
+	var e: Array = _cache[key]
 	var inst: Node3D = (e[0] as Node3D).duplicate()
 	var box: AABB = e[1]
-	var k: float = H_M[name] / box.size.y * scale_k
+	var k: float = H_M.get(key, H_M[name]) / box.size.y * scale_k
 	inst.scale = Vector3.ONE * k
 	inst.rotation_degrees.y = yaw
 	var off := inst.basis * (box.get_center() * k)
 	inst.position = Vector3(pos.x - off.x, pos.y - box.position.y * k, pos.z - off.z)
 	_vp.add_child(inst)
+
+## Drops every triangle lying wholly in the bottom `frac` of the model's
+## height (e.g. the pallet baked into Tripo's drums), so it can sit on a
+## kit pallet like everything else.
+func _strip_below(scene: Node3D, frac: float) -> void:
+	for mi in scene.find_children("*", "MeshInstance3D", true, false):
+		var src: Mesh = (mi as MeshInstance3D).mesh
+		var cut := src.get_aabb().position.y + src.get_aabb().size.y * frac
+		var out := ArrayMesh.new()
+		for si in src.get_surface_count():
+			var arrays := src.surface_get_arrays(si)
+			var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			var keep := PackedInt32Array()
+			for t in range(0, idx.size(), 3):
+				if maxf(v[idx[t]].y, maxf(v[idx[t + 1]].y, v[idx[t + 2]].y)) > cut:
+					keep.append_array([idx[t], idx[t + 1], idx[t + 2]])
+			arrays[Mesh.ARRAY_INDEX] = keep
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			out.surface_set_material(si, src.surface_get_material(si))
+		(mi as MeshInstance3D).mesh = out
