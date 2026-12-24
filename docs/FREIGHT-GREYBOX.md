@@ -19,7 +19,7 @@ in the editor. The old two-room slice is still at `scenes/slice/slice.tscn`.
 | Quarantine Cage | Small 1.5x1.5 | Named only | First guess: three mesh pens, flagged crates, inspection table. Off Scanning's mesh door. |
 | Personnel lift / Stairwell / Freight lift | Small 1.5x1.5 | AGREED IDEA | Exit rooms off Scanning, Sorting and Storage. One or two are open per run; closed ones are sealed. Stairwell raises the floor alert on entry. Stand in the green zone and press E. |
 
-Workers (12, the guard sprite tinted yellow) walk loops between work spots.
+Workers (12, Kev's Tripo dock worker) walk loops between work spots, carrying boxes or walking, and play a job clip at each stop (tablet, rummage, smoke, wipe). They startle, run, hit the alarm, then hide; shot, they fall.
 They notice the runner in a ~120 degree cone within 7 m (or within 2 m from
 any side), stare for 0.6 s, then run for the room's alarm panel; a shot in
 the room sends them straight away. Reaching the panel raises the floor alert

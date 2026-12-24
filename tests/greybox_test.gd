@@ -97,6 +97,9 @@ func _ready() -> void:
 				blocked.append("%s %s" % [rid, p])
 	check(blocked.is_empty(), "entry points and worker spots are on open floor %s" % [blocked])
 	check(get_tree().get_nodes_in_group("worker").size() == 12, "12 workers placed (%d)" % get_tree().get_nodes_in_group("worker").size())
+	var wk: GbWorker = main.rooms["dock"].workers[0]
+	check(wk.body != null and wk.has_clip("carry") and wk.has_clip("startle"), "workers use the dock worker sheet")
+	check(wk._fall_textures.size() > 0, "worker falls are loaded up front")
 	# Camera stays inside the room.
 	var p: SlicePlayer = main.player
 	p.global_position = Vector2(100, 300)
@@ -141,6 +144,10 @@ func _ready() -> void:
 	w.global_position = w._goal
 	await frames(3)
 	check(main.alarm != "", "worker reaching the panel raises the floor alert")
+	var victim: GbWorker = main.room.workers[0]
+	victim.hit(10, Vector2.RIGHT)
+	await frames(2)
+	check(not victim.alive() and victim._clip.begins_with("fall_"), "a killed worker plays a fall (%s)" % victim._clip)
 	# Other entries.
 	await _load("vent")
 	check(main.room.id == "scan" and main.room.locked, "vent entry drops into Scanning, which locks")

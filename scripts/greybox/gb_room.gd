@@ -132,6 +132,8 @@ func spawn_workers() -> void:
 		k.room = self
 		k.label = w.t
 		k.spots = w.spots
+		k.move_clip = w.get("move", "walk")
+		k.work_clip = w.get("work", "idle")
 		k.position = w.spots[0]
 		workers.append(k)
 		add_child(k)

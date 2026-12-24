@@ -23,9 +23,10 @@ extends RefCounted
 ## Point kinds (wall- or desk-mounted, drawn as small icons):
 ##   terminal (hack: true = hacking it opens the room), panel, alarm, reader,
 ##   camera, note
-## Workers are non-combat staff walking a loop of work spots (the security
-## guard stands in until the worker model exists). They run for the nearest
-## alarm panel when they see the runner or hear a shot.
+## Workers are non-combat staff (Kev's dock worker model) walking a loop of
+## work spots, with an optional "move" clip (walk or carry) and "work" clip
+## played at each spot. They run for the nearest alarm panel when they see
+## the runner or hear a shot.
 
 const M := 105.0           # pixels per metre
 
@@ -160,10 +161,10 @@ static func _dock() -> Dictionary:
 			pt("alarm", 2600, 245, "ALARM"),
 		] + cameras(W, H),
 		"workers": [
-			{"t": "DOCK HAND", "spots": [Vector2(570, 960), Vector2(1060, 620)]},
-			{"t": "DOCK HAND", "spots": [Vector2(570, 1110), Vector2(1600, 620), Vector2(2300, 620)]},
-			{"t": "FORKLIFT DRIVER", "spots": [Vector2(900, 1320), Vector2(3500, 1320)]},
-			{"t": "CLERK", "spots": [Vector2(3010, 600), Vector2(3560, 360)]},
+			{"t": "DOCK HAND", "move": "carry", "work": "rummage", "spots": [Vector2(570, 960), Vector2(1060, 620)]},
+			{"t": "DOCK HAND", "move": "carry", "work": "rummage", "spots": [Vector2(570, 1110), Vector2(1600, 620), Vector2(2300, 620)]},
+			{"t": "FORKLIFT DRIVER", "work": "smoke", "spots": [Vector2(900, 1320), Vector2(3500, 1320)]},
+			{"t": "CLERK", "work": "tablet", "spots": [Vector2(3010, 600), Vector2(3560, 360)]},
 		],
 	}
 
@@ -208,8 +209,8 @@ static func _scan() -> Dictionary:
 		] + cameras(W, H),
 		"enemies": [Vector2(1200, 900), Vector2(2800, 1350), Vector2(2400, 1850)],
 		"workers": [
-			{"t": "SCANNER OPERATOR", "spots": [Vector2(1960, 1300), Vector2(1640, 1380)]},
-			{"t": "WORKER + PALLET JACK", "spots": [Vector2(500, 900), Vector2(1600, 900), Vector2(2700, 900), Vector2(3600, 940)]},
+			{"t": "SCANNER OPERATOR", "work": "tablet", "spots": [Vector2(1960, 1300), Vector2(1640, 1380)]},
+			{"t": "WORKER + PALLET JACK", "move": "carry", "work": "wipe", "spots": [Vector2(500, 900), Vector2(1600, 900), Vector2(2700, 900), Vector2(3600, 940)]},
 		],
 	}
 
@@ -255,10 +256,10 @@ static func _sort() -> Dictionary:
 		] + cameras(W, H),
 		"enemies": [Vector2(2000, 900), Vector2(3500, 1300), Vector2(4300, 1850), Vector2(1500, 1850)],
 		"workers": [
-			{"t": "PICKER", "spots": [Vector2(5070, 700), Vector2(5070, 1100)]},
-			{"t": "PICKER", "spots": [Vector2(5070, 1500), Vector2(5070, 1250)]},
-			{"t": "PICKER", "spots": [Vector2(1500, 1720), Vector2(3500, 1720)]},
-			{"t": "SUPERVISOR", "spots": [Vector2(3600, 520), Vector2(4300, 520)]},
+			{"t": "PICKER", "work": "rummage", "spots": [Vector2(5070, 700), Vector2(5070, 1100)]},
+			{"t": "PICKER", "move": "carry", "work": "rummage", "spots": [Vector2(5070, 1500), Vector2(5070, 1250)]},
+			{"t": "PICKER", "move": "carry", "work": "wipe", "spots": [Vector2(1500, 1720), Vector2(3500, 1720)]},
+			{"t": "SUPERVISOR", "work": "tablet", "spots": [Vector2(3600, 520), Vector2(4300, 520)]},
 		],
 	}
 
@@ -303,8 +304,8 @@ static func _store() -> Dictionary:
 		] + cameras(W, H),
 		"enemies": [Vector2(1975, 700), Vector2(890, 1300), Vector2(3300, 1350)],
 		"workers": [
-			{"t": "STOCK CHECKER", "spots": [Vector2(400, 1730), Vector2(2950, 1730)]},
-			{"t": "FORKLIFT DRIVER", "spots": [Vector2(600, 1990), Vector2(3500, 1990)]},
+			{"t": "STOCK CHECKER", "work": "tablet", "spots": [Vector2(400, 1730), Vector2(2950, 1730)]},
+			{"t": "FORKLIFT DRIVER", "work": "smoke", "spots": [Vector2(600, 1990), Vector2(3500, 1990)]},
 		],
 	}
 
