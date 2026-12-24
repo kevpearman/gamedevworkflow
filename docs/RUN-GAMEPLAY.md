@@ -20,8 +20,8 @@ crew to `TEAM.md` and plot to `STORY.md`. All of those are also drafts.
    drone, a turret or a forklift for a few seconds.
 4. **The tower is at work until you're seen.** Rooms start calm. Being spotted
    is what locks the doors and starts the fight.
-5. **A dying body is still useful.** Detonate it, then pick through its wreck
-   with the next one.
+5. **One body, one life, one last move.** At zero health you get three seconds to
+   blow the room and maybe walk away.
 
 ## 2. Fix the feel first
 
@@ -89,16 +89,37 @@ when you pick the body.
 | **Stray** | Let go: it fights by itself for 4 s | **Reflex:** for 4 s it dodges and counters anyone close | Unpredictable, but quick |
 | **Carrier** (later) | Launches a small drone you can jump into at any time | **Tether:** the drone drags one enemy to you | Always has a machine to ride |
 
-### When a body dies
+### One life
+
+**DECIDED (Kev, 24 Dec):** one body per run. When it dies, the run is over. A
+second life is an upgrade (*Spare body*, `UPGRADES.md` section 3), and the tower is
+balanced without it.
 
 - **Last second.** At zero health you get about 3 s of failing signal. You can
-  still stagger, and pressing *ability* **detonates the body**: 4 m blast, big
-  damage. Losing a body becomes a move you can make.
-- **The wreck stays.** The next body starts at your last relay. Reach the wreck
-  and you can take back your carried weapon, **one** mod and the unbanked
-  paydata you lost. It's gone once you leave the floor. (`PREMISE.md` says everything carried is lost, so this
-  softens an agreed rule. Drop it if it feels too kind.)
-- Cleared rooms stay cleared.
+  still stagger, and pressing *ability* **burns out the core**: a 4 m blast, big
+  damage.
+- **Win the room and you live.** If nobody is left standing when those 3 s end, the
+  body restarts on 1 pip. **Once per run.** So the move is worth positioning for,
+  and it turns some deaths into the best story of the run. After that, zero is zero.
+
+**Getting health back.** One life needs steady repair, or every early mistake
+decides the run:
+
+| Source | Gives back |
+|---|---|
+| Repair patch, about one found per floor. You start with one | Half |
+| Planting the floor's relay | Half |
+| Beating a zone boss | All of it |
+
+For a Courier with an empty van that allows roughly **one hit a minute** over a full
+climb. If playtests feel stingy, change the patch rate first.
+
+**With Spare body.** The second body arrives at your last relay on half health, and
+cleared rooms stay cleared. If it reaches the first one's **wreck** before you leave
+the floor, it can take back the carried weapon, one mod and the lost paydata.
+The restart isn't refreshed. (`PREMISE.md` says everything carried is lost, so
+the wreck softens an agreed rule. It now matters only to people who bought the
+upgrade.)
 
 ## 5. Weapons
 
@@ -147,7 +168,7 @@ than twice the health. Heavy hits cost 3, not 2, in zones 3 and 4.
 tougher health, so skill can always beat numbers:
 
 - **Takedowns** always kill ordinary enemies.
-- **Hazards and detonating your body** take a share of the target's health, not a
+- **Hazards and burning out your core** take a share of the target's health, not a
   fixed amount.
 - **Hacks** last as long in zone 4 as in zone 1, and a turned machine hits as
   hard as its zone.
@@ -519,7 +540,7 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 3. **Calm rooms** in the greybox, which already has staff who spot you.
 4. **One jump:** the hover drone. If that isn't fun, rethink section 6 before
    making more machines.
-5. **Detonate**, and then salvage with six mods.
+5. **The last-second burnout**, then salvage with six mods.
 
 Everything else waits until those five are fun with grey boxes.
 
@@ -528,4 +549,5 @@ Everything else waits until those five are fun with grey boxes.
 1. Which part of the current play feels worst?
 2. Should being seen be what locks a room?
 3. Is jumping into machines the signature move?
-4. Can you recover some of your things from a wreck, or is everything lost?
+4. With *Spare body*, can you recover some things from the wreck, or is everything lost?
+5. Should winning the room with your last second bring you back, once per run?
