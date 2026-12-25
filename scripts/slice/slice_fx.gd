@@ -141,13 +141,14 @@ static func sound(id: String, pos: Vector2, db := 0.0) -> void:
 # --- shooting ------------------------------------------------------------------
 
 ## A shot leaving a gun at floor position `pos`: one bright frame that lights
-## the room, a star at the muzzle, a wisp of smoke and a casing.
-static func muzzle(pos: Vector2, dir: Vector2, color: Color) -> void:
+## the room, a star at the muzzle, a wisp of smoke and a casing. `barrel` is
+## where the gun ends as drawn, from the feet, if that's known.
+static func muzzle(pos: Vector2, dir: Vector2, color: Color, barrel := Vector2.ZERO) -> void:
 	var energy := SliceFeel.v("flash")
 	if it == null or energy <= 0.0:
 		return
 	var at := pos + dir * 76.0
-	var tip := at + Vector2(0, -SliceBullet.GUN_H)
+	var tip := at + Vector2(0, -SliceBullet.GUN_H) if barrel == Vector2.ZERO else pos + barrel
 	if SliceFeel.flash_amount > 0.0:
 		var light := PointLight2D.new()
 		light.texture = it._dot

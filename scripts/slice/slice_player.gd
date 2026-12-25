@@ -8,7 +8,8 @@ extends CharacterBody2D
 ##
 ## Which body it is (work-frame or samurai), with its sheets and its blows, comes
 ## from SliceKit. The sheets are baked at 8 facings from Kev's Tripo models by
-## bake/sprite/player_topdown.json and samurai_topdown.json.
+## bake/sprite/player_topdown.json and samurai_topdown.json. With SliceKit.live
+## the same models are drawn in 3D every frame instead (SliceModel).
 ## If a bake is missing, a placeholder is drawn in code instead.
 
 signal fell
@@ -21,7 +22,10 @@ enum State { FREE, DASH, FALL, DEAD, STRIKE }
 const LAYER_WORLD := 1
 const LAYER_LOW := 8          # physics layer 4: railings, low cover
 const LAYER_ENEMY := 16       # physics layer 5
-const BUFFER := 0.15          # seconds an early dash or strike press is remembered
+const BUFFER := 0.2           # seconds an early dash or strike press is remembered
+const TURN := 18.0             # radians a second he turns when walking
+const TURN_FAST := 40.0       # and to shoot or strike: half a turn in 0.08 s
+const ON_TARGET := 0.2        # a shot waits until he's turned this close to the aim
 const PAD_PULL := 0.12        # radians: a stick aim this close to an enemy snaps to it
 
 ## speed, accel, friction and shot_speed come from SliceFeel.
@@ -72,11 +76,16 @@ var state: State = State.FREE
 var aim := Vector2.RIGHT
 ## Tests (and later AI-driven demos) set this to bypass mouse/stick aim.
 var aim_override := Vector2.ZERO
-## Direction the body faces (what the sprite shows). Walking faces the walk
-## direction so the legs never slide sideways; standing still faces the aim;
-## face_aim() turns to the aim for a moment (shooting will call it).
+## Direction the body faces. A gun body faces the aim all the time, so it always
+## shoots the way it's turned. Others face the way they walk, the aim when
+## standing, and turn to the aim to act (face_aim()). On a gamepad with the
+## right stick at rest there is no aim, so everyone faces the way they walk.
 var face := Vector2.RIGHT
+var look := 0.0               # the angle he's turned to so far, on his way to `face`
 var _aim_hold := 0.0
+var _has_aim := true          # a mouse or right stick says where to aim
+var _pad := false             # the last thing touched was a gamepad
+var _fire_wanted := 0.0
 var last_safe := Vector2.ZERO
 var falls := 0
 
@@ -142,6 +151,12 @@ func apply_feel() -> void:
 ## Presses are caught here as well as in the physics step, so one made while
 ## the game is frozen for a hit isn't lost.
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > SliceInput.STICK_DEADZONE):
+		_pad = true
+	elif event is InputEventKey or event is InputEventMouse:
+		_pad = false
+	if event.is_action_pressed(&"fire"):
+		_fire_wanted = BUFFER
 	if event.is_action_pressed(&"dash"):
 		_dash_wanted = BUFFER
 	elif event.is_action_pressed(&"strike"):
@@ -157,9 +172,20 @@ func change_body() -> void:
 	if body != null:
 		body.queue_free()
 		body = null
+		glow = null
 	_build_sprite()
 
 func _build_sprite() -> void:
+	if SliceKit.live:
+		var model := SliceModel.new(kit)
+		sprite_scale = 1.0 / SliceModel.DENSITY
+		body = model
+		glow = model.glow
+		body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF    # it moves every frame by itself
+		body.scale = Vector2.ONE * sprite_scale
+		add_child(body)
+		_live_pose(0.0)
+		return
 	if not FileAccess.file_exists(kit["sheet"] + "sheet_meta.json"):
 		return
 	sprite_scale = kit["scale"]
@@ -167,6 +193,7 @@ func _build_sprite() -> void:
 	body.centered = false
 	body.scale = Vector2.ONE * sprite_scale
 	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(body)
 	glow = Sprite2D.new()              # a child, so it leans and squashes with him
 	glow.centered = false
@@ -210,7 +237,7 @@ func _load_sheet(dir: String) -> void:
 
 ## Picks the clip for what the body is doing and steps it.
 func _animate(delta: float) -> void:
-	if body == null:
+	if body == null or body is SliceModel:
 		return
 	var v := velocity.length()
 	var id := "idle"
@@ -266,6 +293,94 @@ func _animate(delta: float) -> void:
 	body.frame = facing8() * _per_facing + int(_clip_first[id]) + i
 	glow.frame = body.frame
 
+## The 3D body: what it's doing, in real clip time, every drawn frame. The legs
+## follow the way he moves while the chest and weapon stay on the aim.
+var _live_t := 0.0            # seconds the current move has been showing
+var _stride := 0.0            # seconds into the running clip
+var _aiming := 0.0            # 0 to 1: weapon up
+
+func _live_pose(delta: float) -> void:
+	var model := body as SliceModel
+	var v := velocity.length()
+	var id := "idle"
+	var fade := 0.14
+	var legs := 0.0
+	match state:
+		State.DEAD:
+			id = _death_clip
+			fade = 0.08
+		State.STRIKE:
+			id = "parry" if _parry_pose > 0.0 else String(_blow["clip"])
+			fade = 0.05
+		State.DASH:
+			id = "dash"
+			fade = 0.05
+		_:
+			if _rise > 0.0 and _aim_hold <= 0.0:
+				id = "rise"
+				fade = 0.06
+			elif v > 30.0:
+				# which way the legs run, against the way he's turned
+				var way := wrapf(model.floor_angle(velocity.angle()) - model.floor_angle(look), -PI, PI)
+				var side := absf(way)
+				id = "run"
+				if side > 2.1:
+					legs = wrapf(way + PI, -PI, PI)
+				elif side > 1.05:
+					id = "strafer" if way > 0.0 else "strafel"
+					legs = way - signf(way) * PI / 2.0
+				else:
+					legs = way
+				_stride += delta * v / float(_rate(id)[1]) * (-1.0 if side > 2.1 else 1.0)
+				_anim_t = fposmod(_stride / model.length(id), 1.0) * 8.0       # for the footsteps
+	if id != clip:
+		if _rate(id)[1] == 0.0 or _rate(clip)[1] == 0.0:
+			_last_step = -1
+			_stride = 0.0
+		clip = id
+		_live_t = 0.0
+	_live_t += delta
+	var t := _live_t
+	match state:
+		State.DEAD:
+			t = model.moment(id, _live_t / 0.65)
+		State.STRIKE:
+			if id == "parry":
+				t = model.moment(id, _live_t / 0.1)
+			else:
+				# contact is shown exactly when it happens
+				var windup: float = _blow["windup"]
+				_live_t = maxf(_live_t, windup) if _struck else minf(_live_t, windup * 0.95)
+				var c := windup / float(_blow["time"])
+				t = model.moment(id, _live_t / float(_blow["time"]),
+					[0.0, c * 0.4, c, lerpf(c, 1.0, 0.17), lerpf(c, 1.0, 0.54), 1.0])
+		State.DASH:
+			t = model.moment(id, _live_t / dash_time)
+		_:
+			if id == "rise":
+				t = model.moment(id, _live_t / RISE_TIME)
+			elif id != "idle":
+				t = _stride
+	var free := state == State.FREE
+	var ready: bool = _aim_hold > 0.0 or (kit["faces_aim"] and _rise <= 0.0)
+	_aiming = move_toward(_aiming, 1.0 if free and ready else 0.0, delta / (0.04 if _aim_hold > 0.0 else 0.15))
+	var upper := "fire"
+	var upper_t := model.fire_time(1.0 - _fire_left / fire_gap)
+	var weight := _aiming if free else 0.0
+	var aims := weight
+	if _hurt_pose > 0.0 and free:
+		upper = "hit"
+		upper_t = model.moment("hit", 1.0 - _hurt_pose / 0.2)
+		weight = maxf(weight, minf(1.0, _hurt_pose / 0.08))
+	if free and ready and _has_aim:
+		# Straight from the mouse on every drawn frame, not from the last physics step.
+		_update_aim()
+		model.yaw = rotate_toward(model.yaw, aim.angle(), TURN_FAST * delta) if delta > 0.0 else aim.angle()
+	else:
+		model.yaw = lerp_angle(model.yaw, look, 1.0 - exp(-60.0 * delta)) if delta > 0.0 else look
+	model.legs = lerp_angle(model.legs, legs, 1.0 - exp(-14.0 * delta))
+	model.pose(id, t, fade, delta, upper, upper_t, weight, aims)
+
 ## The frame of a composed clip when `left` of its `total` seconds remain.
 func _through(left: float, total: float, id: String) -> int:
 	var n: int = _clip_count[id]
@@ -280,6 +395,8 @@ func _strike_frame() -> int:
 	return 2 if through < 0.17 else (3 if through < 0.54 else (4 if through < 0.83 else 5))
 
 func _process(delta: float) -> void:
+	if body is SliceModel:
+		_live_pose(delta)
 	_weigh_body(delta)
 	_footsteps()
 
@@ -330,6 +447,8 @@ func _physics_process(delta: float) -> void:
 	_update_aim()
 	_aim_hold = maxf(0.0, _aim_hold - delta)
 	_update_face()
+	var quick: bool = state != State.FREE or _aim_hold > 0.0 or (kit["faces_aim"] and _has_aim)
+	look = rotate_toward(look, face.angle(), (TURN_FAST if quick else TURN) * delta)
 	_take_presses(delta)
 	match state:
 		State.FREE:
@@ -342,11 +461,15 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 	_fire_left = maxf(0.0, _fire_left - delta)
 	_invuln = maxf(0.0, _invuln - delta)
-	if state == State.FREE and Input.is_action_pressed(&"fire"):
-		fire()
+	if state == State.FREE and (_fire_wanted > 0.0 or Input.is_action_pressed(&"fire")):
+		face_aim(0.5)
+		if absf(angle_difference(look, aim.angle())) < ON_TARGET and _fire_left <= 0.0:
+			_fire_wanted = 0.0
+			fire()
+	_fire_wanted = maxf(0.0, _fire_wanted - delta)
 	if body != null:
 		var blink := _invuln > 0.0 and int(_invuln * 20.0) % 2 == 0
-		body.self_modulate = Color(3, 1.2, 1.2) if _invuln > hurt_invuln - 0.08 else (Color(1, 1, 1, 0.45) if blink else Color.WHITE)
+		body.self_modulate = Color(3, 1.2, 1.2) if _invuln > hurt_invuln - 0.08 else (Color(Color.WHITE * 0.45, 0.45) if blink and body is SliceModel else Color(1, 1, 1, 0.45) if blink else Color.WHITE)
 	if _trail.size() > 0 and state != State.DASH:
 		_trail.pop_front()
 	_animate(delta)
@@ -403,15 +526,20 @@ func fire() -> SliceBullet:
 			SliceFx.sound("empty", global_position)
 			return null
 		rounds -= 1
-	face_aim(0.4)
+	face_aim(0.5)
+	look = aim.angle()
 	shots += 1
 	var dir := aim.rotated(randf_range(-shot_spread, shot_spread))
 	_slow = fire_gap + 0.06
 	_recoil = -aim * SliceFeel.v("recoil")
 	SliceFx.sound("shot", global_position)
-	SliceFx.muzzle(global_position, aim, Color("ffc27a"))
+	var tip: Vector2 = body.muzzle() if body is SliceModel else Vector2.ZERO
+	SliceFx.muzzle(global_position, aim, Color("ffc27a"), tip)
 	SliceFx.kick(-aim * SliceFeel.v("shot_kick"))
-	return SliceBullet.fire(self, global_position, dir, shot_speed, "player")
+	var b := SliceBullet.fire(self, global_position, dir, shot_speed, "player")
+	if tip != Vector2.ZERO:
+		b.leave_from(tip)
+	return b
 
 # --- strike ------------------------------------------------------------------
 
@@ -474,9 +602,13 @@ func _strike(delta: float) -> void:
 			_strike_t = _blow["windup"]
 			_land_strike()
 	else:
-		velocity = velocity.move_toward(Vector2.ZERO, 1600.0 * delta)
+		# He can drift with the stick through a blow, so it never nails him down.
+		velocity = velocity.move_toward(move_input() * speed * 0.35, 1600.0 * delta)
 		move_and_slide()
-	if _struck and _strike_t >= float(_blow["time"]):
+	if not _struck:
+		return
+	var may_leave := _strike_left <= 0.0 and (_strike_wanted > 0.0 or move_input().length() > 0.2 or Input.is_action_pressed(&"fire"))
+	if _strike_t >= float(_blow["time"]) or may_leave:
 		state = State.FREE
 
 ## Is this enemy caught by the blow? One out of a dash also catches everyone
@@ -516,7 +648,7 @@ func _land_strike() -> void:
 		SliceFx.sound(_blow["land"], global_position)
 		SliceFx.kick(_strike_dir * jolt)
 		SliceFx.shake(jolt * 0.5)
-		SliceFx.freeze(SliceFeel.v("strike_freeze") * float(_blow["freeze"]) * (1.5 if killed else 1.0))
+		SliceFx.freeze(SliceFeel.v("strike_freeze") * float(_blow["freeze"]) * (1.25 if killed else 1.0))
 		return
 	# Nobody there: a wall or prop still answers.
 	var q := PhysicsRayQueryParameters2D.create(global_position, global_position + _strike_dir * float(_blow["reach"]) * 0.8, LAYER_WORLD | LAYER_LOW)
@@ -562,7 +694,7 @@ func hit(dmg: int, dir: Vector2) -> void:
 		_trail.clear()
 		_death_clip = SliceEnemy.fall_clip(face, dir, randf() < 0.5)
 		face = SliceEnemy.fall_face(_death_clip, dir)
-		if body != null and FileAccess.file_exists(kit["fall"] + "sheet_meta.json"):
+		if body is Sprite2D and not body is SliceModel and FileAccess.file_exists(kit["fall"] + "sheet_meta.json"):
 			_load_sheet(kit["fall"])
 			_animate(0.0)
 		died.emit()
@@ -631,10 +763,12 @@ func _start_fall() -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
 		global_position = last_safe
+		reset_physics_interpolation()
 		scale = Vector2.ONE
 		state = State.FREE)
 
 func _update_aim() -> void:
+	_has_aim = true
 	if aim_override != Vector2.ZERO:
 		aim = aim_override.normalized()
 		return
@@ -645,6 +779,9 @@ func _update_aim() -> void:
 		aim = _pulled(pad.normalized())
 	elif stick.length() > 0.0:
 		aim = _pulled(stick.normalized())
+	elif _pad:
+		_has_aim = false
+		aim = face                        # right stick at rest: he shoots and strikes the way he faces
 	elif is_inside_tree() and get_viewport() != null:
 		aim = aim_at(get_global_mouse_position())
 
@@ -682,7 +819,7 @@ func _update_face() -> void:
 		face = _dash_dir
 	elif state == State.STRIKE:
 		face = _strike_dir
-	elif _aim_hold > 0.0:
+	elif _has_aim and (_aim_hold > 0.0 or (kit["faces_aim"] and state == State.FREE and _rise <= 0.0)):
 		face = aim
 	elif _rise > 0.0 and state == State.FREE:
 		face = _dash_dir
@@ -704,6 +841,10 @@ func _draw() -> void:
 		var a := float(i + 1) / float(_trail.size() + 1) * 0.3
 		if body == null:
 			draw_circle(_trail[i] - global_position + Vector2(0, -95), 34.0, Color(C_VISOR, a))
+		elif i % 2 == 0 and body is SliceModel:
+			var pic: Texture2D = body.picture
+			draw_texture_rect(pic, Rect2(_trail[i] - global_position + body.offset * sprite_scale, pic.get_size() * sprite_scale),
+				false, Color(C_VISOR * 2.5, a))
 		elif i % 2 == 0:                # after-images of the body
 			var tex: Texture2D = (body.texture as CanvasTexture).diffuse_texture
 			var size := tex.get_size() / Vector2(body.hframes, body.vframes)

@@ -13,6 +13,7 @@ const LAYER_PLAYER := 2
 const LAYER_LOW := 8
 const LAYER_ENEMY := 16
 const GUN_H := 110.0
+const SETTLE := 300.0
 const SPARK_TIME := 0.14
 const MUZZLE := 70.0               # the tracer shows from here on, clear of the shooter
 
@@ -27,6 +28,7 @@ var hit_what: Object = null       # what stopped it (tests read this)
 var _spark := -1.0                # >= 0 once it has hit something
 var _tail := 0.0
 var _flown := 0.0
+var _skew := Vector2.ZERO          # from its true path to the barrel it left, gone after SETTLE px
 
 ## Adds a bullet to the bullet layer (or `parent_hint`'s parent) and returns it.
 static func fire(from: Node2D, pos: Vector2, dir: Vector2, speed: float, team: String, dmg: int = 1) -> SliceBullet:
@@ -44,10 +46,17 @@ static func fire(from: Node2D, pos: Vector2, dir: Vector2, speed: float, team: S
 	var layer := from.get_tree().get_first_node_in_group("bullet_layer")
 	(layer if layer else from.get_parent()).add_child(b)
 	b.global_position = pos
+	b.reset_physics_interpolation()
 	return b
+
+## The tracer starts at the end of the barrel (`tip`, from the shooter's feet)
+## and slides onto the bullet's true path.
+func leave_from(tip: Vector2) -> void:
+	_skew = tip - (velocity.normalized() * MUZZLE + Vector2(0, -GUN_H))
 
 func _ready() -> void:
 	add_to_group("bullet")
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	var m := CanvasItemMaterial.new()
 	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	material = m
@@ -86,6 +95,8 @@ func _physics_process(delta: float) -> void:
 		var dir := velocity.normalized()
 		if c.has_method("hit"):
 			c.hit(damage, dir)
+			if c is SliceEnemy and shooter is SlicePlayer:
+				SliceReticle.hit(not c.alive())
 		elif c is StaticBody2D:
 			SliceFx.impact(global_position, dir, hit.normal, c.get_meta("surface", "concrete"))
 			if c.get_parent() is SliceRoom:
@@ -124,8 +135,10 @@ func _draw() -> void:
 	if _flown < MUZZLE:
 		return
 	var back := -velocity.normalized() * _tail
-	draw_line(up + back, up, Color(color, 0.35), 7.0)
-	draw_line(up + back * 0.6, up, color, 3.0)
+	var tail := up + back + _skew * clampf(1.0 - (_flown - _tail - MUZZLE) / SETTLE, 0.0, 1.0)
+	up += _skew * clampf(1.0 - (_flown - MUZZLE) / SETTLE, 0.0, 1.0)
+	draw_line(tail, up, Color(color, 0.35), 7.0)
+	draw_line(up.lerp(tail, 0.6), up, color, 3.0)
 	draw_circle(up, 4.0, Color(color.r, color.g, color.b, 1.0))
 	# faint mark on the floor so height reads
 	draw_circle(Vector2.ZERO, 3.0, Color(color, 0.15))

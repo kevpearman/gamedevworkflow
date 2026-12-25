@@ -59,7 +59,8 @@ func _run() -> void:
 	_load_model()
 	await _frames(3)
 	var m := _measure()
-	_attach_held(m)
+	if _skel != null:
+		_held = RigHeld.new(_skel, _vp, float(m["height"]) / 1.8, cfg.get("attach", {}))
 	_place_camera(m, cell * ss)
 	await _frames(2)
 
@@ -72,7 +73,8 @@ func _run() -> void:
 			colour.append(await _grab())
 			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
 		for anim in cfg["animations"]:
-			_show_held(anim["id"])
+			if _held != null:
+				_held.show(anim["id"])
 			if anim.has("poses"):
 				for pose in anim["poses"]:
 					_pose(pose["clip"], pose["t"], pose)
@@ -94,7 +96,8 @@ func _run() -> void:
 	var normal := []
 	for s in shots:
 		_face(s["dir"])
-		_show_held(s["id"])
+		if _held != null:
+			_held.show(s["id"])
 		_pose(s["clip"], s["t"], s.get("pose", {}))
 		normal.append(await _grab())
 	var glow := []
@@ -102,7 +105,8 @@ func _run() -> void:
 		_swap_to_glow()
 		for s in shots:
 			_face(s["dir"])
-			_show_held(s["id"])
+			if _held != null:
+				_held.show(s["id"])
 			_pose(s["clip"], s["t"], s.get("pose", {}))
 			glow.append(await _grab())
 	_write(shots, colour, normal, glow, m)
@@ -206,138 +210,7 @@ func _add_extra_clips() -> void:
 		lib.add_animation(StringName(name), anim)
 		src.free()
 
-## "attach": a held weapon. Placed every frame from the hands: grip at the
-## right hand, barrel along right hand -> left hand (a two-handed hold), so it
-## follows any retargeted clip without per-bone offsets. "placeholder_box" is
-## carried between the hands instead, and "only" lists the animations that hold it.
-##
-## With "bone" it's fixed to that one bone instead, for blades. "grip" (a point
-## in the weapon's own space) sits at "at" (metres, in the bone's space), its
-## "tip" direction points along "along", and its "edge" towards "edge_to".
-## "hide" shrinks bones away, for a weapon that brings its own hand.
-##
-## A list of these holds several things at once, such as a sword and a pistol.
-var _held: Array[Dictionary] = []      # {"at": its block, "node": Node3D}
-var _metre := 1.0            # model units per metre
-
-func _attach_held(m: Dictionary) -> void:
-	var blocks: Variant = cfg.get("attach", {})
-	if blocks.is_empty() or _skel == null:
-		return
-	_metre = float(m["height"]) / 1.8
-	for at: Dictionary in (blocks if blocks is Array else [blocks]):
-		for b in at.get("hide", []):
-			_skel.set_bone_pose_scale(_skel.find_bone(b), Vector3.ONE * 0.001)
-		var node: Node3D
-		match at.get("model", "placeholder_smg"):
-			"placeholder_smg":
-				node = _placeholder_smg()
-			"placeholder_pistol":
-				node = _placeholder_pistol()
-			"placeholder_box":
-				node = _placeholder_box()
-			_:
-				node = (load(at["model"]) as PackedScene).instantiate()
-		node.scale = Vector3.ONE * _metre * float(at.get("scale", 1.0))
-		_vp.add_child(node)
-		_held.append({"at": at, "node": node})
-
-func _show_held(id: String) -> void:
-	for h in _held:
-		h["node"].visible = id in h["at"].get("only", [id])
-
-static func _placeholder_box() -> Node3D:
-	var root := Node3D.new()
-	for b in [[Vector3(0.36, 0.3, 0.46), Vector3.ZERO, Color("8a6238")],      # card
-			[Vector3(0.07, 0.304, 0.464), Vector3.ZERO, Color("c2a878")]]:    # tape
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = b[2]
-		mat.roughness = 0.9
-		var bm := BoxMesh.new()
-		bm.size = b[0]
-		bm.material = mat
-		var mi := MeshInstance3D.new()
-		mi.mesh = bm
-		mi.position = b[1]
-		root.add_child(mi)
-	return root
-
-## -Z is the barrel (look_at convention); grip at the origin.
-static func _placeholder_smg() -> Node3D:
-	return _gun_of_boxes([[Vector3(0.07, 0.11, 0.36), Vector3(0, 0.03, -0.12)],    # receiver
-			[Vector3(0.035, 0.035, 0.18), Vector3(0, 0.05, -0.38)],         # barrel
-			[Vector3(0.05, 0.16, 0.06), Vector3(0, -0.07, -0.16)],          # magazine
-			[Vector3(0.05, 0.12, 0.05), Vector3(0, -0.05, 0.0)],            # grip
-			[Vector3(0.05, 0.07, 0.16), Vector3(0, 0.02, 0.13)]],           # stock
-			[Vector3(0.072, 0.015, 0.06), Vector3(0, 0.09, -0.2)])          # indicator
-
-static func _placeholder_pistol() -> Node3D:
-	return _gun_of_boxes([[Vector3(0.05, 0.07, 0.26), Vector3(0, 0.05, -0.1)],     # slide
-			[Vector3(0.045, 0.13, 0.06), Vector3(0, -0.03, 0.0)]],          # grip
-			[Vector3(0.052, 0.015, 0.1), Vector3(0, 0.075, -0.12)])         # indicator
-
-## Dark metal boxes ([size, centre]) and one lit in cyan.
-static func _gun_of_boxes(boxes: Array, lit: Array) -> Node3D:
-	var root := Node3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("2b2d33")
-	mat.roughness = 0.6
-	mat.metallic = 0.4
-	var light := StandardMaterial3D.new()
-	light.albedo_color = Color("3fc6d6")
-	light.emission_enabled = true
-	light.emission = Color("3fc6d6")
-	for b in boxes + [lit]:
-		var mi := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = b[0]
-		bm.material = light if b == lit else mat
-		mi.mesh = bm
-		mi.position = b[1]
-		root.add_child(mi)
-	return root
-
-func _place_held() -> void:
-	for h in _held:
-		if h["at"].has("bone"):
-			_place_on_bone(h["node"], h["at"])
-		else:
-			_place_between_hands(h["node"], h["at"])
-
-func _place_between_hands(node: Node3D, at: Dictionary) -> void:
-	var hand_r := _skel.find_bone(at.get("bone_r", "RightHand"))
-	var hand_l := _skel.find_bone(at.get("bone_l", "LeftHand"))
-	if hand_r < 0 or hand_l < 0:
-		return
-	var g := _skel.global_transform
-	var r := g * _skel.get_bone_global_pose(hand_r).origin
-	var l := g * _skel.get_bone_global_pose(hand_l).origin
-	var dir := (l - r)
-	# "level" 0..1 flattens a barrel that the hands would point up or down
-	dir.y *= 1.0 - float(at.get("level", 0.0))
-	if dir.length() < 0.001:
-		return
-	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
-	var pos := (r + l) / 2.0 if at.get("model", "") == "placeholder_box" else r
-	node.global_position = pos
-	node.look_at(pos + dir, up)
-
-func _place_on_bone(node: Node3D, at: Dictionary) -> void:
-	var bone := _skel.global_transform * _skel.get_bone_global_pose(_skel.find_bone(at["bone"]))
-	var b := bone.basis.orthonormalized()
-	var turn := b * _frame(at["along"], at["edge_to"]) * _frame(at["tip"], at["edge"]).inverse()
-	var size := _metre * float(at.get("scale", 1.0))
-	node.global_transform = Transform3D(turn.scaled_local(Vector3.ONE * size),
-		bone.origin + b * (_vec(at["at"]) * _metre) - turn * (_vec(at["grip"]) * size))
-
-static func _vec(a: Array) -> Vector3:
-	return Vector3(a[0], a[1], a[2])
-
-## Axes with x along `x` and y as close to `y` as it can be.
-static func _frame(x: Array, y: Array) -> Basis:
-	var vx := _vec(x).normalized()
-	var vz := vx.cross(_vec(y)).normalized()
-	return Basis(vx, vz.cross(vx), vz)
+var _held: RigHeld             # what "attach" puts in its hands
 
 ## Rest-pose bounds of every mesh, in world space.
 func _measure() -> Dictionary:
@@ -433,7 +306,7 @@ func _pose(clip: String, t: float, extra := {}) -> void:
 		# Walk in place: strip root motion so the pivot never drifts.
 		var p := _skel.get_bone_pose_position(_root_bone)
 		_skel.set_bone_pose_position(_root_bone, Vector3(_root_rest.x, p.y, _root_rest.z))
-	_place_held()
+	_held.place()
 
 func _below(bone: int, ancestor: int) -> bool:
 	while bone >= 0:
@@ -467,8 +340,8 @@ func _swap_to_normals() -> void:
 ## The model's meshes and those of whatever it holds.
 func _all_meshes() -> Array[Node]:
 	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
-	for h in _held:
-		meshes += h["node"].find_children("*", "MeshInstance3D", true, false)
+	if _held != null:
+		meshes += _held.meshes()
 	return meshes
 
 # --- output ---------------------------------------------------------------------

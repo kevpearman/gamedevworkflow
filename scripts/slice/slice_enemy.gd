@@ -68,6 +68,7 @@ var _anim_t := 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 16
 	collision_mask = LAYER_WORLD | LAYER_LOW | LAYER_PLAYER | 16
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING

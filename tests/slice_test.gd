@@ -234,7 +234,7 @@ func _faults(hz: float) -> void:
 	p.aim_override = Vector2.RIGHT
 	p._fire_left = 0.0
 	var b := p.fire()
-	await frames(2)
+	await frames(int(hz * 0.034))
 	check(is_instance_valid(b) and b.hit_what is StaticBody2D, "a shot can't pass through a crate you're touching")
 
 	await reset(Vector2(300, 560))
@@ -273,8 +273,8 @@ func _feel(hz: float, preset: int) -> void:
 	await _fresh()
 	var fx := SliceFx.it
 	await reset(Vector2(300, 560))
-	await hold(&"move_right", 4)
-	check(p.velocity.length() > p.speed * 0.95, "at full speed within 4 frames of pressing")
+	await hold(&"move_right", int(hz * 0.067))
+	check(p.velocity.length() > p.speed * 0.95, "at full speed within 0.07 s of pressing")
 	await frames(int(hz * 0.25))
 	check(p.velocity == Vector2.ZERO, "stopped within 0.25 s of letting go")
 	await reset(Vector2(700, 300))
@@ -447,6 +447,86 @@ func _samurai(hz: float) -> void:
 	SliceKit.current = 0
 	await _fresh()
 
+func _live(hz: float) -> void:
+	print("-- the live 3D body")
+	SliceKit.current = 0
+	SliceKit.live = true
+	await _fresh()
+	var model := p.body as SliceModel
+	check(model != null and p.glow == model.glow, "the player is drawn from the 3D model")
+	await reset(Vector2(400, 640))
+	# he shoots exactly the way he's turned, however he's running
+	var worst := 0.0
+	var off := 0.0
+	var fired := 0
+	for step in 24:
+		p.aim_override = Vector2.from_angle(step * 2.4)
+		Input.action_press(&"fire")
+		Input.action_press(&"move_right" if step % 4 < 2 else &"move_left")
+		for i in int(hz * 0.2):
+			var before := p.shots
+			await frames(1)
+			if p.shots > before:
+				fired += 1
+				worst = maxf(worst, absf(angle_difference(p.look, p.aim.angle())))
+		await get_tree().process_frame
+		off = maxf(off, absf(model._aim_error()))
+		Input.action_release(&"move_right")
+		Input.action_release(&"move_left")
+	Input.action_release(&"fire")
+	check(fired > 20 and worst < SlicePlayer.ON_TARGET, "no shot leaves before he's turned to it (%d shots, worst %.0f degrees)" % [fired, rad_to_deg(worst)])
+	check(off < 0.02, "and his gun is on the aim while his legs run (%.1f degrees)" % rad_to_deg(off))
+	p.aim_override = Vector2.RIGHT
+	await reset(Vector2(300, 600))
+	var ticks := 0
+	p.aim_override = Vector2.LEFT
+	while absf(angle_difference(p.look, PI)) > 0.01 and ticks < 60:
+		await frames(1)
+		ticks += 1
+	check(ticks <= int(hz * 0.2), "he turns right round in %.2f s" % (ticks / hz))
+	# QUICK, the preset to try first: nothing slows the controls
+	SliceFeel.level = 3
+	p.apply_feel()
+	await reset(Vector2(300, 640))
+	Input.action_press(&"move_right")
+	Input.action_press(&"fire")
+	await frames(int(hz * 0.3))
+	check(absf(p.velocity.length() - p.speed) < 1.0 and p.speed == 560.0, "with QUICK he runs at full speed while firing (%.0f)" % p.velocity.length())
+	Input.action_release(&"move_right")
+	Input.action_release(&"fire")
+	await frames(int(hz * 0.075))
+	check(p.velocity == Vector2.ZERO, "and stops dead within 0.075 s")
+	SliceFeel.level = 1
+	p.apply_feel()
+	# a gamepad with the right stick at rest: the shot goes the way he faces
+	p.aim_override = Vector2.ZERO
+	p.face_aim(0.5)                       # having just fired must not lock him to the old aim
+	p._pad = true
+	await hold(&"move_down", int(hz * 0.3))
+	check(p.aim.dot(Vector2.DOWN) > 0.99, "right stick at rest: he aims the way he runs %s" % p.aim)
+	p._pad = false
+	p.aim_override = Vector2.RIGHT
+	for id in ["idle", "run", "strafer", "strafel", "fire", "hit", "strike", "dash", "rise", "fall_back"]:
+		if not model.has_move(id):
+			check(false, "the live body has the move " + id)
+	SliceKit.current = 1
+	p.change_body()
+	await frames(2)
+	await _press(&"strike")
+	await frames(3)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(p.body is SliceModel and p.clip == "strike", "the samurai is live too, and strikes")
+	await frames(int(hz))
+	p.hp = 1
+	p._invuln = 0.0
+	p.hit(1, Vector2.LEFT)
+	await frames(int(hz * 0.5))
+	check(p.clip.begins_with("fall_") and p.body is SliceModel, "and falls (%s)" % p.clip)
+	SliceKit.current = 0
+	SliceKit.live = false
+	await _fresh()
+
 func _key_event(code: Key, down := true) -> InputEventKey:
 	var e := InputEventKey.new()
 	e.physical_keycode = code
@@ -454,6 +534,8 @@ func _key_event(code: Key, down := true) -> InputEventKey:
 	return e
 
 func _ready() -> void:
+	SliceKit.current = 0
+	SliceKit.live = false                 # the sheets first; _live() covers the 3D body
 	SliceFeel.level = 0          # these checks were written for "today"; _feel() covers the rest
 	main = load("res://scenes/slice/slice.tscn").instantiate()
 	add_child(main)
@@ -584,13 +666,13 @@ func _ready() -> void:
 	# ~190 px from crown to heel; the aerial and the leading foot add a little
 	check(tall > 170 and tall < 225, "he draws about as tall as the guards (%.0f px)" % tall)
 	await reset(Vector2(300, 400))
-	p.aim_override = Vector2.DOWN
+	p.aim_override = Vector2.RIGHT
 	Input.action_press(&"move_right")
 	await frames(4)
 	check(p.clip == "start" and p.velocity.x > 100.0, "he pushes off into the run, already moving (%s, %.0f px/s)" % [p.clip, p.velocity.x])
 	await frames(int(hz * 0.2))
-	check(p.clip == "run" and p.facing8() == 0, "running right while aiming down faces the run (%s_%d)" % [p.clip, p.facing8()])
-	p.face_aim(0.2)
+	check(p.clip == "run" and p.facing8() == 0, "running where he aims is a plain run (%s_%d)" % [p.clip, p.facing8()])
+	p.aim_override = Vector2.DOWN
 	await frames(2)
 	check(p.clip == "strafel" and p.facing8() == 6, "aiming down while moving right sidesteps to his left (%s_%d)" % [p.clip, p.facing8()])
 	Input.action_release(&"move_right")
@@ -727,6 +809,7 @@ func _ready() -> void:
 
 	SliceFeel.level = 1
 	await _samurai(hz)
+	await _live(hz)
 
 	print("\n%d/%d checks passed" % [_pass, _pass + _fail])
 	get_tree().quit(1 if _fail > 0 else 0)

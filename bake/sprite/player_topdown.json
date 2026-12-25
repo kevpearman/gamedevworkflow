@@ -177,7 +177,8 @@
   },
   "attach": {
     "model": "placeholder_smg",
-    "level": 0.7
+    "level": 0.7,
+    "scale": 1.5
   },
   "sheet_rows": 2
 }
