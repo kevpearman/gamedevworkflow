@@ -30,8 +30,7 @@ anything."* Melee must feel "more solid and visceral" too. So this pass has two
 jobs: remove the faults, then add weight.
 
 **Kev, 25 Dec, after playing the samurai build:** it feels clunkier than before.
-The fun fighting comes first and ranged is looked at again later. We've read that as
-melee first.
+**Gun fighting comes first, then melee,** which currently has more problems.
 
 ### The body fires the way it faces
 
@@ -708,10 +707,11 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 
 ## 15. What to build first
 
-1. **Facing and the 3D body trial** (section 2), in the existing Storage room.
+1. **Gun fighting feel:** facing and the 3D body trial (section 2), then running,
+   turning and shooting, in the existing Storage room. Kev judges whether this is fun
+   before anything else is added.
 2. **Melee feel:** the three cuts, the dash cut and cutting bullets, against guards.
-   Kev judges whether the blade is fun before anything else is added.
-   **Ranged tuning and the fight hack wait until then.**
+   The fight hack comes after both.
 3. **Calm rooms** in the greybox, which already has staff who spot you.
 4. **One jump:** the hover drone. If that isn't fun, rethink section 6 before
    making more machines.
