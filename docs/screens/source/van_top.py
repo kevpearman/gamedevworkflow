@@ -34,7 +34,7 @@ def prop(path,x,y,z=0,yaw=0,h=None,k=1):
 SIT=[('upperleg01.L',(1,0,0),-84),('upperleg01.R',(1,0,0),-84),('lowerleg01.L',(1,0,0),82),('lowerleg01.R',(1,0,0),82)]; ARM=lambda a,b:[('upperarm01.L',(1,0,0),-a),('upperarm01.R',(1,0,0),-a),('lowerarm01.L',(1,0,0),-b),('lowerarm01.R',(1,0,0),-b)]
 def person(name,x,y,z,yaw,pose=(),**kw):
     import people,copy
-    sp=copy.deepcopy(people.PEOPLE[name]); sp['pose']=list(pose); sp['shoes']='shoes01'; sp['extras']=[e for e in sp['extras'] if getattr(e,'__name__','') not in('stubble','sockets')]; sp.update(kw)
+    sp=copy.deepcopy(people.PEOPLE[name]); sp['pose']=list(pose); sp['shoes']='shoes01'; sp['extras']=[e for e in sp['extras'] if getattr(e,'__name__','') not in('stubble','sockets','beard')]; sp.update(kw)
     f.EXPR.update(people.EXPR); old=set(bpy.data.objects); f.person(sp,'neutral'); new=[o for o in bpy.data.objects if o not in old]; lo,hi=box(new); return place(new,x,y,z,yaw,1.0,(0,0,lo[2]))
 def shell(x,y,z,yaw,h=1.78):
     old=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=REPO+'/art/characters/courier_tripo/source/courier.glb'); new=[o for o in bpy.data.objects if o not in old]; arm=[o for o in new if o.type=='ARMATURE'][0]

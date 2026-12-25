@@ -218,6 +218,17 @@ matches, and one picture works in any colour.
 - **Dayshift is Pell's own head,** made younger, with different hair and clothes.
 - **Guards and Shells** use the models already in the game.
 
+### Pell
+
+**DECIDED (Kev, 25 Dec): the whole cast keeps the 3D portraits.** Kev's own picture of Pell is the
+reference for his face, and for his Tripo model later. It isn't used directly.
+
+- **Face, from Kev's picture:** cropped grey-brown hair, short grey beard, square wire glasses,
+  temple sockets with a cable, heavy brow and jaw.
+- **Clothes (Kev, 24 Dec): a B-movie action hero with something about him, but not streetwise.**
+  PROPOSED: a worn navy company jacket over a work shirt, with his old telephone headset round his neck.
+- The reference is `game-design/references/pell-face-kev.png` in the project files.
+
 ### Which models
 
 **DECIDED (Kev, 24 Dec):** these 3D models are good enough for now. Each character gets their
@@ -239,8 +250,7 @@ starting pictures are in `game-design/portrait-bases/` in the project files if i
 | **R&D and up** | Femi, Marchetti (one face, used three times), Stray, Percival, Crane | Crane |
 | **The other fifty-one** | The same heads with different settings, hair and clothes | Not yet |
 
-**Still rough:** clothes come from a small free wardrobe, so Pell's cardigan is really a
-jacket and Moss has no work coat.
+**Still rough:** clothes come from a small free wardrobe, so Moss has no work coat.
 
 ### Where the parts come from
 

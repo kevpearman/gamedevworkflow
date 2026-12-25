@@ -17,7 +17,7 @@ neither kept in this repo.
 | `python feeds.py`, then `python van_top.py 1 14` | The van, from the game's camera. Run `tint.py` and the guard first |
 | `python van.py main 1 14` | The title street |
 
-- **Change a person** in `people.py`. **Glasses, hats, headsets** are in `worn.py`.
+- **Change a person** in `people.py`. Pell's hair, beard and jacket are in `pell.py`. **Glasses, hats, headsets** are in `worn.py`.
 - `van.py` and `van_top.py` also need Poly Haven models (CC0, glTF, 1k) in the scratch folder's `ph`:
   metal_office_desk, vintage_radio_transceiver, metal_stool_01, metal_tool_chest,
   desk_lamp_arm_01, retro_multimeter, circuit_board, boombox, cassette_player,
