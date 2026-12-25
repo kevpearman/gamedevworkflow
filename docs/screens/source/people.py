@@ -1,0 +1,42 @@
+import worn as k, pell as pw
+EXPR={'neutral':{},
+'talking':{'mouth-open':.17,'mouth-parling':.35,'eyebrows-@-up':.25},
+'concerned':{'eyebrows-@-inner-up':.9,'mouth-depression':.45,'eye-@-opened-up':.3},
+'grim':{'eyebrows-@-down':.95,'mouth-compression':.55,'eye-@-slit':.45,'mouth-depression':.3},
+'smirk':{'mouth-corner-puller':.55,'eyebrows-left-up':.7,'eye-@-slit':.25},
+'_gaze':{'concerned':(4,0)}}
+DK=dict(sat=0); 
+def O(id,val=.5,**kw): return dict(id=id,sat=0,val=val,**kw)
+def H(id,val=1,sat=0,**kw): return dict(id=id,sat=sat,val=val,**kw)
+PEOPLE={
+'pell':dict(sex='male',age={'old':.66,'young':.34},skin='skin_old_caucasian_male.jpg',bump=1.5,weight='average',muscle='average',eyes='eyes_grey.png',
+  face={'head/head-rectangular':.45,'head/head-square':.2,'cheek/@cheek-volume-decr':.55,'cheek/@cheek-bones-incr':.45,'eyes/@eye-bag-incr':.6,'eyes/@eye-height2-decr':.15,'forehead/forehead-scale-vert-decr':.45,'eyebrows/eyebrows-angle-down':.2,'eyebrows/eyebrows-trans-down':.35,'eyebrows/eyebrows-trans-forward':.3,'nose/nose-scale-vert-incr':.3,'nose/nose-width2-incr':.35,'nose/nose-hump-incr':.15,'chin/chin-width-incr':.35,'chin/chin-prominent-incr':.35,'chin/chin-bones-incr':.5,'mouth/mouth-laugh-lines-in':.7,'neck/neck-scale-horiz-incr':.2},
+  outfit=O('male_casualsuit01',1.15),hair=[],brows=H('eyebrow009',.9),extras=[pw.square,k.sockets,pw.beard,pw.crop,pw.outfit]),
+'dayshift':dict(sex='male',age={'old':.18,'young':.82},skin='skin_middleage_caucasian_male.jpg',bump=.5,
+  face={'head/head-rectangular':.35,'head/head-square':.1,'cheek/@cheek-volume-decr':.3,'cheek/@cheek-bones-incr':.35,'eyes/@eye-bag-incr':.15,'forehead/forehead-scale-vert-decr':.45,'eyebrows/eyebrows-trans-down':.4,'eyebrows/eyebrows-trans-forward':.3,'nose/nose-scale-vert-incr':.3,'nose/nose-width2-incr':.3,'nose/nose-hump-incr':.15,'chin/chin-width-incr':.3,'chin/chin-prominent-incr':.3,'chin/chin-bones-incr':.4},eyes='eyes_grey.png',
+  outfit=O('male_elegantsuit01',1.3),hair=[H('culturalibre_hair_02',1.3)],brows=H('eyebrow009',.6),extras=[pw.square,k.headset(mat='cream')]),
+'mags':dict(sex='female',age={'old':1},race={'african':.55,'caucasian':.45},skin='skin_old_african_female.jpg',sgam=.66,rough=.56,bump=1.6,weight='average',
+  face={'cheek/@cheek-bones-incr':.5,'cheek/@cheek-volume-decr':.4,'eyes/@eye-bag-incr':.8,'head/head-age-incr':.8,'mouth/mouth-laugh-lines-in':.9,'neck/neck-scale-horiz-decr':.4,'mouth/mouth-upperlip-volume-incr':.4,'chin/chin-width-decr':.4},
+  outfit=O('male_casualsuit01',.6),hair=[H('short02',2.3)],brows=H('eyebrow007',1.2),extras=[k.lens_up,k.earpiece]),
+'quill':dict(sex='female',age={'old':.15,'young':.85},race={'caucasian':.5,'asian':.5},muscle='average',weight='min',skin='skin_middleage_caucasian_female.jpg',bump=.5,
+  face={'head/head-oval':.6,'chin/chin-width-incr':.5,'chin/chin-prominent-incr':.3,'eyes/@eye-bag-incr':.8,'cheek/@cheek-volume-decr':.8,'cheek/@cheek-bones-incr':.6,'mouth/mouth-scale-vert-decr':.3},
+  outfit=O('male_worksuit01',.55),hair=[],brows=H('eyebrow005',.8),extras=[k.loupe]),
+'moss':dict(sex='male',age={'old':.7,'young':.3},weight='max',skin='skin_old_caucasian_male.jpg',bump=1,
+  face={'head/head-round':.6,'nose/nose-volume-incr':.6,'neck/neck-double-incr':.6,'cheek/@cheek-volume-incr':.4},gaze=(-16,0),
+  outfit=O('male_casualsuit01',.7),hair=[],brows=H('eyebrow008',1.5),extras=[k.beanie,k.stubble,k.pencil],trim=(.045,.035)),
+'boyle':dict(sex='male',age={'old':.6,'young':.4},weight='max',muscle='max',skin='skin_middleage_caucasian_male.jpg',bump=.8,
+  face={'head/head-square':.7,'nose/nose-scale-horiz-incr':.6,'neck/neck-double-incr':.4,'neck/neck-scale-horiz-incr':.4},
+  outfit=O('male_worksuit01',.7),hair=[H('short04',2.4)],brows=H('eyebrow009',1.6),extras=[k.moustache,k.headset(mic=False,mat='orange',r=.034)]),
+'teo':dict(sex='male',age={'young':1},race={'caucasian':.5,'african':.2,'asian':.3},weight='min',skin='skin_young_caucasian_male.jpg',bump=.3,sgam=1.3,gaze=(14,0),
+  face={'head/head-triangular':.2,'ears/@ear-scale-incr':.4,'nose/nose-scale-horiz-incr':.2},
+  outfit=O('male_casualsuit06',.35),hair=[H('culturalibre_hair_05',.8)],brows=H('eyebrow006',.6),extras=[k.vest,k.lanyard]),
+'joan':dict(sex='female',age={'old':.38,'young':.62},skin='skin_middleage_caucasian_female.jpg',bump=.5,
+  face={'head/head-round':.3,'cheek/@cheek-volume-incr':.3,'mouth/mouth-angles-up':.5},
+  outfit=O('female_elegantsuit01',1.2),hair=[H('toigo_curled_under_bob',.9)],brows=H('eyebrow010',.8),extras=[k.headset(both=False),k.pearls]),
+'oona':dict(sex='female',age={'old':.3,'young':.7},race={'african':.8,'caucasian':.2},weight='max',skin='skin_middleage_african_female.jpg',sgam=.75,bump=.5,
+  face={'head/head-round':.6,'cheek/@cheek-volume-incr':.5},
+  outfit=O('male_casualsuit03',1.5),hair=[H('afro01',.7)],brows=H('eyebrow002',.6),extras=[k.glasses(mat='dark',r=.0016,sq=3,rx=.026,rz=.019),k.pearls]),
+'crane':dict(sex='female',age={'old':1},weight='min',skin='skin_old_caucasian_female.jpg',bump=1.3,
+  face={'head/head-age-incr':.7,'cheek/@cheek-volume-decr':.8,'cheek/@cheek-bones-incr':.5,'eyes/@eye-bag-incr':.8,'mouth/mouth-scale-vert-decr':.4,'nose/nose-hump-incr':.4},
+  outfit=O('toigo_female_double-breasted_suit',.55),hair=[H('rehmanpolanski_hair_bun_brown',3.4)],brows=H('eyebrow007',1.6),extras=[k.pearls]),
+}
