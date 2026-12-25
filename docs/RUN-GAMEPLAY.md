@@ -707,6 +707,9 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 
 ## 15. What to build first
 
+**On hold, Kev, 25 Dec:** nothing past step 1 starts until the character feels good to
+move and shoot with. If that can't be made fun, the game goes back to the drawing board.
+
 1. **Gun fighting feel:** facing and the 3D body trial (section 2), then running,
    turning and shooting, in the existing Storage room. Kev judges whether this is fun
    before anything else is added.
