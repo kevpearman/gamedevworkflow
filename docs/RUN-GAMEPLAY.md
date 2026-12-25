@@ -42,7 +42,7 @@ The odd angles have a cause. The baked body has only 8 facings, so it can be up 
 
 | Controls | What happens |
 |---|---|
-| **Mouse** | The body turns to the cursor when you shoot or strike, then the blow lands along the way it faces |
+| **Mouse** | The chest and gun follow the cursor **all the time**, not just when you fire. Shots leave along the gun |
 | **Gamepad, right stick in use** | The body faces the right stick |
 | **Gamepad, right stick at rest** | The body faces the way you move, and shots and cuts go that way |
 
@@ -52,6 +52,23 @@ The odd angles have a cause. The baked body has only 8 facings, so it can be up 
 - A committed cut keeps its direction. You can turn again between cuts.
 - **On trial:** a live 3D player in place of the baked one, which can turn to any angle
   and blend between moves. If the baked body stays, it needs at least 16 facings.
+
+### The disconnect
+
+**Kev, 25 Dec:** the clunkiness isn't the weight. There's "something of a disconnect
+when controlling the character". Reading the code turned up five places where what you
+do and what you see come apart. Which one matters most is for playtesting to say.
+
+| What you do | What the build does | Fix |
+|---|---|---|
+| Move the mouse while running | **Nothing.** The body faces where it runs, flips to the cursor for 0.4 s when you fire, then flips back | Chest and gun always follow the cursor |
+| Look for where you're aiming | There's no crosshair, only the Windows pointer | A crosshair that kicks when you fire and marks hits |
+| Turn | The body jumps between 8 poses with nothing in between | Smooth turning, in the live 3D trial |
+| Run | The legs show about 17 pictures a second while the body slides at 60 | Live 3D animation, at the screen's own rate |
+| Fire on a gamepad with the right stick at rest | The shot goes towards wherever the **mouse** was left | Fire the way the body faces |
+
+Also to check: the game moves things 60 times a second with no smoothing between steps,
+which judders on a faster screen.
 
 ### Faults
 
