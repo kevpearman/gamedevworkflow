@@ -29,6 +29,31 @@ crew to `TEAM.md` and plot to `STORY.md`. All of those are also drafts.
 anything."* Melee must feel "more solid and visceral" too. So this pass has two
 jobs: remove the faults, then add weight.
 
+**Kev, 25 Dec, after playing the samurai build:** it feels clunkier than before.
+The fun fighting comes first and ranged is looked at again later. We've read that as
+melee first.
+
+### The body fires the way it faces
+
+**Kev's rule:** you fire the way you're facing, or you turn to face where you want to
+fire, depending on the controls. Shots and cuts never leave at an odd angle.
+
+The odd angles have a cause. The baked body has only 8 facings, so it can be up to
+22 degrees away from where the shot goes.
+
+| Controls | What happens |
+|---|---|
+| **Mouse** | The body turns to the cursor when you shoot or strike, then the blow lands along the way it faces |
+| **Gamepad, right stick in use** | The body faces the right stick |
+| **Gamepad, right stick at rest** | The body faces the way you move, and shots and cuts go that way |
+
+- The turn is fast, about 0.08 s for a full half-turn, so it's seen but not waited for.
+- The legs follow the movement and the chest follows the aim. Past about 90 degrees
+  apart, the legs run backwards instead of the waist twisting further.
+- A committed cut keeps its direction. You can turn again between cuts.
+- **On trial:** a live 3D player in place of the baked one, which can turn to any angle
+  and blend between moves. If the baked body stays, it needs at least 16 facings.
+
 ### Faults
 
 These are in the code on `main` today. Only the last needs new animation.
@@ -683,9 +708,10 @@ Checked against `TEAM.md`. None of the five clash. Small notes:
 
 ## 15. What to build first
 
-1. **Feel pass** (section 2) in the existing Storage room.
-2. **The three cuts, cutting bullets, and the fight hack**, on guards and doors only.
-   Kev judges whether the blade is good enough to build runs on.
+1. **Facing and the 3D body trial** (section 2), in the existing Storage room.
+2. **Melee feel:** the three cuts, the dash cut and cutting bullets, against guards.
+   Kev judges whether the blade is fun before anything else is added.
+   **Ranged tuning and the fight hack wait until then.**
 3. **Calm rooms** in the greybox, which already has staff who spot you.
 4. **One jump:** the hover drone. If that isn't fun, rethink section 6 before
    making more machines.
