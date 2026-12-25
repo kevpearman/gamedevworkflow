@@ -227,7 +227,7 @@ reference for his face, and for his Tripo model later. It isn't used directly.
   temple sockets with a cable, heavy brow and jaw.
 - **Clothes (Kev, 24 Dec): a B-movie action hero with something about him, but not streetwise.**
   PROPOSED: a worn navy company jacket over a work shirt, with his old telephone headset round his neck.
-- The reference is `game-design/references/pell-face-kev.png` in the project files.
+- The reference is `characters/runner-portrait-v1.png` in the project files.
 
 ### Which models
 
