@@ -109,8 +109,10 @@ drawn as an old outside-broadcast lorry; the crew still call it "the van".
 - **Good gear from the start.** Upgrades improve working equipment, they don't fill an empty van.
   It stays early 80s: glass monitors, tape reels, cables. Cyan light is equipment, amber is people.
 
-**PROPOSED: you walk Pell around it,** with the same controls as a run. **Tab** goes straight to
-picking a body from anywhere, so a quick restart never needs the walk.
+**DECIDED (Kev, 25 Dec): no walking around for now.** The keys move you between the sections.
+
+PROPOSED keys: left and right step to the next section, up and down switch between the back
+wall and the near side, **E** opens it, and **Tab** goes straight to picking a body.
 
 | Spot | What it is | Opens |
 |---|---|---|
@@ -125,9 +127,6 @@ picking a body from anywhere, so a quick restart never needs the walk.
 
 The sofa end leaves room for more crew. It fills up as `TEAM.md` describes, with a barcode on
 the wall for each lost body. A label glows when there's something new.
-
-**What walking needs:** Pell as a walking sprite, baked like the guard. The first playable can
-start with this picture and jump between spots, then add the walk.
 
 **Not matched yet:** the title screen still shows the smaller van.
 
@@ -266,8 +265,8 @@ with no credit needed.
 3. The full-screen call, enough for the opening.
 4. Pick a body, with the voice row hidden.
 5. The end-of-run screen.
-6. The van picture, jumping between spots. Walking comes after.
+6. The van picture, with keys to move between the sections.
 
 ## 8. Open for Kev
 
-1. Walk Pell around the van, or jump between the spots?
+1. Pell's clothes: does the company jacket strike the right balance (section 6)?
