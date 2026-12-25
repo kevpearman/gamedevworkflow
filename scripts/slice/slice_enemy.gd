@@ -68,6 +68,7 @@ var _anim_t := 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 16
 	collision_mask = LAYER_WORLD | LAYER_LOW | LAYER_PLAYER | 16
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -202,17 +203,18 @@ func hit(dmg: int, dir: Vector2) -> void:
 		state = State.MOVE
 	_play_once("hit", 0.3)
 
-## A blow landed up close: it throws the guard, and always spoils its aim.
-func struck(dmg: int, dir: Vector2) -> void:
+## A blow landed up close: it throws the guard (`throw` is how much of the full
+## distance; a clean cut barely moves him), and always spoils its aim.
+func struck(dmg: int, dir: Vector2, throw := 1.0) -> void:
 	if state == State.DEAD:
 		return
 	hp -= dmg
 	_flash = 0.12
 	SliceFx.body_hit(global_position, dir, 2.0)
 	if hp <= 0:
-		_die(dir, SliceFeel.v("strike_throw"))
+		_die(dir, SliceFeel.v("strike_throw") * throw)
 		return
-	_knock = dir * SliceFeel.v("strike_throw")
+	_knock = dir * SliceFeel.v("strike_throw") * throw
 	_thrown = true
 	_stagger = maxf(_stagger, SliceFeel.v("strike_stagger"))
 	if state == State.AIM:

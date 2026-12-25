@@ -351,12 +351,28 @@ code from each room's `atmos` data: additive light cones and dust under wall
 lamps, steam from floor grates, puddles with a specular CanvasTexture, seeded
 grime, painted markings (squashed by sin 35 for the 3/4 view), one flickering
 lamp per room, and a vignette + grain screen layer.
+**Live 3D player (25 Dec, a trial):** `scripts/slice/slice_model.gd` draws the player from the
+3D model every frame instead of a baked sheet; V switches between the two (`SliceKit.live`). It
+reads the same bake configs, blends every pose, runs the legs any way while the chest and gun
+stay on the cursor, and feeds colour, normals and glow into a CanvasTexture so the room's 2D
+lights still work. The camera's slant flattens angles, so a figure must turn by `floor_angle()`
+to look as if it points along the shot. A gun body faces the cursor all the time
+(`faces_aim`), and shots leave from the barrel as drawn. The slice runs physics at 120 Hz with
+interpolation on, set in `slice_main.gd`, so anything that teleports must call
+`reset_physics_interpolation()`. The guards are still sheets.
+
+**Bodies (24 Dec):** `scripts/slice/slice_kit.gd` lists the playable bodies (Q switches): sheets,
+the row of blows on the strike button, rounds and the bullet-cutting window. A new body or blade
+is a new entry there plus a bake. Not built yet from the samurai's design: slowed time after a
+kill, the second dash as an ability, and takedowns.
+
 **Feel (24 Dec):** `scripts/slice/slice_feel.gd` holds every weight number in
-three presets, switched in game with Tab (today, heavy, very heavy). The bug
-fixes apply to all three. `slice_fx.gd` plays the reactions: camera, freeze
+four presets, switched in game with Tab (quick, today, heavy, very heavy). Quick is
+the default: the world reacts hard and nothing slows the controls. The bug
+fixes apply to all of them. `slice_fx.gd` plays the reactions: camera, freeze
 frames, muzzle light, sparks, litter, sound (`assets/sfx/`, SFX bus). A freeze
 slows `Engine.time_scale` and is timed in physics ticks, which keep their real
-rate. Presses are buffered 0.15 s. The player's
+rate. Presses are buffered 0.2 s. The player's
 action set is `bake/sprite/player_topdown.json`: Mixamo clips on the player's
 rig (all import with the same BoneMap; `art/characters/anims/SOURCE.md` lists
 them). Fast moves (strike, dive roll, push-off, stop) show moments picked from a
@@ -367,7 +383,7 @@ feet don't slide. His body is the work-frame Shell
 (`art/characters/workframe/`, how it was made: `docs/PLAYER-MODEL.md`), with a
 "glow" sheet that keeps his cyan lights bright in the dark. `tests/feel_demo.tscn`
 plays one scripted fight in a chosen preset, to film or grab frames.
-`tests/slice_test.tscn` (142 checks) and `tests/slice_capture.tscn` (frames).
+`tests/slice_test.tscn` (166 checks) and `tests/slice_capture.tscn` (frames).
 The project now runs at 1920x1080 with `canvas_items` stretch and linear
 filtering; the atrium tests still pass.
 

@@ -1,0 +1,336 @@
+{
+  "_doc": "The street samurai's action set: Kev's body with the katana in both hands and Mixamo's Great Sword clips. \"poses\" are moments picked out of a clip (seconds), for moves the game plays faster than the clip. fire holds a pistol in the free hand. 372 px cells at 3x (the other bodies are 384 at 4x): the sword needs a wide frame, and 4x would double the memory the sheet takes.",
+  "model": "res://art/characters/samurai/source/samurai.glb",
+  "glow": true,
+  "facing_yaw_deg": 90.0,
+  "camera_elevation_deg": 35.0,
+  "directions": 8,
+  "register": "pivot",
+  "root_bone": "Hips",
+  "lock_root_xz": true,
+  "cell": 124,
+  "figure_px": 63,
+  "ground_row": 98,
+  "supersample": 6,
+  "smooth_scale": 3,
+  "pixel_coverage": 0.45,
+  "smooth_variants": [
+    0.5
+  ],
+  "animations": [
+    {
+      "id": "idle",
+      "clip": "idle",
+      "frames": 4
+    },
+    {
+      "id": "run",
+      "clip": "run",
+      "frames": 8
+    },
+    {
+      "id": "strafer",
+      "clip": "strafe_r",
+      "frames": 8
+    },
+    {
+      "id": "strafel",
+      "clip": "strafe_l",
+      "frames": 8
+    },
+    {
+      "id": "fire",
+      "poses": [
+        {
+          "clip": "point",
+          "t": 0.46
+        },
+        {
+          "clip": "point",
+          "t": 0.54
+        },
+        {
+          "clip": "point",
+          "t": 0.61
+        }
+      ]
+    },
+    {
+      "id": "hit",
+      "poses": [
+        {
+          "clip": "flinch",
+          "t": 0.28
+        },
+        {
+          "clip": "flinch",
+          "t": 0.5
+        }
+      ]
+    },
+    {
+      "id": "strike",
+      "poses": [
+        {
+          "clip": "cut_a",
+          "t": 0.25
+        },
+        {
+          "clip": "cut_a",
+          "t": 0.47
+        },
+        {
+          "clip": "cut_a",
+          "t": 0.61
+        },
+        {
+          "clip": "cut_a",
+          "t": 0.69
+        },
+        {
+          "clip": "cut_a",
+          "t": 0.83
+        },
+        {
+          "clip": "cut_a",
+          "t": 1.0
+        }
+      ]
+    },
+    {
+      "id": "strike2",
+      "poses": [
+        {
+          "clip": "cut_b",
+          "t": 0.71
+        },
+        {
+          "clip": "cut_b",
+          "t": 0.79
+        },
+        {
+          "clip": "cut_b",
+          "t": 0.88
+        },
+        {
+          "clip": "cut_b",
+          "t": 0.96
+        },
+        {
+          "clip": "cut_b",
+          "t": 1.05
+        },
+        {
+          "clip": "cut_b",
+          "t": 1.22
+        }
+      ]
+    },
+    {
+      "id": "strike3",
+      "poses": [
+        {
+          "clip": "spin",
+          "t": 0.9
+        },
+        {
+          "clip": "spin",
+          "t": 1.1
+        },
+        {
+          "clip": "spin",
+          "t": 1.2
+        },
+        {
+          "clip": "spin",
+          "t": 1.3
+        },
+        {
+          "clip": "spin",
+          "t": 1.45
+        },
+        {
+          "clip": "spin",
+          "t": 1.65
+        }
+      ]
+    },
+    {
+      "id": "draw_cut",
+      "poses": [
+        {
+          "clip": "slide",
+          "t": 1.12
+        },
+        {
+          "clip": "slide",
+          "t": 1.27
+        },
+        {
+          "clip": "slide",
+          "t": 1.42
+        },
+        {
+          "clip": "slide",
+          "t": 1.56
+        },
+        {
+          "clip": "slide",
+          "t": 1.71
+        },
+        {
+          "clip": "slide",
+          "t": 1.9
+        }
+      ]
+    },
+    {
+      "id": "dash",
+      "poses": [
+        {
+          "clip": "slide",
+          "t": 0.25
+        },
+        {
+          "clip": "slide",
+          "t": 0.39
+        },
+        {
+          "clip": "slide",
+          "t": 0.54
+        },
+        {
+          "clip": "slide",
+          "t": 0.69
+        }
+      ]
+    },
+    {
+      "id": "rise",
+      "poses": [
+        {
+          "clip": "slide",
+          "t": 0.83
+        },
+        {
+          "clip": "slide",
+          "t": 0.98
+        },
+        {
+          "clip": "slide",
+          "t": 1.12
+        }
+      ]
+    },
+    {
+      "id": "parry",
+      "poses": [
+        {
+          "clip": "block",
+          "t": 0.31
+        },
+        {
+          "clip": "block",
+          "t": 0.4
+        }
+      ]
+    },
+    {
+      "id": "skid",
+      "poses": [
+        {
+          "clip": "turn",
+          "t": 0.05
+        },
+        {
+          "clip": "turn",
+          "t": 0.11
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "poses": [
+        {
+          "clip": "crouch",
+          "t": 0.3
+        },
+        {
+          "clip": "crouch",
+          "t": 0.18
+        },
+        {
+          "clip": "crouch",
+          "t": 0.06
+        }
+      ]
+    }
+  ],
+  "palette": "res://art/palette.hex",
+  "out_dir": "res://art/characters/samurai_topdown/",
+  "extra_clips": {
+    "idle": "res://art/characters/samurai/anims/great_sword_idle.fbx#mixamo_com",
+    "run": "res://art/characters/samurai/anims/great_sword_run_2.fbx#mixamo_com",
+    "strafe_r": "res://art/characters/samurai/anims/great_sword_strafe_4.fbx#mixamo_com",
+    "strafe_l": "res://art/characters/samurai/anims/great_sword_strafe_3.fbx#mixamo_com",
+    "point": "res://art/characters/samurai/anims/spell_cast.fbx#mixamo_com",
+    "flinch": "res://art/characters/samurai/anims/great_sword_impact_3.fbx#mixamo_com",
+    "cut_a": "res://art/characters/samurai/anims/great_sword_slash.fbx#mixamo_com",
+    "cut_b": "res://art/characters/samurai/anims/great_sword_slash_3.fbx#mixamo_com",
+    "spin": "res://art/characters/samurai/anims/great_sword_high_spin_attack.fbx#mixamo_com",
+    "slide": "res://art/characters/samurai/anims/great_sword_slide_attack.fbx#mixamo_com",
+    "block": "res://art/characters/samurai/anims/great_sword_blocking.fbx#mixamo_com",
+    "turn": "res://art/characters/samurai/anims/great_sword_180_turn_2.fbx#mixamo_com",
+    "crouch": "res://art/characters/samurai/anims/great_sword_crouching.fbx#mixamo_com"
+  },
+  "attach": [
+    {
+      "model": "res://art/props/weapons/katana/source/katana.glb",
+      "bone": "RightHand",
+      "grip": [
+        0.27,
+        0.045,
+        0.0
+      ],
+      "at": [
+        0.0,
+        0.09,
+        0.03
+      ],
+      "tip": [
+        -1,
+        0,
+        0
+      ],
+      "along": [
+        1,
+        0,
+        0
+      ],
+      "edge": [
+        0,
+        -1,
+        0
+      ],
+      "edge_to": [
+        0,
+        1,
+        0
+      ],
+      "scale": 1.15
+    },
+    {
+      "model": "placeholder_pistol",
+      "bone_r": "LeftUpperArm",
+      "bone_l": "LeftHand",
+      "in_far_hand": true,
+      "level": 1.0,
+      "scale": 1.3,
+      "only": [
+        "fire"
+      ]
+    }
+  ],
+  "metal": 0.35,
+  "sheet_rows": 2
+}

@@ -59,7 +59,8 @@ func _run() -> void:
 	_load_model()
 	await _frames(3)
 	var m := _measure()
-	_attach_gun(m)
+	if _skel != null:
+		_held = RigHeld.new(_skel, _vp, float(m["height"]) / 1.8, cfg.get("attach", {}))
 	_place_camera(m, cell * ss)
 	await _frames(2)
 
@@ -72,7 +73,8 @@ func _run() -> void:
 			colour.append(await _grab())
 			shots.append({"id": "still", "clip": "", "t": 0.0, "dir": d})
 		for anim in cfg["animations"]:
-			_show_held(anim["id"])
+			if _held != null:
+				_held.show(anim["id"])
 			if anim.has("poses"):
 				for pose in anim["poses"]:
 					_pose(pose["clip"], pose["t"], pose)
@@ -94,7 +96,8 @@ func _run() -> void:
 	var normal := []
 	for s in shots:
 		_face(s["dir"])
-		_show_held(s["id"])
+		if _held != null:
+			_held.show(s["id"])
 		_pose(s["clip"], s["t"], s.get("pose", {}))
 		normal.append(await _grab())
 	var glow := []
@@ -102,7 +105,8 @@ func _run() -> void:
 		_swap_to_glow()
 		for s in shots:
 			_face(s["dir"])
-			_show_held(s["id"])
+			if _held != null:
+				_held.show(s["id"])
 			_pose(s["clip"], s["t"], s.get("pose", {}))
 			glow.append(await _grab())
 	_write(shots, colour, normal, glow, m)
@@ -160,6 +164,11 @@ func _load_model() -> void:
 		_model = ps.instantiate()
 	_vp.add_child(_model)
 	_model.rotation.y = deg_to_rad(float(cfg["facing_yaw_deg"]))
+	if cfg.has("metal"):
+		# Bare metal has nothing to reflect in here and bakes black: "metal"
+		# (0 to 1) turns it down so chrome shows its own pale colour.
+		for mi: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+			(mi.get_active_material(0) as BaseMaterial3D).metallic *= float(cfg["metal"])
 	var sk := _model.find_children("*", "Skeleton3D", true, false)
 	var aps := _model.find_children("*", "AnimationPlayer", true, false)
 	if not sk.is_empty() and aps.is_empty() and cfg.has("extra_clips"):
@@ -201,91 +210,7 @@ func _add_extra_clips() -> void:
 		lib.add_animation(StringName(name), anim)
 		src.free()
 
-## "attach": a held weapon. Placed every frame from the hands: grip at the
-## right hand, barrel along right hand -> left hand (a two-handed hold), so it
-## follows any retargeted clip without per-bone offsets. "placeholder_box" is
-## carried between the hands instead, and "only" lists the animations that hold it.
-var _gun: Node3D
-var _hand_r := -1
-var _hand_l := -1
-
-func _attach_gun(m: Dictionary) -> void:
-	var at: Dictionary = cfg.get("attach", {})
-	if at.is_empty() or _skel == null:
-		return
-	_hand_r = _skel.find_bone(at.get("bone_r", "RightHand"))
-	_hand_l = _skel.find_bone(at.get("bone_l", "LeftHand"))
-	var k := float(m["height"]) / 1.8          # metres -> model units
-	if at.get("model", "placeholder_smg") == "placeholder_smg":
-		_gun = _placeholder_smg()
-	elif at["model"] == "placeholder_box":
-		_gun = _placeholder_box()
-	else:
-		_gun = (load(at["model"]) as PackedScene).instantiate()
-	_gun.scale = Vector3.ONE * k * float(at.get("scale", 1.0))
-	_vp.add_child(_gun)
-
-func _show_held(id: String) -> void:
-	if _gun != null:
-		_gun.visible = id in cfg["attach"].get("only", [id])
-
-static func _placeholder_box() -> Node3D:
-	var root := Node3D.new()
-	for b in [[Vector3(0.36, 0.3, 0.46), Vector3.ZERO, Color("8a6238")],      # card
-			[Vector3(0.07, 0.304, 0.464), Vector3.ZERO, Color("c2a878")]]:    # tape
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = b[2]
-		mat.roughness = 0.9
-		var bm := BoxMesh.new()
-		bm.size = b[0]
-		bm.material = mat
-		var mi := MeshInstance3D.new()
-		mi.mesh = bm
-		mi.position = b[1]
-		root.add_child(mi)
-	return root
-
-static func _placeholder_smg() -> Node3D:
-	var root := Node3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("2b2d33")
-	mat.roughness = 0.6
-	mat.metallic = 0.4
-	var light := StandardMaterial3D.new()
-	light.albedo_color = Color("3fc6d6")
-	light.emission_enabled = true
-	light.emission = Color("3fc6d6")
-	# -Z is the barrel (look_at convention); grip at the origin.
-	for b in [[Vector3(0.07, 0.11, 0.36), Vector3(0, 0.03, -0.12), mat],    # receiver
-			[Vector3(0.035, 0.035, 0.18), Vector3(0, 0.05, -0.38), mat],   # barrel
-			[Vector3(0.05, 0.16, 0.06), Vector3(0, -0.07, -0.16), mat],    # magazine
-			[Vector3(0.05, 0.12, 0.05), Vector3(0, -0.05, 0.0), mat],      # grip
-			[Vector3(0.05, 0.07, 0.16), Vector3(0, 0.02, 0.13), mat],      # stock
-			[Vector3(0.072, 0.015, 0.06), Vector3(0, 0.09, -0.2), light]]: # indicator
-		var mi := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = b[0]
-		bm.material = b[2]
-		mi.mesh = bm
-		mi.position = b[1]
-		root.add_child(mi)
-	return root
-
-func _place_gun() -> void:
-	if _gun == null or _hand_r < 0 or _hand_l < 0:
-		return
-	var g := _skel.global_transform
-	var r := g * _skel.get_bone_global_pose(_hand_r).origin
-	var l := g * _skel.get_bone_global_pose(_hand_l).origin
-	var dir := (l - r)
-	# "level" 0..1 flattens a barrel that the hands would point up or down
-	dir.y *= 1.0 - float(cfg["attach"].get("level", 0.0))
-	if dir.length() < 0.001:
-		return
-	var up := Vector3.UP if absf(dir.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
-	var at := (r + l) / 2.0 if cfg["attach"]["model"] == "placeholder_box" else r
-	_gun.global_position = at
-	_gun.look_at(at + dir, up)
+var _held: RigHeld             # what "attach" puts in its hands
 
 ## Rest-pose bounds of every mesh, in world space.
 func _measure() -> Dictionary:
@@ -381,7 +306,7 @@ func _pose(clip: String, t: float, extra := {}) -> void:
 		# Walk in place: strip root motion so the pivot never drifts.
 		var p := _skel.get_bone_pose_position(_root_bone)
 		_skel.set_bone_pose_position(_root_bone, Vector3(_root_rest.x, p.y, _root_rest.z))
-	_place_gun()
+	_held.place()
 
 func _below(bone: int, ancestor: int) -> bool:
 	while bone >= 0:
@@ -407,19 +332,23 @@ func _swap_to_normals() -> void:
 	# Top-down bakes write normals in the 2D game's frame (see the shader).
 	mat.set_shader_parameter("topdown", _dirs > 1)
 	mat.set_shader_parameter("elev_deg", float(cfg["camera_elevation_deg"]))
-	for mi in _model.find_children("*", "MeshInstance3D", true, false):
+	for mi in _all_meshes():
 		(mi as MeshInstance3D).material_override = mat
 	# Blended normals at silhouettes are meaningless; keep the pass hard-edged.
 	_vp.msaa_3d = Viewport.MSAA_DISABLED
+
+## The model's meshes and those of whatever it holds.
+func _all_meshes() -> Array[Node]:
+	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
+	if _held != null:
+		meshes += _held.meshes()
+	return meshes
 
 # --- output ---------------------------------------------------------------------
 
 ## "glow": true adds a sheet of just the model's lit cyan parts, at half size.
 func _swap_to_glow() -> void:
-	var meshes := _model.find_children("*", "MeshInstance3D", true, false)
-	if _gun != null:
-		meshes += _gun.find_children("*", "MeshInstance3D", true, false)
-	for mi: MeshInstance3D in meshes:
+	for mi: MeshInstance3D in _all_meshes():
 		mi.material_override = null
 		var from := mi.get_active_material(0) as BaseMaterial3D
 		var mat := ShaderMaterial.new()

@@ -13,6 +13,9 @@ script), then note its source and licence here.
 | `hit_body`, `hit_metal`, `hit_concrete` | A bullet stops in a guard, a prop, a wall |
 | `casing` | A casing hits the floor |
 | `swing`, `strike` | A strike starts, a strike lands |
+| `slash`, `cut` | The sword swings, the sword lands |
+| `parry` | The sword sends a shot back |
+| `empty` | The samurai's pistol is out of rounds |
 | `slam` | A thrown guard hits a wall, crate or railing |
 | `fall` | A dead guard hits the floor |
 | `step`, `skid` | Footstep, braking from a run |

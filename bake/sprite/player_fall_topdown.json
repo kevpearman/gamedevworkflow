@@ -114,6 +114,7 @@
     "forward": "res://art/characters/anims/walking_to_dying.fbx#mixamo_com"
   },
   "attach": {
-    "model": "placeholder_smg"
+    "model": "placeholder_smg",
+    "scale": 1.5
   }
 }
